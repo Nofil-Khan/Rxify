@@ -7,122 +7,32 @@ import logging
 import random
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import psycopg2.extras
 
 from database.db import get_conn
 from services.dispensary.dispatcher import DispensaryNotificationDispatcher, default_dispatcher
+from services.dispensary.fulfillment_queries import (
+    get_dispensary_queue as query_dispensary_queue,
+    get_patient_dispensary_requests as query_patient_requests,
+    get_request_detail as query_request_detail,
+)
 from services.dispensary.repository import DispensaryRepository, default_dispensary_repo
+from services.dispensary.stock_reservations import (
+    deduct_dispensed_stock,
+    find_stocked_equivalent,
+    release_all_reservations,
+    release_stock,
+    reserve_stock,
+    validate_substitute_equivalence,
+)
 
 logger = logging.getLogger(__name__)
 
-_DETAIL_DATE_FIELDS = (
-    "estimated_ready_at",
-    "ready_at",
-    "dispensed_at",
-    "created_at",
-    "issue_date",
-    "patient_dob",
-    "reconsultation_at",
-    "verified_at",
-)
-
-_QUEUE_DATE_FIELDS = ("estimated_ready_at", "created_at")
-
-_REQUEST_DETAIL_SELECT = """
-    SELECT
-        req.request_id,
-        req.prescription_id,
-        req.dispensary_id,
-        d.name              AS dispensary_name,
-        d.location          AS dispensary_location,
-        req.patient_id,
-        pt.patient_code,
-        u.full_name         AS patient_name,
-        u.email             AS patient_email,
-        u.phone             AS patient_phone,
-        pt.date_of_birth    AS patient_dob,
-        u.gender            AS patient_gender,
-        rx.issue_date,
-        rx.diagnosis,
-        rx.notes            AS prescription_notes,
-        doc_u.full_name     AS doctor_name,
-        doc.specialization  AS doctor_specialty,
-        req.status,
-        req.estimated_ready_at,
-        req.ready_at,
-        req.dispensed_at,
-        req.pickup_code,
-        req.notes,
-        req.pharmacist_notes,
-        req.reconsultation_reason,
-        req.reconsultation_target,
-        req.reconsultation_at,
-        req.verified_by_user_id,
-        req.verified_at,
-        req.verification_signature,
-        req.verification_checklist,
-        verif_u.full_name   AS verified_by_name,
-        req.created_at,
-        COALESCE(
-            (
-                SELECT json_agg(
-                    json_build_object(
-                        'item_id', item.item_id,
-                        'prescription_medicine_id', item.prescription_medicine_id,
-                        'medicine_id', item.medicine_id,
-                        'prescribed_medicine_name', pm.name,
-                        'dosage', pm.dosage,
-                        'frequency', pm.frequency,
-                        'duration', pm.duration,
-                        'instructions', pm.instructions,
-                        'generic_name', m.generic_name,
-                        'brand_name', m.brand_name,
-                        'strength', m.strength,
-                        'form', m.form,
-                        'required_quantity', item.required_quantity,
-                        'dispensed_quantity', item.dispensed_quantity,
-                        'availability_status', item.availability_status,
-                        'reserved', item.reserved,
-                        'reconsultation_needed', COALESCE(item.reconsultation_needed, FALSE),
-                        'reconsultation_notes', item.reconsultation_notes,
-                        'suggested_substitute_id', item.suggested_substitute_id,
-                        'substitute_name', sub_m.generic_name,
-                        'substitute_brand', sub_m.brand_name,
-                        'substitute_strength', sub_m.strength,
-                        'substitute_form', sub_m.form::TEXT
-                    ) ORDER BY item.item_id ASC
-                )
-                FROM dispensary_request_item item
-                JOIN prescription_medicine pm ON pm.prescription_medicine_id = item.prescription_medicine_id
-                LEFT JOIN medicine m ON m.medicine_id = item.medicine_id
-                LEFT JOIN medicine sub_m ON sub_m.medicine_id = item.suggested_substitute_id
-                WHERE item.request_id = req.request_id
-            ),
-            '[]'::json
-        ) AS items
-    FROM dispensary_request req
-    JOIN dispensary d ON d.dispensary_id = req.dispensary_id
-    JOIN patient pt   ON pt.patient_id   = req.patient_id
-    JOIN users u      ON u.user_id       = pt.user_id
-    JOIN prescription rx ON rx.prescription_id = req.prescription_id
-    LEFT JOIN doctor doc    ON doc.doctor_id   = rx.doctor_id
-    LEFT JOIN users doc_u   ON doc_u.user_id   = doc.user_id
-    LEFT JOIN users verif_u ON verif_u.user_id = req.verified_by_user_id
-"""
-
-
-def _stringify_dates(record: Dict[str, Any], keys: Iterable[str]) -> Dict[str, Any]:
-    """Convert non-null date/timestamp fields to strings for JSON serialization."""
-    for key in keys:
-        if record.get(key):
-            record[key] = str(record[key])
-    return record
-
 
 class OrderFulfillmentService:
-    """Manages the lifecycle of prescription fulfillment tickets, stock reservation, and collection."""
+    """Manages state transitions, OTP verification, and clinical item decisions for fulfillment tickets."""
 
     def __init__(
         self,
@@ -132,7 +42,7 @@ class OrderFulfillmentService:
         self._repo = repository or default_dispensary_repo
         self._dispatcher = dispatcher or default_dispatcher
 
-    # ── Shared Private Helpers ────────────────────────────────────────────────
+    # ── Workflow Guard & Resolution Helpers ───────────────────────────────────
 
     def _lock_request(
         self,
@@ -162,104 +72,6 @@ class OrderFulfillmentService:
         if req["status"] in forbidden_statuses:
             raise ValueError(f"Cannot {action_label} request in status '{req['status']}'.")
         return dict(req)
-
-    def _reserve_stock(
-        self,
-        cur: psycopg2.extras.RealDictCursor,
-        dispensary_id: int,
-        medicine_id: Optional[int],
-        qty: int,
-        request_id: int,
-        txn_note: str,
-    ) -> bool:
-        """Lock shelf stock and reserve `qty` units if sufficient free stock exists."""
-        if not medicine_id or qty <= 0:
-            return False
-
-        cur.execute(
-            """
-            SELECT inventory_id, (available_quantity - reserved_quantity) AS free_stock
-            FROM inventory_dispensary_stock
-            WHERE dispensary_id = %s AND medicine_id = %s
-            FOR UPDATE
-            """,
-            (dispensary_id, medicine_id),
-        )
-        inv = cur.fetchone()
-        if not inv or (inv["free_stock"] or 0) < qty:
-            return False
-
-        cur.execute(
-            """
-            UPDATE inventory_dispensary_stock
-            SET reserved_quantity = reserved_quantity + %s, updated_at = NOW()
-            WHERE inventory_id = %s
-            """,
-            (qty, inv["inventory_id"]),
-        )
-        cur.execute(
-            """
-            INSERT INTO inventory_transaction (
-                inventory_id, dispensary_id, medicine_id, txn_type, quantity, reference_id, notes
-            ) VALUES (%s, %s, %s, 'MEDICINE_RESERVED', %s, %s, %s)
-            """,
-            (inv["inventory_id"], dispensary_id, medicine_id, qty, request_id, txn_note),
-        )
-        return True
-
-    def _release_stock(
-        self,
-        cur: psycopg2.extras.RealDictCursor,
-        dispensary_id: int,
-        medicine_id: Optional[int],
-        qty: int,
-        request_id: int,
-        txn_note: str,
-    ) -> None:
-        """Decrement `reserved_quantity` for a single medicine and log RESERVATION_CANCELLED."""
-        if not medicine_id or qty <= 0:
-            return
-
-        cur.execute(
-            """
-            UPDATE inventory_dispensary_stock
-            SET reserved_quantity = GREATEST(0, reserved_quantity - %s), updated_at = NOW()
-            WHERE dispensary_id = %s AND medicine_id = %s
-            RETURNING inventory_id
-            """,
-            (qty, dispensary_id, medicine_id),
-        )
-        inv_row = cur.fetchone()
-        if inv_row:
-            cur.execute(
-                """
-                INSERT INTO inventory_transaction (
-                    inventory_id, dispensary_id, medicine_id, txn_type, quantity, reference_id, notes
-                ) VALUES (%s, %s, %s, 'RESERVATION_CANCELLED', %s, %s, %s)
-                """,
-                (inv_row["inventory_id"], dispensary_id, medicine_id, qty, request_id, txn_note),
-            )
-
-    def _release_all_reservations(
-        self,
-        cur: psycopg2.extras.RealDictCursor,
-        dispensary_id: int,
-        request_id: int,
-        txn_note: str,
-    ) -> None:
-        """Release all reserved stock held by items in a ticket (used on cancel / reconsult)."""
-        cur.execute(
-            """
-            SELECT item_id, medicine_id, suggested_substitute_id,
-                   COALESCE(dispensed_quantity, required_quantity) AS held_qty
-            FROM dispensary_request_item
-            WHERE request_id = %s AND reserved = TRUE
-            """,
-            (request_id,),
-        )
-        for item in cur.fetchall():
-            held_med_id = item["suggested_substitute_id"] or item["medicine_id"]
-            self._release_stock(cur, dispensary_id, held_med_id, item["held_qty"], request_id, txn_note)
 
     def _select_target_dispensary(
         self, cur: psycopg2.extras.RealDictCursor, clinic_id: Optional[int]
@@ -295,40 +107,44 @@ class OrderFulfillmentService:
 
     def _check_initial_item_status(
         self, cur: psycopg2.extras.RealDictCursor, dispensary_id: int, pm: Dict[str, Any], required_qty: int = 1
-    ) -> str:
-        """Determine initial line-item stock status when ingesting a prescription."""
+    ) -> Tuple[str, Optional[int], Optional[int]]:
+        """Determine initial status, canonical/stocked medicine_id, and bioequivalent substitute ID."""
         match_status = pm["match_status"]
-        if match_status in ("AMBIGUOUS", "UNRESOLVED", "NOT_A_MEDICINE"):
-            return match_status
-
         med_id = pm["medicine_id"]
+        if match_status in ("AMBIGUOUS", "UNRESOLVED", "NOT_A_MEDICINE"):
+            return match_status, med_id, None
         if not med_id:
-            return "UNRESOLVED"
+            return "UNRESOLVED", None, None
 
+        eq = find_stocked_equivalent(cur, dispensary_id, med_id, required_qty=required_qty, include_other_brands=True)
+        if eq:
+            if not eq["is_substitute"]:
+                # Exact ID or identical duplicate SKU on shelf
+                return "AVAILABLE", eq["medicine_id"], None
+            return "UNAVAILABLE", med_id, eq["medicine_id"]
+
+        # Check partial stock on exact ID
         cur.execute(
-            """
-            SELECT (available_quantity - reserved_quantity) AS free_stock
-            FROM inventory_dispensary_stock
-            WHERE dispensary_id = %s AND medicine_id = %s
-            """,
+            "SELECT (available_quantity - reserved_quantity) AS free_stock FROM inventory_dispensary_stock WHERE dispensary_id = %s AND medicine_id = %s",
             (dispensary_id, med_id),
         )
         stock_row = cur.fetchone()
-        free_stock = (stock_row["free_stock"] or 0) if stock_row else 0
-        if free_stock >= required_qty:
-            return "AVAILABLE"
-        if free_stock > 0:
-            return "PARTIAL"
-        return "UNAVAILABLE"
+        if stock_row and (stock_row["free_stock"] or 0) > 0:
+            return "PARTIAL", med_id, None
+        return "UNAVAILABLE", med_id, None
 
     def _resolve_substitute_medicine(
         self,
         cur: psycopg2.extras.RealDictCursor,
         substitute_medicine_id: Optional[int],
         substitute_name: Optional[str],
+        original_medicine_id: Optional[int] = None,
     ) -> int:
-        """Resolve an explicit substitute ID or look up/register the substitute drug name in `medicine`."""
+        """Resolve an existing catalog medicine for substitution (strictly disallows unverified drugs)."""
         if substitute_medicine_id:
+            cur.execute("SELECT medicine_id FROM medicine WHERE medicine_id = %s", (substitute_medicine_id,))
+            if not cur.fetchone():
+                raise ValueError(f"Substitute medicine ID #{substitute_medicine_id} does not exist in the catalog.")
             return substitute_medicine_id
 
         if not substitute_name or not substitute_name.strip():
@@ -338,20 +154,27 @@ class OrderFulfillmentService:
         cur.execute(
             """
             SELECT medicine_id FROM medicine
-            WHERE generic_name ILIKE %s OR brand_name ILIKE %s
-            LIMIT 1
+            WHERE LOWER(generic_name) = LOWER(%s) OR LOWER(COALESCE(brand_name, '')) = LOWER(%s)
+               OR generic_name ILIKE %s OR brand_name ILIKE %s
+            ORDER BY CASE WHEN LOWER(generic_name) = LOWER(%s) OR LOWER(COALESCE(brand_name, '')) = LOWER(%s) THEN 0 ELSE 1 END,
+                     medicine_id ASC
+            LIMIT 10
             """,
-            (f"%{clean_name}%", f"%{clean_name}%"),
+            (clean_name, clean_name, f"%{clean_name}%", f"%{clean_name}%", clean_name, clean_name),
         )
-        found = cur.fetchone()
-        if found:
-            return found["medicine_id"]
+        candidates = cur.fetchall()
+        if not candidates:
+            raise ValueError(f"Substitute '{clean_name}' was not found in the verified medicine catalog.")
 
-        cur.execute(
-            "INSERT INTO medicine (generic_name, form) VALUES (%s, 'TABLET') RETURNING medicine_id",
-            (clean_name,),
-        )
-        return cur.fetchone()["medicine_id"]
+        if original_medicine_id:
+            for cand in candidates:
+                try:
+                    validate_substitute_equivalence(cur, original_medicine_id, cand["medicine_id"])
+                    return cand["medicine_id"]
+                except ValueError:
+                    continue
+
+        return candidates[0]["medicine_id"]
 
     def _resolve_pharmacist_signer(
         self, cur: psycopg2.extras.RealDictCursor, dispensary_id: int, user_id: Optional[int]
@@ -378,27 +201,42 @@ class OrderFulfillmentService:
             return u_match["user_id"], (u_match["full_name"] or "Staff Pharmacist")
         return None, "Staff Pharmacist"
 
-    def _fetch_request_details(
-        self,
-        where_clause: str,
-        params: Sequence[Any],
-        order_by: str = "",
-    ) -> List[Dict[str, Any]]:
-        """Execute the canonical nested ticket query used by both dispensary detail and patient history views."""
-        with get_conn() as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                cur.execute(f"{_REQUEST_DETAIL_SELECT} WHERE {where_clause} {order_by}", tuple(params))
-                return [_stringify_dates(dict(row), _DETAIL_DATE_FIELDS) for row in cur.fetchall()]
+    def _recalculate_request_status(
+        self, cur: psycopg2.extras.RealDictCursor, request_id: int, current_status: str
+    ) -> str:
+        """Compute updated ticket status from its line items and persist it."""
+        cur.execute(
+            "SELECT availability_status, reconsultation_needed FROM dispensary_request_item WHERE request_id = %s",
+            (request_id,),
+        )
+        all_items = cur.fetchall()
+        statuses = [it["availability_status"] for it in all_items]
 
-    # ── Public Fulfillment Lifecycle Methods ──────────────────────────────────
+        if any(it["reconsultation_needed"] for it in all_items) and not any(
+            s in ("AVAILABLE", "SUBSTITUTED") for s in statuses
+        ):
+            new_status = "RECONSULTATION_NEEDED"
+        elif all(s in ("AVAILABLE", "SUBSTITUTED", "DISPENSED") for s in statuses):
+            new_status = (
+                "CONFIRMED"
+                if current_status in ("PENDING", "PARTIALLY_AVAILABLE", "UNAVAILABLE")
+                else current_status
+            )
+        elif any(s in ("AVAILABLE", "SUBSTITUTED", "PARTIAL") for s in statuses):
+            new_status = "PARTIALLY_AVAILABLE"
+        else:
+            new_status = "UNAVAILABLE"
+
+        cur.execute(
+            "UPDATE dispensary_request SET status = %s, updated_at = NOW() WHERE request_id = %s",
+            (new_status, request_id),
+        )
+        return new_status
+
+    # ── Order Lifecycle Transitions ───────────────────────────────────────────
 
     def create_dispensary_request_for_prescription(self, prescription_id: int) -> Optional[Dict[str, Any]]:
-        """Create and route a fulfillment ticket when a physician finalizes a prescription.
-
-        Selects an active dispensary, checks free stock for every prescribed medication,
-        generates a 6-digit handover OTP, calculates initial ETA, and alerts both patient
-        and pharmacy queue screens.
-        """
+        """Create and route a fulfillment ticket when a physician finalizes a prescription."""
         with get_conn() as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute(
@@ -423,7 +261,6 @@ class OrderFulfillmentService:
                 eta_minutes = disp["avg_prep_minutes"] or 15
                 dispensary_name = disp["dispensary_name"]
 
-                # Return existing ticket if already routed to this dispensary
                 cur.execute(
                     "SELECT request_id FROM dispensary_request WHERE prescription_id = %s AND dispensary_id = %s",
                     (prescription_id, dispensary_id),
@@ -448,27 +285,23 @@ class OrderFulfillmentService:
                 request_id = cur.fetchone()["request_id"]
 
                 cur.execute(
-                    """
-                    SELECT prescription_medicine_id, medicine_id, match_status
-                    FROM prescription_medicine
-                    WHERE prescription_id = %s
-                    """,
+                    "SELECT prescription_medicine_id, medicine_id, match_status FROM prescription_medicine WHERE prescription_id = %s",
                     (prescription_id,),
                 )
-                pm_rows = cur.fetchall()
-
                 item_statuses: List[str] = []
-                for pm in pm_rows:
-                    avail_status = self._check_initial_item_status(cur, dispensary_id, pm, required_qty=1)
+                for pm in cur.fetchall():
+                    avail_status, resolved_med_id, sub_med_id = self._check_initial_item_status(
+                        cur, dispensary_id, pm, required_qty=1
+                    )
                     item_statuses.append(avail_status)
                     cur.execute(
                         """
                         INSERT INTO dispensary_request_item (
                             request_id, prescription_medicine_id, medicine_id,
-                            required_quantity, availability_status
-                        ) VALUES (%s, %s, %s, 1, %s)
+                            required_quantity, availability_status, suggested_substitute_id
+                        ) VALUES (%s, %s, %s, 1, %s, %s)
                         """,
-                        (request_id, pm["prescription_medicine_id"], pm["medicine_id"], avail_status),
+                        (request_id, pm["prescription_medicine_id"], resolved_med_id, avail_status, sub_med_id),
                     )
 
                 if not item_statuses or all(s == "AVAILABLE" for s in item_statuses):
@@ -478,10 +311,7 @@ class OrderFulfillmentService:
                 else:
                     overall_status = "UNAVAILABLE"
 
-                cur.execute(
-                    "UPDATE dispensary_request SET status = %s WHERE request_id = %s",
-                    (overall_status, request_id),
-                )
+                cur.execute("UPDATE dispensary_request SET status = %s WHERE request_id = %s", (overall_status, request_id))
                 conn.commit()
 
                 msg_text = (
@@ -489,17 +319,9 @@ class OrderFulfillmentService:
                     f"Status: {overall_status.replace('_', ' ')}. "
                     f"Est. ready in ~{eta_minutes} mins."
                 )
-                self._dispatcher.notify_patient(
-                    user_id=rx["patient_user_id"],
-                    title="Dispensary Prescription Received",
-                    message=msg_text,
-                )
+                self._dispatcher.notify_patient(rx["patient_user_id"], "Dispensary Prescription Received", msg_text)
                 self._dispatcher.broadcast_queue_update(
-                    dispensary_id,
-                    request_id,
-                    event="NEW_TICKET",
-                    prescription_id=prescription_id,
-                    status=overall_status,
+                    dispensary_id, request_id, event="NEW_TICKET", prescription_id=prescription_id, status=overall_status
                 )
                 return self.get_request_detail(dispensary_id, request_id)
 
@@ -521,22 +343,32 @@ class OrderFulfillmentService:
                 )
 
                 cur.execute(
-                    """
-                    SELECT item_id, medicine_id, required_quantity, reserved
-                    FROM dispensary_request_item
-                    WHERE request_id = %s AND reserved = FALSE
-                    """,
+                    "SELECT item_id, medicine_id, required_quantity FROM dispensary_request_item WHERE request_id = %s AND reserved = FALSE",
                     (request_id,),
                 )
                 for item in cur.fetchall():
-                    if self._reserve_stock(
-                        cur, dispensary_id, item["medicine_id"], item["required_quantity"], request_id,
+                    target_med_id = item["medicine_id"]
+                    if not reserve_stock(
+                        cur, dispensary_id, target_med_id, item["required_quantity"], request_id,
                         "Reserved upon ticket confirmation",
                     ):
-                        cur.execute(
-                            "UPDATE dispensary_request_item SET reserved = TRUE, availability_status = 'AVAILABLE' WHERE item_id = %s",
-                            (item["item_id"],),
+                        # Fallback to identical duplicate catalog SKU on shelf (same salt, strength, form, brand)
+                        eq = find_stocked_equivalent(
+                            cur, dispensary_id, target_med_id, required_qty=item["required_quantity"], include_other_brands=False
                         )
+                        if eq and reserve_stock(
+                            cur, dispensary_id, eq["medicine_id"], item["required_quantity"], request_id,
+                            "Reserved duplicate SKU upon confirmation",
+                        ):
+                            cur.execute(
+                                "UPDATE dispensary_request_item SET medicine_id = %s, reserved = TRUE, availability_status = 'AVAILABLE' WHERE item_id = %s",
+                                (eq["medicine_id"], item["item_id"]),
+                            )
+                        continue
+                    cur.execute(
+                        "UPDATE dispensary_request_item SET reserved = TRUE, availability_status = 'AVAILABLE' WHERE item_id = %s",
+                        (item["item_id"],),
+                    )
 
                 cur.execute(
                     """
@@ -590,7 +422,7 @@ class OrderFulfillmentService:
         with get_conn() as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 req = self._lock_request(cur, dispensary_id, request_id, action_label="hold")
-                self._release_all_reservations(cur, dispensary_id, request_id, "Released due to reconsultation")
+                release_all_reservations(cur, dispensary_id, request_id, "Released due to reconsultation")
 
                 cur.execute(
                     """
@@ -656,11 +488,7 @@ class OrderFulfillmentService:
                         raise ValueError("Invalid pickup verification code. Please ask the patient for the 6-digit code.")
 
                 cur.execute(
-                    """
-                    SELECT item_id, medicine_id, suggested_substitute_id, required_quantity, reserved
-                    FROM dispensary_request_item
-                    WHERE request_id = %s
-                    """,
+                    "SELECT item_id, medicine_id, suggested_substitute_id, required_quantity, reserved FROM dispensary_request_item WHERE request_id = %s",
                     (request_id,),
                 )
                 input_qty_map = {inp["item_id"]: inp.get("dispensed_quantity") for inp in (items_input or [])}
@@ -671,52 +499,15 @@ class OrderFulfillmentService:
                     if disp_qty is None:
                         disp_qty = item["required_quantity"]
 
-                    if active_med_id and disp_qty > 0:
-                        cur.execute(
-                            """
-                            SELECT inventory_id, available_quantity, reserved_quantity
-                            FROM inventory_dispensary_stock
-                            WHERE dispensary_id = %s AND medicine_id = %s
-                            FOR UPDATE
-                            """,
-                            (dispensary_id, active_med_id),
-                        )
-                        inv = cur.fetchone()
-                        if inv:
-                            new_avail = max(0, inv["available_quantity"] - disp_qty)
-                            new_res = max(0, inv["reserved_quantity"] - (disp_qty if item["reserved"] else 0))
-                            cur.execute(
-                                """
-                                UPDATE inventory_dispensary_stock
-                                SET available_quantity = %s, reserved_quantity = %s, updated_at = NOW()
-                                WHERE inventory_id = %s
-                                """,
-                                (new_avail, new_res, inv["inventory_id"]),
-                            )
-                            cur.execute(
-                                """
-                                INSERT INTO inventory_transaction (
-                                    inventory_id, dispensary_id, medicine_id, txn_type, quantity, reference_id, notes
-                                ) VALUES (%s, %s, %s, 'MEDICINE_DISPENSED', %s, %s, 'Dispensed to patient')
-                                """,
-                                (inv["inventory_id"], dispensary_id, active_med_id, disp_qty, request_id),
-                            )
+                    deduct_dispensed_stock(cur, dispensary_id, active_med_id, disp_qty, bool(item["reserved"]), request_id)
 
                     cur.execute(
-                        """
-                        UPDATE dispensary_request_item
-                        SET dispensed_quantity = %s, reserved = FALSE, availability_status = 'DISPENSED'
-                        WHERE item_id = %s
-                        """,
+                        "UPDATE dispensary_request_item SET dispensed_quantity = %s, reserved = FALSE, availability_status = 'DISPENSED' WHERE item_id = %s",
                         (disp_qty, item["item_id"]),
                     )
 
                 cur.execute(
-                    """
-                    UPDATE dispensary_request
-                    SET status = 'DISPENSED', dispensed_at = NOW(), notes = COALESCE(%s, notes), updated_at = NOW()
-                    WHERE request_id = %s
-                    """,
+                    "UPDATE dispensary_request SET status = 'DISPENSED', dispensed_at = NOW(), notes = COALESCE(%s, notes), updated_at = NOW() WHERE request_id = %s",
                     (notes, request_id),
                 )
 
@@ -737,16 +528,14 @@ class OrderFulfillmentService:
                 req = self._lock_request(
                     cur, dispensary_id, request_id, forbidden_statuses=("DISPENSED",), action_label="cancel"
                 )
-                self._release_all_reservations(cur, dispensary_id, request_id, "Request cancelled")
+                release_all_reservations(cur, dispensary_id, request_id, "Request cancelled")
 
                 cur.execute(
                     "UPDATE dispensary_request SET status = 'CANCELLED', notes = %s, updated_at = NOW() WHERE request_id = %s",
                     (notes, request_id),
                 )
                 self._dispatcher.notify_patient(
-                    req["patient_user_id"],
-                    "Dispensary Order Cancelled",
-                    "Your dispensary request has been cancelled.",
+                    req["patient_user_id"], "Dispensary Order Cancelled", "Your dispensary request has been cancelled."
                 )
                 conn.commit()
 
@@ -777,8 +566,7 @@ class OrderFulfillmentService:
                 )
                 cur.execute(
                     """
-                    SELECT item_id, medicine_id, suggested_substitute_id, required_quantity,
-                           dispensed_quantity, reserved
+                    SELECT item_id, medicine_id, suggested_substitute_id, required_quantity, dispensed_quantity, reserved
                     FROM dispensary_request_item
                     WHERE item_id = %s AND request_id = %s
                     FOR UPDATE
@@ -796,9 +584,7 @@ class OrderFulfillmentService:
 
                 if decision_clean in ("FULFILL", "PARTIAL"):
                     if not item["reserved"]:
-                        self._reserve_stock(
-                            cur, dispensary_id, med_id, target_qty, request_id, f"Item #{item_id}: {decision_clean}"
-                        )
+                        reserve_stock(cur, dispensary_id, med_id, target_qty, request_id, f"Item #{item_id}: {decision_clean}")
                     status_label = "AVAILABLE" if decision_clean == "FULFILL" else "PARTIAL"
                     cur.execute(
                         """
@@ -809,80 +595,38 @@ class OrderFulfillmentService:
                         """,
                         (status_label, target_qty, notes, item_id),
                     )
-
                 elif decision_clean == "SUBSTITUTE":
-                    sub_med_id = self._resolve_substitute_medicine(cur, substitute_medicine_id, substitute_name)
-                    if item["reserved"]:
-                        self._release_stock(
-                            cur, dispensary_id, held_med_id, held_qty, request_id, f"Released on substitution of item #{item_id}"
-                        )
-                    self._reserve_stock(
-                        cur, dispensary_id, sub_med_id, target_qty, request_id, f"Substituted for item #{item_id}"
+                    sub_med_id = self._resolve_substitute_medicine(
+                        cur, substitute_medicine_id, substitute_name, original_medicine_id=med_id
                     )
+                    validate_substitute_equivalence(cur, med_id, sub_med_id)
+                    if item["reserved"]:
+                        release_stock(cur, dispensary_id, held_med_id, held_qty, request_id, f"Released on substitution of item #{item_id}")
+                    reserve_stock(cur, dispensary_id, sub_med_id, target_qty, request_id, f"Substituted for item #{item_id}")
                     cur.execute(
                         """
                         UPDATE dispensary_request_item
                         SET suggested_substitute_id = %s, dispensed_quantity = %s, availability_status = 'SUBSTITUTED',
-                            reserved = TRUE, reconsultation_needed = FALSE,
-                            notes = COALESCE(%s, 'Pharmacist proposed substitute')
+                            reserved = TRUE, reconsultation_needed = FALSE, notes = COALESCE(%s, 'Pharmacist proposed substitute')
                         WHERE item_id = %s
                         """,
                         (sub_med_id, target_qty, notes, item_id),
                     )
-
                 else:  # UNAVAILABLE or RECONSULT
                     if item["reserved"]:
-                        self._release_stock(
-                            cur, dispensary_id, held_med_id, held_qty, request_id, f"Released ({decision_clean}) on item #{item_id}"
-                        )
+                        release_stock(cur, dispensary_id, held_med_id, held_qty, request_id, f"Released ({decision_clean}) on item #{item_id}")
                     if decision_clean == "UNAVAILABLE":
                         cur.execute(
-                            """
-                            UPDATE dispensary_request_item
-                            SET availability_status = 'UNAVAILABLE', dispensed_quantity = 0, reserved = FALSE,
-                                notes = COALESCE(%s, notes)
-                            WHERE item_id = %s
-                            """,
+                            "UPDATE dispensary_request_item SET availability_status = 'UNAVAILABLE', dispensed_quantity = 0, reserved = FALSE, notes = COALESCE(%s, notes) WHERE item_id = %s",
                             (notes, item_id),
                         )
                     else:
                         cur.execute(
-                            """
-                            UPDATE dispensary_request_item
-                            SET availability_status = 'RECONSULTATION_NEEDED', reconsultation_needed = TRUE,
-                                reconsultation_notes = COALESCE(%s, 'Doctor reconsultation advised'), reserved = FALSE
-                            WHERE item_id = %s
-                            """,
+                            "UPDATE dispensary_request_item SET availability_status = 'RECONSULTATION_NEEDED', reconsultation_needed = TRUE, reconsultation_notes = COALESCE(%s, 'Doctor reconsultation advised'), reserved = FALSE WHERE item_id = %s",
                             (notes, item_id),
                         )
 
-                # Recalibrate overall ticket status from updated line items
-                cur.execute(
-                    "SELECT availability_status, reconsultation_needed FROM dispensary_request_item WHERE request_id = %s",
-                    (request_id,),
-                )
-                all_items = cur.fetchall()
-                statuses = [it["availability_status"] for it in all_items]
-
-                if any(it["reconsultation_needed"] for it in all_items) and not any(
-                    s in ("AVAILABLE", "SUBSTITUTED") for s in statuses
-                ):
-                    new_status = "RECONSULTATION_NEEDED"
-                elif all(s in ("AVAILABLE", "SUBSTITUTED", "DISPENSED") for s in statuses):
-                    new_status = (
-                        "CONFIRMED"
-                        if req["status"] in ("PENDING", "PARTIALLY_AVAILABLE", "UNAVAILABLE")
-                        else req["status"]
-                    )
-                elif any(s in ("AVAILABLE", "SUBSTITUTED", "PARTIAL") for s in statuses):
-                    new_status = "PARTIALLY_AVAILABLE"
-                else:
-                    new_status = "UNAVAILABLE"
-
-                cur.execute(
-                    "UPDATE dispensary_request SET status = %s, updated_at = NOW() WHERE request_id = %s",
-                    (new_status, request_id),
-                )
+                self._recalculate_request_status(cur, request_id, req["status"])
                 conn.commit()
 
                 self._dispatcher.broadcast_queue_update(dispensary_id, request_id)
@@ -906,9 +650,7 @@ class OrderFulfillmentService:
 
                 expected_code = (row.get("pickup_code") or "").strip()
                 if expected_code and (not pickup_code or pickup_code.strip() != expected_code):
-                    raise ValueError(
-                        "Invalid 6-digit pickup verification code. Please request the handover OTP from the patient."
-                    )
+                    raise ValueError("Invalid 6-digit pickup verification code. Please request the handover OTP from the patient.")
 
                 valid_user_id, pharmacist_name = self._resolve_pharmacist_signer(cur, dispensary_id, user_id)
                 sig = f"RXF-V-{request_id}-{dispensary_id}-{int(time.time())}"
@@ -937,52 +679,19 @@ class OrderFulfillmentService:
                 self._dispatcher.broadcast_queue_update(dispensary_id, request_id)
                 return self.get_request_detail(dispensary_id, request_id)
 
-    def get_dispensary_queue(self, dispensary_id: int, status_filter: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Retrieve FIFO chronological order queue for a dispensary, optionally filtered by status."""
-        with get_conn() as conn:
-            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                where_extra = ""
-                params: list[Any] = [dispensary_id]
-                if status_filter and status_filter.upper() != "ALL":
-                    where_extra = "AND req.status = %s"
-                    params.append(status_filter.upper())
+    # ── Read Query Delegations (Backwards-Compatible Interface) ───────────────
 
-                cur.execute(
-                    f"""
-                    SELECT
-                        req.request_id, req.prescription_id, req.patient_id,
-                        u.full_name         AS patient_name,
-                        pt.patient_code,
-                        req.status, req.estimated_ready_at, req.pickup_code,
-                        req.notes, req.pharmacist_notes,
-                        req.reconsultation_reason, req.reconsultation_target, req.reconsultation_at,
-                        req.verified_by_user_id, req.verified_at, req.verification_signature, req.verification_checklist,
-                        verif_u.full_name   AS verified_by_name,
-                        req.created_at,
-                        COUNT(item.item_id) AS total_items
-                    FROM dispensary_request req
-                    JOIN patient pt  ON pt.patient_id = req.patient_id
-                    JOIN users   u   ON u.user_id     = pt.user_id
-                    LEFT JOIN users verif_u ON verif_u.user_id = req.verified_by_user_id
-                    LEFT JOIN dispensary_request_item item ON item.request_id = req.request_id
-                    WHERE req.dispensary_id = %s {where_extra}
-                    GROUP BY req.request_id, u.full_name, pt.patient_code, verif_u.full_name
-                    ORDER BY req.created_at ASC
-                    """,
-                    params,
-                )
-                return [_stringify_dates(dict(row), _QUEUE_DATE_FIELDS) for row in cur.fetchall()]
+    def get_dispensary_queue(self, dispensary_id: int, status_filter: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Retrieve FIFO chronological order queue for a dispensary."""
+        return query_dispensary_queue(dispensary_id, status_filter)
 
     def get_request_detail(self, dispensary_id: Optional[int], request_id: int) -> Optional[Dict[str, Any]]:
         """Load the full clinical, demographic, and line-item graph for one fulfillment ticket."""
-        where_clause = "req.request_id = %s AND req.dispensary_id = %s" if dispensary_id else "req.request_id = %s"
-        params = (request_id, dispensary_id) if dispensary_id else (request_id,)
-        results = self._fetch_request_details(where_clause, params)
-        return results[0] if results else None
+        return query_request_detail(dispensary_id, request_id)
 
     def get_patient_dispensary_requests(self, patient_id: int) -> List[Dict[str, Any]]:
         """Fetch reverse-chronological fulfillment orders and pickup codes for a patient."""
-        return self._fetch_request_details("req.patient_id = %s", (patient_id,), order_by="ORDER BY req.created_at DESC")
+        return query_patient_requests(patient_id)
 
 
 default_fulfillment_service = OrderFulfillmentService()

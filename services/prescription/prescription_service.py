@@ -73,6 +73,7 @@ class PrescriptionService:
                     raw_name=str(name),
                     extracted_dosage=med.get("dosage"),
                     extracted_form=med.get("form"),
+                    ensure_in_catalog=True,
                 )
                 self._repo.update_item_resolution(
                     prescription_medicine_id=pm_id,

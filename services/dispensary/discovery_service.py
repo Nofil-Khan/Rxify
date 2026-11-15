@@ -299,17 +299,14 @@ class DispensaryDiscoveryService:
                            d.name,
                            d.email,
                            d.phone,
+                           d.location,
                            d.address,
-                           d.city,
-                           d.state,
                            d.latitude,
                            d.longitude,
                            d.status,
                            d.operating_hours,
-                           d.avg_prep_minutes,
-                           h.name AS hospital_name
+                           d.avg_prep_minutes
                     FROM dispensary d
-                    LEFT JOIN hospital h ON h.hospital_id = d.hospital_id
                     WHERE d.status = 'ACTIVE'
                     """,
                 )
@@ -343,27 +340,37 @@ class DispensaryDiscoveryService:
                                 })
                                 continue
 
-                            cur.execute(
-                                """
-                                SELECT (available_quantity - reserved_quantity) AS free_stock
-                                FROM inventory_dispensary_stock
-                                WHERE dispensary_id = %s AND medicine_id = %s
-                                """,
-                                (d["dispensary_id"], med_id),
+                            from services.dispensary.stock_reservations import find_stocked_equivalent
+                            eq = find_stocked_equivalent(
+                                cur, d["dispensary_id"], med_id, required_qty=1, include_other_brands=True
                             )
-                            st = cur.fetchone()
-                            free_qty = (st["free_stock"] if st else 0) or 0
-                            if free_qty > 0:
+                            if eq and not eq["is_substitute"]:
+                                free_qty = eq["free_stock"] or 0
                                 status = "AVAILABLE"
                                 avail_count += 1
-                            else:
+                                sub_info = None
+                            elif eq and eq["is_substitute"]:
+                                free_qty = 0
                                 status = "UNAVAILABLE"
+                                sub_info = {
+                                    "medicine_id": eq["medicine_id"],
+                                    "generic_name": eq["generic_name"],
+                                    "brand_name": eq["brand_name"],
+                                    "strength": eq["strength"],
+                                    "form": eq["form"],
+                                    "available_quantity": eq["free_stock"] or 0,
+                                }
+                            else:
+                                free_qty = 0
+                                status = "UNAVAILABLE"
+                                sub_info = None
 
                             items_eval.append({
                                 "prescription_medicine_id": it["prescription_medicine_id"],
                                 "prescribed_name": it["prescribed_name"],
                                 "status": status,
                                 "available_quantity": free_qty,
+                                **({"substitute": sub_info} if sub_info else {}),
                             })
 
                         total = len(prescription_items)
@@ -581,22 +588,31 @@ class DispensaryDiscoveryService:
                         avail_status = match_status
                         alt_med_id = None
                     elif med_id:
-                        cur.execute(
-                            """
-                            SELECT (available_quantity - reserved_quantity) AS free_stock
-                            FROM inventory_dispensary_stock
-                            WHERE dispensary_id = %s AND medicine_id = %s
-                            """,
-                            (dispensary_id, med_id),
+                        from services.dispensary.stock_reservations import find_stocked_equivalent
+                        eq = find_stocked_equivalent(
+                            cur, dispensary_id, med_id, required_qty=required_qty, include_other_brands=True
                         )
-                        stock_row = cur.fetchone()
                         alt_med_id = None
-                        if stock_row and (stock_row["free_stock"] or 0) >= required_qty:
+                        if eq and not eq["is_substitute"]:
+                            med_id = eq["medicine_id"]
                             avail_status = "AVAILABLE"
-                        elif stock_row and (stock_row["free_stock"] or 0) > 0:
-                            avail_status = "PARTIAL"
-                        else:
+                        elif eq and eq["is_substitute"]:
                             avail_status = "UNAVAILABLE"
+                            alt_med_id = eq["medicine_id"]
+                        else:
+                            cur.execute(
+                                """
+                                SELECT (available_quantity - reserved_quantity) AS free_stock
+                                FROM inventory_dispensary_stock
+                                WHERE dispensary_id = %s AND medicine_id = %s
+                                """,
+                                (dispensary_id, med_id),
+                            )
+                            stock_row = cur.fetchone()
+                            if stock_row and (stock_row["free_stock"] or 0) > 0:
+                                avail_status = "PARTIAL"
+                            else:
+                                avail_status = "UNAVAILABLE"
                     else:
                         avail_status = "UNRESOLVED"
                         alt_med_id = None
@@ -732,25 +748,8 @@ class DispensaryDiscoveryService:
 
                 dispensary_id = req["dispensary_id"]
 
-                cur.execute(
-                    """
-                    SELECT medicine_id, required_quantity
-                    FROM dispensary_request_item
-                    WHERE request_id = %s AND reserved = TRUE
-                    """,
-                    (request_id,),
-                )
-                for item in cur.fetchall():
-                    if item["medicine_id"]:
-                        cur.execute(
-                            """
-                            UPDATE inventory_dispensary_stock
-                            SET reserved_quantity = GREATEST(0, reserved_quantity - %s),
-                                updated_at = NOW()
-                            WHERE dispensary_id = %s AND medicine_id = %s
-                            """,
-                            (item["required_quantity"], dispensary_id, item["medicine_id"]),
-                        )
+                from services.dispensary.stock_reservations import release_all_reservations
+                release_all_reservations(cur, dispensary_id, request_id, "Cancelled by patient")
 
                 cancel_note = f"Cancelled by patient: {reason}" if reason else "Cancelled by patient"
                 cur.execute(

@@ -25,16 +25,11 @@ export const MedicationFlipCard: React.FC<MedicationFlipCardProps> = ({
     if (forceFlip !== undefined) setIsFlipped(forceFlip ?? false);
   }, [forceFlip]);
 
-  const sub = medicine.substituteAlternative || {
-    name: 'Augmentin 625mg',
-    form: 'Tablet',
-    rack: 'Rack B-06',
-    inStock: 35,
-    salt: 'Co-Amoxiclav 625mg',
-  };
+  const sub = medicine.substituteAlternative;
 
   const handleConfirmSub = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!sub) return;
     substituteMedicine(medicine.id, sub);
     setIsFlipped(false);
   };
@@ -132,13 +127,23 @@ export const MedicationFlipCard: React.FC<MedicationFlipCardProps> = ({
           aria-hidden={!isFlipped}
         >
           <div className="min-w-0 pr-2">
-            <div className="flex items-center gap-1.5" style={{ color: 'var(--ti-sage)' }}>
+            <div className="flex items-center gap-1.5" style={{ color: sub ? 'var(--ti-sage)' : 'var(--ti-amber)' }}>
               <CheckCircle2 className="h-3 w-3" />
-              <span className="font-mono text-[9px] font-bold uppercase tracking-wider">Bio-Equivalent Match</span>
+              <span className="font-mono text-[9px] font-bold uppercase tracking-wider">
+                {sub ? 'Bio-Equivalent Match' : 'No Match In Stock'}
+              </span>
             </div>
-            <h5 className="font-bold text-xs truncate mt-0.5" style={{ color: 'var(--ti-ink)' }}>{sub.name}</h5>
+            <h5 className="font-bold text-xs truncate mt-0.5" style={{ color: 'var(--ti-ink)' }}>
+              {sub ? sub.name : 'No in-stock bio-equivalent substitute'}
+            </h5>
             <p className="font-mono text-[10px]" style={{ color: 'var(--ti-ink-muted)' }}>
-              {sub.rack} · Stock: <strong style={{ color: 'var(--ti-sage)' }}>{sub.inStock} units</strong>
+              {sub ? (
+                <>
+                  {sub.rack} · Stock: <strong style={{ color: 'var(--ti-sage)' }}>{sub.inStock} units</strong>
+                </>
+              ) : (
+                'Same active salt, strength & form not found in inventory'
+              )}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -154,8 +159,9 @@ export const MedicationFlipCard: React.FC<MedicationFlipCardProps> = ({
             <button
               type="button"
               onClick={handleConfirmSub}
+              disabled={!sub}
               aria-label="Confirm substitution and reserve stock"
-              className="rounded-lg px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-all focus-visible:ring-2 focus-visible:outline-none"
+              className="rounded-lg px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:outline-none"
               style={{ background: 'var(--ti-sage)' }}
             >
               Confirm & Reserve

@@ -7,6 +7,7 @@ import {
   reconsultDoctorCommand,
   processRequestCommand,
   cancelRequestCommand,
+  updateItemDecisionCommand,
 } from '../api';
 
 export type QueueSortOption = 'newest' | 'oldest' | 'urgent';
@@ -125,22 +126,38 @@ export const useDispensaryWorkspace = create<DispensaryWorkspaceState>((set) => 
     }),
   })),
 
-  substituteMedicine: (medId, sub) => set((s) => ({
-    prescriptions: s.prescriptions.map((rx) => rx.id !== s.selectedPrescriptionId ? rx : {
-      ...rx,
-      medicines: rx.medicines.map((m) => m.id !== medId ? m : {
-        ...m,
-        originalName: m.originalName || m.name,
-        name: sub.name,
-        form: (sub.form as any) || m.form,
-        saltComposition: sub.salt,
-        rackLocation: `${sub.rack} · Cold Chain: No`,
-        inStockQuantity: sub.inStock,
-        isSubstituted: true,
-        picked: true,
+  substituteMedicine: (medId, sub) => set((s) => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('rxify_token') : null;
+    const rx = s.prescriptions.find((p) => p.id === s.selectedPrescriptionId);
+    const targetMed = rx?.medicines.find((m) => m.id === medId);
+    if (token && rx) {
+      updateItemDecisionCommand(
+        rx.id,
+        medId,
+        'SUBSTITUTE',
+        targetMed?.prescribedQuantity,
+        undefined,
+        sub.name
+      ).catch((e) => console.warn('[substituteMedicine API]', e));
+    }
+    return {
+      prescriptions: s.prescriptions.map((p) => p.id !== s.selectedPrescriptionId ? p : {
+        ...p,
+        medicines: p.medicines.map((m) => m.id !== medId ? m : {
+          ...m,
+          originalName: m.originalName || m.name,
+          name: sub.name,
+          form: (sub.form as WorkspaceMedicine['form']) || m.form,
+          saltComposition: sub.salt,
+          rackLocation: `${sub.rack} · Cold Chain: No`,
+          inStockQuantity: sub.inStock,
+          status: 'SUBSTITUTED',
+          isSubstituted: true,
+          picked: true,
+        }),
       }),
-    }),
-  })),
+    };
+  }),
 
   pickAllMedicines: () => set((s) => ({
     prescriptions: s.prescriptions.map((rx) => rx.id !== s.selectedPrescriptionId ? rx : {

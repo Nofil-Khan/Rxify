@@ -1,4 +1,4 @@
-import { RequestDetail, InventoryItem } from '@/lib/dispensaryApi';
+import { RequestDetail, RequestItemDetail, InventoryItem } from '@/lib/dispensaryApi';
 import { WorkspacePrescription, WorkspaceMedicine, FulfillmentStatus, RequestStatus } from '../types';
 
 export function normalizeForm(form?: string | null): WorkspaceMedicine['form'] {
@@ -19,21 +19,82 @@ export function mapStatus(status?: string | null): FulfillmentStatus {
   return 'AVAILABLE';
 }
 
+function normSalt(name?: string | null): string {
+  const raw = (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return raw === 'paracetamol' || raw === 'pcm' ? 'acetaminophen' : raw;
+}
+
+function normStrength(strength?: string | null): string {
+  return (strength || '').toLowerCase().replace(/\s+/g, '');
+}
+
+function isClinicalMatch(item: RequestItemDetail, inv: InventoryItem): boolean {
+  const s1 = normSalt(item.generic_name);
+  const s2 = normSalt(inv.generic_name);
+  if (!s1 || !s2 || s1 !== s2) return false;
+
+  const st1 = normStrength(item.strength);
+  const st2 = normStrength(inv.strength);
+  if (st1 && st2 && st1 !== st2) return false;
+
+  const f1 = item.form?.toUpperCase() || '';
+  const f2 = inv.form?.toUpperCase() || '';
+  if (f1 && f2 && f1 !== f2) return false;
+  return true;
+}
+
+function resolveInventoryAndSubstitute(item: RequestItemDetail, invMap: Map<number, InventoryItem>) {
+  const exactInv = item.medicine_id ? invMap.get(item.medicine_id) : undefined;
+  const equivList = item.generic_name
+    ? Array.from(invMap.values()).filter((inv) => isClinicalMatch(item, inv) && inv.available_quantity > 0)
+    : [];
+
+  const targetBrand = (item.brand_name || '').trim().toLowerCase();
+  const duplicateSkuInv = equivList.find(
+    (inv) => targetBrand && (inv.brand_name || '').trim().toLowerCase() === targetBrand
+  );
+  const primaryInv = (exactInv && exactInv.available_quantity > 0 ? exactInv : duplicateSkuInv) ?? exactInv;
+
+  const subFromId = item.suggested_substitute_id ? invMap.get(item.suggested_substitute_id) : undefined;
+  const altInv = subFromId && subFromId.available_quantity > 0
+    ? subFromId
+    : equivList.find((inv) => inv.medicine_id !== primaryInv?.medicine_id);
+
+  const substituteAlternative = altInv
+    ? {
+        name: altInv.brand_name || altInv.generic_name,
+        form: normalizeForm(altInv.form),
+        rack: 'In Stock',
+        inStock: altInv.available_quantity,
+        salt: [altInv.generic_name, altInv.strength].filter(Boolean).join(' '),
+      }
+    : undefined;
+
+  return { primaryInv, substituteAlternative };
+}
+
 export function mapDetailToWorkspace(d: RequestDetail, invMap: Map<number, InventoryItem>): WorkspacePrescription {
   const medicines: WorkspaceMedicine[] = (d.items || []).map((item) => {
-    const inv = item.medicine_id ? invMap.get(item.medicine_id) : undefined;
-    const inStock = inv ? inv.available_quantity : (item.availability_status === 'AVAILABLE' ? Math.max(item.required_quantity * 3, 25) : 0);
+    const { primaryInv, substituteAlternative } = resolveInventoryAndSubstitute(item, invMap);
+    const inStock = primaryInv
+      ? primaryInv.available_quantity
+      : (item.availability_status === 'AVAILABLE' ? Math.max(item.required_quantity * 3, 25) : 0);
+
     return {
       id: String(item.item_id),
       medicineId: item.medicine_id ?? undefined,
-      name: item.generic_name || item.prescribed_medicine_name || 'Medicine',
+      name: item.brand_name || item.generic_name || item.prescribed_medicine_name || 'Medicine',
       strength: item.strength || '500 mg',
       form: normalizeForm(item.form),
+      genericName: item.generic_name ?? undefined,
+      brandName: item.brand_name ?? undefined,
+      saltComposition: [item.generic_name, item.strength].filter(Boolean).join(' ') || undefined,
       prescribedQuantity: item.required_quantity || 10,
       inStockQuantity: inStock,
       status: mapStatus(item.availability_status),
       dispensedQuantity: item.dispensed_quantity ?? undefined,
       dosageInstructions: item.dosage || item.instructions || undefined,
+      substituteAlternative,
     };
   });
 
@@ -78,5 +139,3 @@ export function mapDetailToWorkspace(d: RequestDetail, invMap: Map<number, Inven
     pickupCode: d.pickup_code || undefined,
   };
 }
-
-

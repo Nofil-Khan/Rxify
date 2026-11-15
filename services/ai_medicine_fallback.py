@@ -32,7 +32,7 @@ def predict_medicine_fallback(
 def resolve_unresolved_prescription_medicines(
     prescription_id: int,
     dispensary_id: Optional[int] = None,
-) -> int:
+) -> Dict[str, Any]:
     return default_ai_fallback_service.resolve_unresolved_prescription_medicines(
         prescription_id=prescription_id,
         dispensary_id=dispensary_id,

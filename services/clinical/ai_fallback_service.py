@@ -189,44 +189,74 @@ Respond with strict JSON ONLY:
 
         with get_conn() as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                from services.clinical.normalizer import ClinicalNormalizer
+
+                target_strength = (
+                    ClinicalNormalizer.extract_strength(raw_name)
+                    or ClinicalNormalizer.extract_strength(extracted_dosage)
+                )
+                target_form = (
+                    ClinicalNormalizer.normalize_form(extracted_form)
+                    or ClinicalNormalizer.extract_form(raw_name)
+                )
+
                 if matched_med_id and isinstance(matched_med_id, int):
                     cur.execute(
                         "SELECT medicine_id, generic_name, brand_name, strength, form::TEXT AS form FROM medicine WHERE medicine_id = %s",
                         (matched_med_id,),
                     )
-                    selected_row = cur.fetchone()
+                    cand = cur.fetchone()
+                    if cand:
+                        s_ok = not target_strength or not cand["strength"] or ClinicalNormalizer.strengths_match(target_strength, cand["strength"])
+                        f_ok = not target_form or not cand["form"] or ClinicalNormalizer.forms_match(target_form, cand["form"])
+                        if s_ok and f_ok:
+                            selected_row = cand
 
-                if not selected_row:
-                    gen_name = parsed.get("generic_name")
-                    if gen_name:
-                        cur.execute(
-                            """
-                            SELECT medicine_id, generic_name, brand_name, strength, form::TEXT AS form
-                            FROM medicine
-                            WHERE LOWER(generic_name) = LOWER(%s)
-                               OR generic_name ILIKE %s
-                            ORDER BY similarity(generic_name, %s) DESC
-                            LIMIT 1
-                            """,
-                            (gen_name.strip(), f"%{gen_name.strip()}%", gen_name.strip()),
-                        )
-                        selected_row = cur.fetchone()
+                if not selected_row and parsed.get("generic_name"):
+                    gen_name = str(parsed["generic_name"]).strip()
+                    cur.execute(
+                        """
+                        SELECT medicine_id, generic_name, brand_name, strength, form::TEXT AS form
+                        FROM medicine
+                        WHERE LOWER(generic_name) = LOWER(%s)
+                           OR generic_name ILIKE %s
+                        ORDER BY similarity(generic_name, %s) DESC, medicine_id ASC
+                        LIMIT 15
+                        """,
+                        (gen_name, f"%{gen_name}%", gen_name),
+                    )
+                    for cand in cur.fetchall():
+                        s_ok = not target_strength or not cand["strength"] or ClinicalNormalizer.strengths_match(target_strength, cand["strength"])
+                        f_ok = not target_form or not cand["form"] or ClinicalNormalizer.forms_match(target_form, cand["form"])
+                        if s_ok and f_ok:
+                            selected_row = cand
+                            break
+
+                from services.clinical.repository import MedicineCatalogRepository
+                repo = MedicineCatalogRepository()
+
+                if not selected_row and parsed.get("generic_name"):
+                    # AI identified a real generic drug not yet in catalog — register it canonically
+                    gen_name = str(parsed["generic_name"]).strip()
+                    ai_brand = parsed.get("brand_name")
+                    ai_strength = target_strength or parsed.get("strength")
+                    ai_form = target_form or parsed.get("form") or "TABLET"
+                    selected_row = repo.ensure_medicine_exists(
+                        generic_name=gen_name,
+                        brand_name=str(ai_brand).strip() if ai_brand else None,
+                        strength=str(ai_strength).strip() if ai_strength else None,
+                        form=str(ai_form),
+                        alias_name=clean_name,
+                    )
 
                 if selected_row:
                     final_id = selected_row["medicine_id"]
-                    try:
-                        cur.execute(
-                            """
-                            INSERT INTO medicine_alias (medicine_id, alias_name, confidence, source)
-                            VALUES (%s, %s, %s, 'ai_fallback')
-                            ON CONFLICT DO NOTHING
-                            """,
-                            (final_id, clean_name, float(parsed.get("confidence", 0.90))),
-                        )
-                        conn.commit()
-                    except Exception as alias_err:
-                        logger.debug("Alias auto-insert skipped: %s", alias_err)
-
+                    repo.cache_alias(
+                        final_id,
+                        clean_name,
+                        alias_type="ai_fallback",
+                        notes=parsed.get("reasoning"),
+                    )
                     return {
                         "status": "MATCHED",
                         "medicine_id": final_id,
@@ -245,8 +275,12 @@ Respond with strict JSON ONLY:
         self,
         prescription_id: int,
         dispensary_id: Optional[int] = None,
-    ) -> int:
+    ) -> Dict[str, Any]:
+        from services.clinical.normalizer import ClinicalNormalizer
+        from services.dispensary.stock_reservations import find_stocked_equivalent
+
         resolved_count = 0
+        resolved_items: List[Dict[str, Any]] = []
         with get_conn() as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute(
@@ -263,16 +297,26 @@ Respond with strict JSON ONLY:
         for item in unresolved_items:
             pm_id = item["prescription_medicine_id"]
             raw_name = item["name"]
-            ai_pred = self.predict_medicine_fallback(raw_name, extracted_dosage=item.get("dosage"))
+            ai_pred = self.predict_medicine_fallback(
+                raw_name,
+                extracted_dosage=item.get("dosage"),
+                extracted_form=ClinicalNormalizer.extract_form(raw_name),
+            )
             if ai_pred and ai_pred.get("medicine_id"):
                 matched_id = ai_pred["medicine_id"]
                 with get_conn() as conn:
-                    with conn.cursor() as cur:
+                    with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                        # Prefer duplicate catalog row stocked at this dispensary if available
+                        if dispensary_id:
+                            eq = find_stocked_equivalent(cur, dispensary_id, matched_id, required_qty=1)
+                            if eq:
+                                matched_id = eq["medicine_id"]
+
                         cur.execute(
                             """
                             UPDATE prescription_medicine
                             SET medicine_id = %s,
-                                match_status = 'EXACT',
+                                match_status = 'MATCHED',
                                 match_confidence = %s
                             WHERE prescription_medicine_id = %s
                             """,
@@ -280,8 +324,9 @@ Respond with strict JSON ONLY:
                         )
                         conn.commit()
                 resolved_count += 1
+                resolved_items.append({"prescription_medicine_id": pm_id, "medicine_id": matched_id, "name": raw_name})
 
-        return resolved_count
+        return {"prescription_id": prescription_id, "resolved_count": resolved_count, "items": resolved_items}
 
 
 default_ai_fallback_service = AIMedicineFallbackService()
