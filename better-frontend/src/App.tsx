@@ -19,6 +19,7 @@ const HospitalAuth = lazy(() => import('./pages/hospital/HospitalAuth'));
 const HospitalDashboard = lazy(() => import('./pages/hospital/HospitalDashboard'));
 const DispensaryAuth = lazy(() => import('./pages/dispensary/DispensaryAuth'));
 const Workspace = lazy(() => import('./pages/Workspace'));
+const RxRankV5Lab = lazy(() => import('./pages/rxrank/RxRankV5Lab'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -172,6 +173,12 @@ const settingsRoute = createRoute({
   component: Workspace,
 });
 
+const rxrankV5Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/rxrank-v5',
+  component: RxRankV5Lab,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
@@ -187,6 +194,7 @@ const routeTree = rootRoute.addChildren([
   ordersRoute,
   analyticsRoute,
   settingsRoute,
+  rxrankV5Route,
 ]);
 
 const router = createRouter({ routeTree });
