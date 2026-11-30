@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
 from database.db import init_db
-from routers import auth, upload, patient, doctor, prescription, chat, dispensary, hospital, appointment, medicine
+from routers import auth, upload, patient, doctor, prescription, chat, dispensary, hospital, appointment, medicine, rxrank_v5
 
 app = FastAPI(
     title="Rxify API",
@@ -49,6 +49,7 @@ app.include_router(dispensary.router)
 app.include_router(hospital.router)
 app.include_router(appointment.router)
 app.include_router(medicine.router)
+app.include_router(rxrank_v5.router)
 
 # ── Static / health ────────────────────────────────────────────────────────────
 @app.get("/", include_in_schema=False)

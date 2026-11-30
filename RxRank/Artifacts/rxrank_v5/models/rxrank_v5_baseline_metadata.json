@@ -1,0 +1,38 @@
+{
+  "version": "rxrank_v5_baseline_v1",
+  "trained_utc": "2026-11-29T19:33:30.010822+00:00",
+  "target": "plausible_same_product_label",
+  "numeric_features": [
+    "name_similarity",
+    "full_name_similarity"
+  ],
+  "categorical_features": [
+    "strength_status",
+    "form_status"
+  ],
+  "algorithm": "balanced_logistic_regression",
+  "training_pairs": 94852,
+  "validation_pairs": 12446,
+  "random_seed": 42,
+  "validation_summary": {
+    "split": "validation",
+    "queries": 775,
+    "candidate_pairs": 12446,
+    "queries_with_plausible_candidates": 689,
+    "queries_without_plausible_candidates": 86,
+    "ml_plausible_hit1": 0.9724238026124818,
+    "baseline_plausible_hit1": 0.9564586357039188,
+    "ml_plausible_hit3": 1.0,
+    "ml_plausible_hit5": 1.0,
+    "ml_plausible_recall5": 0.9971940009675858,
+    "ml_exact_source_top1": 0.8679245283018868
+  },
+  "limitations": [
+    "Target is a synthetic heuristic (same product + no known conflict), not verified clinical correctness.",
+    "Scores are ranking evidence, not calibrated probabilities of drug identity or safety.",
+    "Queries without retrieved plausible candidates are excluded from conditional Hit@K denominators and counted separately.",
+    "This script trains ranking only; no single-suggestion, confidence threshold, or rejection decision layer.",
+    "The V5 data generator used privileged synthetic name segmentation during retrieval, unlike a full OCR deployment pipeline.",
+    "Held-out test results do not represent real prescription-OCR performance."
+  ]
+}

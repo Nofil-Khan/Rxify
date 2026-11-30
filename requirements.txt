@@ -1,7 +1,7 @@
 # Rxify — Python dependencies
 # Install: pip install -r requirements.txt
 
-fastapi==0.115.0
+fastapi==0.165.0
 uvicorn==0.30.6
 python-multipart==0.0.12   # required for form/file uploads
 
@@ -19,3 +19,11 @@ email-validator==2.2.0     # required for pydantic EmailStr
 
 # Database — PostgreSQL
 psycopg2-binary==2.9.10
+
+# RxRank V5 ML inference & catalog loading (isolated testing route)
+rapidfuzz==3.14.3
+scikit-learn==1.8.0
+joblib==1.5.3
+pandas==3.0.1
+pyarrow==23.0.1
+

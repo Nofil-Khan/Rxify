@@ -112,3 +112,15 @@ logs/
 desktop.ini
 run
 
+# ── RxRank raw / legacy non-runtime artifacts ─────────────────────────────────
+RxRank/Data/
+RxRank/output.csv
+RxRank/aligned_output.txt
+RxRank/*.ipynb
+RxRank/Artifacts/models/
+RxRank/Artifacts/rxrank_v5_check/
+RxRank/Artifacts/rxrank_v5/data/
+RxRank/Artifacts/datasets/*
+!RxRank/Artifacts/datasets/catalog.parquet
+
+

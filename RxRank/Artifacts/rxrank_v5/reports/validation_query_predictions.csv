@@ -1,0 +1,776 @@
+query_id,scenario,query_text,source_brand_id,source_retrieved,ml_top1_name,ml_top1_product,ml_top1_score,ml_n_plausible_retrieved,ml_plausible_hit1,ml_plausible_hit3,ml_plausible_hit5,ml_plausible_recall5,ml_exact_source_top1,baseline_top1_name,baseline_top1_score,baseline_plausible_hit1,baseline_plausible_hit3
+V5Q0000030,missing_both,Cititron,448531000189104,True,Cititron 500 mg oral tablet,Cititron,0.9766522261411266,1,True,True,True,1.0,True,Cititron 500 mg oral tablet,1.0,True,True
+V5Q0000031,name_typo,Cititr0n 500 mg oral tablet,448531000189104,True,Cititron 500 mg oral tablet,Cititron,0.9261326168308355,1,True,True,True,1.0,True,Cititron 500 mg oral tablet,0.875,True,True
+V5Q0000032,complete_clean,Cititron 500 mg oral tablet,448531000189104,True,Cititron 500 mg oral tablet,Cititron,0.9993601209798195,1,True,True,True,1.0,True,Cititron 500 mg oral tablet,1.0,True,True
+V5Q0000075,missing_both,Mof,1300651000189109,True,Mof 400 mg oral tablet,Mof,0.8595156235727669,2,True,True,True,1.0,True,Mof 400 mg oral tablet,1.0,True,True
+V5Q0000076,name_typo,Mo 400 mg oral tablet,1300651000189109,True,Mof 400 mg oral tablet,Mof,0.4881461824895422,1,True,True,True,1.0,True,Mof 400 mg oral tablet,0.8,True,True
+V5Q0000077,missing_form,Mof 400 mg,1300651000189109,True,Mof 400 mg oral tablet,Mof,0.9972433960906477,1,True,True,True,1.0,True,Mof 400 mg oral tablet,1.0,True,True
+V5Q0000117,missing_strength,Aziber dispersible oral tablet,1411111000189100,True,Aziber 100 mg dispersible oral tablet,Aziber,0.996850387128132,5,True,True,True,1.0,True,Aziber 100 mg dispersible oral tablet,1.0,True,True
+V5Q0000118,mixed_ocr,Azibre 10O mg dispersible oral tablet,1411111000189100,True,Azire 250 mg oral tablet,Azire,0.7200127012343184,5,False,True,True,0.6,False,Azire 250 mg oral tablet,0.9090909090909091,False,True
+V5Q0000119,complete_clean,Aziber 100 mg dispersible oral tablet,1411111000189100,True,Aziber 100 mg dispersible oral tablet,Aziber,0.9993601209798195,1,True,True,True,1.0,True,Aziber 100 mg dispersible oral tablet,1.0,True,True
+V5Q0000162,form_abbreviation,Thyrocab 20 mg oral tab,1392011000189103,True,Thyrocab 20 mg oral tablet,Thyrocab,0.9989002517133686,1,True,True,True,1.0,True,Thyrocab 20 mg oral tablet,1.0,True,True
+V5Q0000163,mixed_ocr,Thyr0cab 2O mg oral tablet,1392011000189103,True,Thyrocab 20 mg oral tablet,Thyrocab,0.8182152652780056,3,True,True,True,1.0,True,Thyrocab 20 mg oral tablet,0.875,True,True
+V5Q0000164,missing_both,Thyrocab,1392011000189103,True,Thyrocab 5 mg oral tablet,Thyrocab,0.9816373945270125,3,True,True,True,1.0,False,Thyrocab 5 mg oral tablet,1.0,True,True
+V5Q0000165,strength_ocr,Mobic 50O mg oral capsule,1164131000189107,True,Mobic 500 mg oral capsule,Mobic,0.9982178279457086,1,True,True,True,1.0,True,Mobic 500 mg oral capsule,1.0,True,True
+V5Q0000166,name_typo,Mobitc 500 mg oral capsule,1164131000189107,True,Mobic 500 mg oral capsule,Mobic,0.9803433865007855,1,True,True,True,1.0,True,Mobic 500 mg oral capsule,0.9090909090909091,True,True
+V5Q0000167,missing_strength,Mobic oral capsule,1164131000189107,True,Mobic 500 mg oral capsule,Mobic,0.9947333380175497,1,True,True,True,1.0,True,Mobic 500 mg oral capsule,1.0,True,True
+V5Q0000189,missing_form,Intrafen 120 mg,1034401000189108,True,Intrafen 120 mg oral tablet,Intrafen,0.9987475969660535,1,True,True,True,1.0,True,Intrafen 120 mg oral tablet,1.0,True,True
+V5Q0000190,complete_clean,Intrafen 120 mg oral tablet,1034401000189108,True,Intrafen 120 mg oral tablet,Intrafen,0.9993601209798195,1,True,True,True,1.0,True,Intrafen 120 mg oral tablet,1.0,True,True
+V5Q0000191,name_typo,Intrzfen 120 mg oral tablet,1034401000189108,True,Intrafen 120 mg oral tablet,Intrafen,0.9261326168308355,1,True,True,True,1.0,True,Intrafen 120 mg oral tablet,0.875,True,True
+V5Q0000237,missing_both,Citirest,2799731000189101,True,Citirest 500 mg oral tablet,Citirest,0.9766522261411266,2,True,True,True,1.0,False,Citirest 500 mg oral tablet,1.0,True,True
+V5Q0000238,partial_name,Ci 1 g prolonged-release oral tablet,2799731000189101,False,CSI 1 g/vial powder for solution for injection,CSI,8.44014977804455e-06,0,,,,,,Cit 10 mg oral tablet,0.8,,
+V5Q0000239,complete_clean,Citirest 1 g prolonged-release oral tablet,2799731000189101,True,Citirest 1 g prolonged-release oral tablet,Citirest,0.9993601209798195,1,True,True,True,1.0,True,Citirest 1 g prolonged-release oral tablet,1.0,True,True
+V5Q0000261,missing_strength,Aziwin dispersible oral tablet,589951000189106,True,Aziwin 100 mg dispersible oral tablet,Aziwin,0.996850387128132,5,True,True,True,1.0,True,Aziwin 100 mg dispersible oral tablet,1.0,True,True
+V5Q0000262,name_typo,Aizwin 100 mg dispersible oral tablet,589951000189106,True,Aziwin 100 mg dispersible oral tablet,Aziwin,0.7536877759546347,1,True,True,True,1.0,True,Aziwin 100 mg dispersible oral tablet,0.8333333333333335,True,True
+V5Q0000263,missing_form,Aziwin 100 mg,589951000189106,True,Aziwin 100 mg dispersible oral tablet,Aziwin,0.9930458275566296,2,True,True,True,1.0,True,Aziwin 500 mg oral tablet,1.0,False,True
+V5Q0000276,missing_both,Hineoflox,1069251000189100,True,Hineoflox 200 mg oral tablet,Hineoflox,0.9818969665023771,1,True,True,True,1.0,True,Hineoflox 200 mg oral tablet,1.0,True,True
+V5Q0000277,name_typo,Hnieoflox 200 mg oral tablet,1069251000189100,True,Hineoflox 200 mg oral tablet,Hineoflox,0.9543539843467839,1,True,True,True,1.0,True,Hineoflox 200 mg oral tablet,0.8888888888888888,True,True
+V5Q0000278,complete_clean,Hineoflox 200 mg oral tablet,1069251000189100,True,Hineoflox 200 mg oral tablet,Hineoflox,0.9993601209798195,1,True,True,True,1.0,True,Hineoflox 200 mg oral tablet,1.0,True,True
+V5Q0000315,missing_both,Swifexim,1389251000189102,True,Swifexim 100 mg oral tablet,Swifexim,0.9766522261411266,1,True,True,True,1.0,True,Swifexim 100 mg oral tablet,1.0,True,True
+V5Q0000316,name_typo,Swifexlm 100 mg oral tablet,1389251000189102,True,Swifexim 100 mg oral tablet,Swifexim,0.9261326168308355,1,True,True,True,1.0,True,Swifexim 100 mg oral tablet,0.875,True,True
+V5Q0000317,strength_ocr,Swifexim 1O0 mg oral tablet,1389251000189102,True,Swifexim 100 mg oral tablet,Swifexim,0.998263888165757,1,True,True,True,1.0,True,Swifexim 100 mg oral tablet,1.0,True,True
+V5Q0000330,missing_strength,Upwardz oral tablet,992511000189102,True,Upwardz 20 mg oral tablet,Upwardz,0.9958274039664997,2,True,True,True,1.0,False,Upwardz 20 mg oral tablet,1.0,True,True
+V5Q0000331,missing_both,Upwardz,992511000189102,True,Upwardz 20 mg oral tablet,Upwardz,0.9723403607969173,2,True,True,True,1.0,False,Upwardz 20 mg oral tablet,1.0,True,True
+V5Q0000332,missing_form,Upwardz 10 mg,992511000189102,True,Upwardz 10 mg oral tablet,Upwardz,0.9983661544492982,1,True,True,True,1.0,True,Upwardz 10 mg oral tablet,1.0,True,True
+V5Q0000345,missing_strength,Alceff oral capsule,910391000189103,True,Alceff 500 mg oral capsule,Alceff,0.9950584888633505,2,True,True,True,1.0,False,Alceff 500 mg oral capsule,1.0,True,True
+V5Q0000346,name_typo,AIceff 250 mg oral capsule,910391000189103,True,Amicef 250 mg oral capsule,Amicef,0.7344168922365782,1,False,True,True,1.0,False,Amicef 250 mg oral capsule,0.8333333333333335,False,True
+V5Q0000347,mixed_ocr,AIceff Z50 mg oral capsule,910391000189103,True,Amicef 250 mg oral capsule,Amicef,0.5013290601100087,2,False,True,True,1.0,False,Amicef 250 mg oral capsule,0.8333333333333335,False,True
+V5Q0000366,missing_strength,Elevit Forte oral tablet,1678481000189100,True,Elevit Forte 1.5 mg oral tablet,Elevit Forte,0.9961488196726572,1,True,True,True,1.0,True,Elevit Forte 1.5 mg oral tablet,1.0,True,True
+V5Q0000367,missing_form,Elevit Forte 1.5 mg,1678481000189100,True,Elevit Forte 1.5 mg oral tablet,Elevit Forte,0.9991640826450287,1,True,True,True,1.0,True,Elevit Forte 1.5 mg oral tablet,1.0,True,True
+V5Q0000368,name_typo,Elevit Fote 1.5 mg oral tablet,1678481000189100,True,Elevit Forte 1.5 mg oral tablet,Elevit Forte,0.9964748524479251,1,True,True,True,1.0,True,Elevit Forte 1.5 mg oral tablet,0.9565217391304348,True,True
+V5Q0000372,complete_clean,Angiblock 5 mg oral capsule,941421000189109,True,Angiblock 5 mg oral capsule,Angiblock,0.9993601209798195,1,True,True,True,1.0,True,Angiblock 5 mg oral capsule,1.0,True,True
+V5Q0000373,missing_form,Angiblock 5 mg,941421000189109,True,Angiblock 5 mg oral capsule,Angiblock,0.9983475115384959,1,True,True,True,1.0,True,Angiblock 5 mg oral capsule,1.0,True,True
+V5Q0000374,partial_name,Angib 5 mg oral capsule,941421000189109,False,Angibrad 5 mg oral tablet,Angibrad,9.981321382783294e-05,0,,,,,,Angitab 20 mg oral tablet,0.8333333333333335,,
+V5Q0000423,partial_name,Albe 400 mg oral tablet,421041000189105,False,Albe 400 mg oral tablet,Albe,0.9993601209798195,0,,,,,,Albe 400 mg oral tablet,1.0,,
+V5Q0000424,mixed_ocr,lAbecym 40O mg oral tablet,421041000189105,True,Albecym 400 mg oral tablet,Albecym,0.7030532238736499,1,True,True,True,1.0,True,Albecym 400 mg oral tablet,0.8571428571428572,True,True
+V5Q0000425,strength_ocr,Albecym 40O mg oral tablet,421041000189105,True,Albecym 400 mg oral tablet,Albecym,0.9982418940736263,1,True,True,True,1.0,True,Albecym 400 mg oral tablet,1.0,True,True
+V5Q0000435,missing_strength,Vesipress oral tablet,1907221000189108,True,Vesipress 50 mg oral tablet,Vesipress,0.9962252428862194,1,True,True,True,1.0,True,Vesipress 50 mg oral tablet,1.0,True,True
+V5Q0000436,missing_both,Vesipress,1907221000189108,True,Vesipress 50 mg oral tablet,Vesipress,0.9839053281845599,1,True,True,True,1.0,True,Vesipress 50 mg oral tablet,1.0,True,True
+V5Q0000437,mixed_ocr,Veispress S0 mg oral tablet,1907221000189108,True,Vesipress 50 mg oral tablet,Vesipress,0.883827561312683,1,True,True,True,1.0,True,Vesipress 50 mg oral tablet,0.8888888888888888,True,True
+V5Q0000438,partial_name,QE 500 mg oral tablet,1176861000189108,True,QED 500 mg oral tablet,QED,0.4881461824895422,1,True,True,True,1.0,True,QED 500 mg oral tablet,0.8,True,True
+V5Q0000439,complete_clean,QED 500 mg oral tablet,1176861000189108,True,QED 500 mg oral tablet,QED,0.9993601209798195,1,True,True,True,1.0,True,QED 500 mg oral tablet,1.0,True,True
+V5Q0000440,mixed_ocr,QbED 50O mg oral tablet,1176861000189108,True,QED 500 mg oral tablet,QED,0.7216536743973095,1,True,True,True,1.0,True,QED 500 mg oral tablet,0.8571428571428572,True,True
+V5Q0000447,form_abbreviation,Needfast 100 mg oral tab,900121000189101,True,Needfast 100 mg oral tablet,Needfast,0.9989233559363228,1,True,True,True,1.0,True,Needfast 100 mg oral tablet,1.0,True,True
+V5Q0000448,partial_name,Needf 100 mg oral tablet,900121000189101,True,Needfast 100 mg oral tablet,Needfast,0.18705707795406168,1,True,True,True,1.0,True,Need 50 mg/5 ml + 125 mg/5 ml oral syrup,0.8888888888888888,False,True
+V5Q0000449,complete_clean,Needfast 100 mg oral tablet,900121000189101,True,Needfast 100 mg oral tablet,Needfast,0.9993601209798195,1,True,True,True,1.0,True,Needfast 100 mg oral tablet,1.0,True,True
+V5Q0000459,partial_name,Pa 5 mg oral tablet,1468031000189102,False,Paa 100 mg + 325 mg oral tablet,Paa,0.06675830867363745,0,,,,,,Pax 1 mg oral tablet,0.8,,
+V5Q0000460,missing_both,Parlevo,1468031000189102,True,Parlevo 5 mg oral tablet,Parlevo,0.9755094506251574,1,True,True,True,1.0,True,Parlevo 5 mg oral tablet,1.0,True,True
+V5Q0000461,name_typo,Parelvo 5 mg oral tablet,1468031000189102,True,Parlevo 5 mg oral tablet,Parlevo,0.8635787530012445,1,True,True,True,1.0,True,Parlevo 5 mg oral tablet,0.8571428571428572,True,True
+V5Q0000465,name_typo,Biciphage RS 500 mg prolonged-release oral tablet,1287661000189101,True,Biciphage SR 500 mg prolonged-release oral tablet,Biciphage SR,0.9848568313809507,1,True,True,True,1.0,True,Biciphage SR 500 mg prolonged-release oral tablet,0.9166666666666665,True,True
+V5Q0000466,missing_both,Biciphage SR,1287661000189101,True,Biciphage SR 500 mg prolonged-release oral tablet,Biciphage SR,0.9596777290671574,1,True,True,True,1.0,True,Biciphage SR 500 mg prolonged-release oral tablet,1.0,True,True
+V5Q0000467,missing_strength,Biciphage SR prolonged-release oral tablet,1287661000189101,True,Biciphage SR 500 mg prolonged-release oral tablet,Biciphage SR,0.9975304833081422,1,True,True,True,1.0,True,Biciphage SR 500 mg prolonged-release oral tablet,1.0,True,True
+V5Q0000507,missing_strength,Ondanz oral tablet,648151000189100,True,Ondanz 8 mg oral tablet,Ondanz,0.9963253942621101,3,True,True,True,1.0,True,Ondanz 8 mg oral tablet,1.0,True,True
+V5Q0000508,name_typo,Ondazn 8 mg oral tablet,648151000189100,True,Ondanz 8 mg oral tablet,Ondanz,0.7256645444066833,2,True,True,True,1.0,True,Ondanz 8 mg oral tablet,0.8333333333333335,True,True
+V5Q0000509,complete_clean,Ondanz 8 mg oral tablet,648151000189100,True,Ondanz 8 mg oral tablet,Ondanz,0.9993601209798195,2,True,True,True,1.0,True,Ondanz 8 mg oral tablet,1.0,True,True
+V5Q0000510,missing_strength,Nizolac-DT dispersible oral tablet,2443891000189105,True,Nizolac-DT 10 mg dispersible oral tablet,Nizolac-DT,0.9974381222234812,1,True,True,True,1.0,True,Nizolac-DT 10 mg dispersible oral tablet,1.0,True,True
+V5Q0000511,strength_ocr,Nizolac-DT l0 mg dispersible oral tablet,2443891000189105,True,Nizolac-DT 10 mg dispersible oral tablet,Nizolac-DT,0.9984391037515244,1,True,True,True,1.0,True,Nizolac-DT 10 mg dispersible oral tablet,1.0,True,True
+V5Q0000512,partial_name,Niz 10 mg dispersible oral tablet,2443891000189105,False,Nizod 10 mg oral tablet,Nizod,0.020763759855976914,0,,,,,,Oniz 500 mg oral tablet,0.8571428571428572,,
+V5Q0000561,complete_clean,Resporal 500 mg oral capsule,955561000189100,True,Resporal 500 mg oral capsule,Resporal,0.9993601209798195,1,True,True,True,1.0,True,Resporal 500 mg oral capsule,1.0,True,True
+V5Q0000562,missing_strength,Resporal oral capsule,955561000189100,True,Resporal 500 mg oral capsule,Resporal,0.9955815972788861,1,True,True,True,1.0,True,Resporal 500 mg oral capsule,1.0,True,True
+V5Q0000563,missing_both,Resporal,955561000189100,True,Resporal 500 mg oral capsule,Resporal,0.9739466581637097,1,True,True,True,1.0,True,Resporal 500 mg oral capsule,1.0,True,True
+V5Q0000573,complete_clean,Cilnadam 5 5 mg oral tablet,2131241000189101,True,Cilnadam 5 5 mg oral tablet,Cilnadam 5,0.9993601209798195,1,True,True,True,1.0,True,Cilnadam 5 5 mg oral tablet,1.0,True,True
+V5Q0000574,missing_both,Cilnadam 5,2131241000189101,True,Cilnadam 5 5 mg oral tablet,Cilnadam 5,0.9887039858701308,1,True,True,True,1.0,True,Cilnadam 5 5 mg oral tablet,1.0,True,True
+V5Q0000575,missing_strength,Cilnadam 5 oral tablet,2131241000189101,True,Cilnadam 5 5 mg oral tablet,Cilnadam 5,0.9969173983788437,1,True,True,True,1.0,True,Cilnadam 5 5 mg oral tablet,1.0,True,True
+V5Q0000582,missing_strength,Doulcet oral tablet,1388881000189102,True,Doulcet 5 mg oral tablet,Doulcet,0.9965047303314546,1,True,True,True,1.0,True,Doulcet 5 mg oral tablet,1.0,True,True
+V5Q0000583,complete_clean,Doulcet 5 mg oral tablet,1388881000189102,True,Doulcet 5 mg oral tablet,Doulcet,0.9993601209798195,1,True,True,True,1.0,True,Doulcet 5 mg oral tablet,1.0,True,True
+V5Q0000584,partial_name,Doul 5 mg oral tablet,1388881000189102,False,Xdol 325 mg + 37.5 mg oral tablet,Xdol,0.009884340435721067,0,,,,,,Dul 20 mg gastro-resistant oral tablet,0.8571428571428572,,
+V5Q0000588,strength_ocr,Gefnab 2S0 mg oral tablet,1549561000189106,True,Gefnab 250 mg oral tablet,Gefnab,0.9982178279457086,1,True,True,True,1.0,True,Gefnab 250 mg oral tablet,1.0,True,True
+V5Q0000589,name_typo,Geyfnab 250 mg oral tablet,1549561000189106,True,Gefnab 250 mg oral tablet,Gefnab,0.9880221404360773,1,True,True,True,1.0,True,Gefnab 250 mg oral tablet,0.923076923076923,True,True
+V5Q0000590,missing_both,Gefnab,1549561000189106,True,Gefnab 250 mg oral tablet,Gefnab,0.9574467576697056,1,True,True,True,1.0,True,Gefnab 250 mg oral tablet,1.0,True,True
+V5Q0000603,missing_strength,Cefudan oral tablet,1050531000189107,True,Cefudan 250 mg oral tablet,Cefudan,0.9950584888633505,2,True,True,True,1.0,True,Cefudan 250 mg oral tablet,1.0,True,True
+V5Q0000604,missing_form,Cefudan 250 mg,1050531000189107,True,Cefudan 250 mg oral tablet,Cefudan,0.9985789925244402,1,True,True,True,1.0,True,Cefudan 250 mg oral tablet,1.0,True,True
+V5Q0000605,strength_ocr,Cefudan Z50 mg oral tablet,1050531000189107,True,Cefudan 250 mg oral tablet,Cefudan,0.9982418940736263,2,True,True,True,1.0,True,Cefudan 250 mg oral tablet,1.0,True,True
+V5Q0000687,complete_clean,T 98 Strong 650 mg oral tablet,1355161000189100,True,T 98 Strong 650 mg oral tablet,T 98 Strong,0.9993601209798195,1,True,True,True,1.0,True,T 98 Strong 650 mg oral tablet,1.0,True,True
+V5Q0000688,name_typo,T 98 Storng 650 mg oral tablet,1355161000189100,True,T 98 Strong 650 mg oral tablet,T 98 Strong,0.977859941705434,1,True,True,True,1.0,True,T 98 Strong 650 mg oral tablet,0.9090909090909091,True,True
+V5Q0000689,missing_both,T 98 Strong,1355161000189100,True,T 98 Strong 650 mg oral tablet,T 98 Strong,0.9883061569768864,1,True,True,True,1.0,True,T 98 Strong 650 mg oral tablet,1.0,True,True
+V5Q0000723,complete_clean,Zomelis 50 mg oral tablet,995561000189109,True,Zomelis 50 mg oral tablet,Zomelis,0.9993601209798195,1,True,True,True,1.0,True,Zomelis 50 mg oral tablet,1.0,True,True
+V5Q0000724,strength_ocr,Zomelis 5O mg oral tablet,995561000189109,True,Zomelis 50 mg oral tablet,Zomelis,0.9982178279457086,1,True,True,True,1.0,True,Zomelis 50 mg oral tablet,1.0,True,True
+V5Q0000725,missing_both,Zomelis,995561000189109,True,Zomelis 50 mg oral tablet,Zomelis,0.9723403607969173,1,True,True,True,1.0,True,Zomelis 50 mg oral tablet,1.0,True,True
+V5Q0000771,form_abbreviation,Amodep 5 mg oral tab,611031000189109,True,Amodep 5 mg oral tablet,Amodep,0.9988139537345159,1,True,True,True,1.0,True,Amodep 5 mg oral tablet,1.0,True,True
+V5Q0000772,name_typo,Amsdep 5 mg oral tablet,611031000189109,True,Amodep 5 mg oral tablet,Amodep,0.7256645444066833,1,True,True,True,1.0,True,Amodep 5 mg oral tablet,0.8333333333333335,True,True
+V5Q0000773,missing_form,Amodep 5 mg,611031000189109,True,Amodep 5 mg oral tablet,Amodep,0.9977313095018824,1,True,True,True,1.0,True,Amodep 5 mg oral tablet,1.0,True,True
+V5Q0000780,strength_ocr,Clonapax l mg oral tablet,1309771000189101,True,Clonapax 1 mg oral tablet,Clonapax,0.9982178279457086,4,True,True,True,1.0,True,Clonapax 1 mg oral tablet,1.0,True,True
+V5Q0000781,missing_strength,Clonapax oral tablet,1309771000189101,True,Clonapax 1 mg oral tablet,Clonapax,0.9966605198815165,4,True,True,True,1.0,True,Clonapax 1 mg oral tablet,1.0,True,True
+V5Q0000782,partial_name,Cl 1 mg oral tablet,1309771000189101,False,ACL 500 mg + 125 mg oral tablet,ACL,0.06675830867363745,0,,,,,,CVL 12.5 mg oral tablet,0.8,,
+V5Q0000807,missing_strength,Obezita oral capsule,1545801000189107,True,Obezita 60 mg oral capsule,Obezita,0.9960399213236899,2,True,True,True,1.0,True,Obezita 60 mg oral capsule,1.0,True,True
+V5Q0000808,missing_both,Obezita,1545801000189107,True,Obezita 60 mg oral capsule,Obezita,0.9690025675608207,2,True,True,True,1.0,True,Obezita 60 mg oral capsule,1.0,True,True
+V5Q0000809,mixed_ocr,Obezia 6O mg oral capsule,1545801000189107,True,Obezita 60 mg oral capsule,Obezita,0.9675207669624531,2,True,True,True,1.0,True,Obezita 60 mg oral capsule,0.923076923076923,True,True
+V5Q0000810,missing_both,Trend,827041000189108,True,Trend 500 mg gastro-resistant oral tablet,Trend,0.8335666758637652,1,True,True,True,1.0,True,Trend 500 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0000811,missing_strength,Trend gastro-resistant oral tablet,827041000189108,True,Trend 500 mg gastro-resistant oral tablet,Trend,0.9971454458080944,1,True,True,True,1.0,True,Trend 500 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0000812,missing_form,Trend 500 mg,827041000189108,True,Trend 500 mg gastro-resistant oral tablet,Trend,0.987467069955516,1,True,True,True,1.0,True,Trend 500 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0000852,missing_form,Zeflo 400 mg,1301911000189106,True,Zeflo 400 mg oral tablet,Zeflo,0.9980921499013513,1,True,True,True,1.0,True,Zeflo 400 mg oral tablet,1.0,True,True
+V5Q0000853,missing_strength,Zeflo oral tablet,1301911000189106,True,Zeflo 400 mg oral tablet,Zeflo,0.9943519256193215,2,True,True,True,1.0,True,Zeflo 400 mg oral tablet,1.0,True,True
+V5Q0000854,partial_name,Zef 400 mg oral tablet,1301911000189106,True,Zeof 400 mg oral tablet,Zeof,0.8826200198238074,1,False,True,True,1.0,False,Zeof 400 mg oral tablet,0.8571428571428572,False,False
+V5Q0000891,missing_form,Zevo 500 mg,647991000189108,True,Zevo 500 mg oral tablet,Zevo,0.9977313095018824,2,True,True,True,1.0,True,Zevo 500 mg oral tablet,1.0,True,True
+V5Q0000892,name_typo,Zeivo 500 mg oral tablet,647991000189108,True,Zevo 500 mg oral tablet,Zevo,0.9596096066476684,2,True,True,True,1.0,True,Zevo 500 mg oral tablet,0.8888888888888888,True,True
+V5Q0000893,complete_clean,Zevo 500 mg oral tablet,647991000189108,True,Zevo 500 mg oral tablet,Zevo,0.9993601209798195,2,True,True,True,1.0,True,Zevo 500 mg oral tablet,1.0,True,True
+V5Q0000912,mixed_ocr,Pylobid B00 mg oral tablet,978811000189105,True,Phylobid 300 mg oral tablet,Phylobid,0.9777468791109049,2,True,True,True,1.0,True,Phylobid 300 mg oral tablet,0.9333333333333332,True,True
+V5Q0000913,name_typo,Phylojid 300 mg oral tablet,978811000189105,True,Phylobid 300 mg oral tablet,Phylobid,0.9261326168308355,1,True,True,True,1.0,True,Phylobid 300 mg oral tablet,0.875,True,True
+V5Q0000914,missing_strength,Phylobid oral tablet,978811000189105,True,Phylobid 300 mg oral tablet,Phylobid,0.9953384344422033,2,True,True,True,1.0,True,Phylobid 300 mg oral tablet,1.0,True,True
+V5Q0000957,name_typo,Hec0rt 6 mg oral tablet,538031000189102,True,Hecort 6 mg oral tablet,Hecort,0.7256645444066833,1,True,True,True,1.0,True,Hecort 6 mg oral tablet,0.8333333333333335,True,True
+V5Q0000958,form_abbreviation,Hecort 6 mg oral tab,538031000189102,True,Hecort 6 mg oral tablet,Hecort,0.9988139537345159,1,True,True,True,1.0,True,Hecort 6 mg oral tablet,1.0,True,True
+V5Q0000959,partial_name,Hec 6 mg oral tablet,538031000189102,False,Hecef 500 mg/vial powder for solution for injection,Hecef,7.580103266717206e-07,0,,,,,,Hubec 200 mg prolonged-release oral tablet,0.75,,
+V5Q0001035,complete_clean,Afixer 40 mg gastro-resistant oral tablet,2214531000189102,True,Afixer 40 mg gastro-resistant oral tablet,Afixer,0.9993601209798195,1,True,True,True,1.0,True,Afixer 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001036,missing_form,Afixer 40 mg,2214531000189102,True,Afixer 40 mg gastro-resistant oral tablet,Afixer,0.987467069955516,1,True,True,True,1.0,True,Afixer 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001037,missing_both,Afixer,2214531000189102,True,Afixer 40 mg gastro-resistant oral tablet,Afixer,0.8751074026995606,1,True,True,True,1.0,True,Afixer 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001056,missing_strength,Inzu SR prolonged-release oral tablet,1530521000189106,True,Inzu SR 1.5 mg prolonged-release oral tablet,Inzu SR,0.9973144661214287,1,True,True,True,1.0,True,Inzu SR 1.5 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001057,strength_ocr,Inzu SR l.5 mg prolonged-release oral tablet,1530521000189106,True,Inzu SR 1.5 mg prolonged-release oral tablet,Inzu SR,0.9984701481336901,1,True,True,True,1.0,True,Inzu SR 1.5 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001058,missing_both,Inzu SR,1530521000189106,True,Inzu SR 1.5 mg prolonged-release oral tablet,Inzu SR,0.8925240647311893,1,True,True,True,1.0,True,Inzu SR 1.5 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001077,strength_ocr,Ethamcip 5O0 mg oral tablet,529411000189108,True,Ethamcip 500 mg oral tablet,Ethamcip,0.998263888165757,2,True,True,True,1.0,True,Ethamcip 500 mg oral tablet,1.0,True,True
+V5Q0001078,name_typo,Ethamclp 500 mg oral tablet,529411000189108,True,Ethamcip 500 mg oral tablet,Ethamcip,0.9261326168308355,1,True,True,True,1.0,True,Ethamcip 500 mg oral tablet,0.875,True,True
+V5Q0001079,missing_form,Ethamcip 500 mg,529411000189108,True,Ethamcip 500 mg oral tablet,Ethamcip,0.9987475969660535,1,True,True,True,1.0,True,Ethamcip 500 mg oral tablet,1.0,True,True
+V5Q0001116,name_typo,Meliprikde 4 mg oral tablet,961251000189107,True,Melipride 4 mg oral tablet,Melipride,0.99499897309779,1,True,True,True,1.0,True,Melipride 4 mg oral tablet,0.9473684210526316,True,True
+V5Q0001117,missing_form,Melipride 4 mg,961251000189107,True,Melipride 4 mg oral tablet,Melipride,0.9985789925244402,1,True,True,True,1.0,True,Melipride 4 mg oral tablet,1.0,True,True
+V5Q0001118,partial_name,Meli 4 mg oral tablet,961251000189107,False,Metgli 1 mg + 500 mg modified-release oral tablet,Metgli,0.013294776744068823,0,,,,,,Meliv 300 mg oral tablet,0.8888888888888888,,
+V5Q0001161,strength_ocr,Pantakind A0 mg gastro-resistant oral tablet,649511000189102,True,Pantakind 40 mg gastro-resistant oral tablet,Pantakind,0.9984701481336901,2,True,True,True,1.0,True,Pantakind 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001162,complete_clean,Pantakind 40 mg gastro-resistant oral tablet,649511000189102,True,Pantakind 40 mg gastro-resistant oral tablet,Pantakind,0.9993601209798195,2,True,True,True,1.0,True,Pantakind 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001163,missing_strength,Pantakind gastro-resistant oral tablet,649511000189102,True,Pantakind 40 mg gastro-resistant oral tablet,Pantakind,0.9976109786559326,2,True,True,True,1.0,True,Pantakind 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001164,name_typo,Epimbate 25 mg oral tablet,903371000189108,True,Epimate 25 mg oral tablet,Epimate,0.9916873247020114,1,True,True,True,1.0,True,Epimate 25 mg oral tablet,0.9333333333333332,True,True
+V5Q0001165,missing_both,Epimate,903371000189108,True,Epimate 50 mg oral tablet,Epimate,0.9723403607969173,3,True,True,True,1.0,False,Epimate 50 mg oral tablet,1.0,True,True
+V5Q0001166,strength_ocr,Epimate 2S mg oral tablet,903371000189108,True,Epimate 25 mg oral tablet,Epimate,0.9982178279457086,3,True,True,True,1.0,True,Epimate 25 mg oral tablet,1.0,True,True
+V5Q0001239,name_typo,Emtiino 4 mg oral tablet,660781000189101,True,Emitino 4 mg oral tablet,Emitino,0.8635787530012445,2,True,True,True,1.0,True,Emitino 4 mg oral tablet,0.8571428571428572,True,True
+V5Q0001240,strength_ocr,Emitino A mg oral tablet,660781000189101,True,Emitino 4 mg oral tablet,Emitino,0.9981913850837697,2,True,True,True,1.0,True,Emitino 4 mg oral tablet,1.0,True,True
+V5Q0001241,missing_strength,Emitino oral tablet,660781000189101,True,Emitino 4 mg oral tablet,Emitino,0.9965047303314546,2,True,True,True,1.0,True,Emitino 4 mg oral tablet,1.0,True,True
+V5Q0001242,partial_name,Spect 75 mg oral capsule,920851000189107,True,Spectra 75 mg oral capsule,Spectra,0.731751874198525,1,True,True,True,1.0,True,Specet 10 mg oral tablet,0.9090909090909091,False,True
+V5Q0001243,complete_clean,Spectra 75 mg oral capsule,920851000189107,True,Spectra 75 mg oral capsule,Spectra,0.9993601209798195,1,True,True,True,1.0,True,Spectra 75 mg oral capsule,1.0,True,True
+V5Q0001244,missing_strength,Spectra oral capsule,920851000189107,True,Spectra 25 mg oral capsule,Spectra,0.9960399213236899,2,True,True,True,1.0,False,Spectra 25 mg oral capsule,1.0,True,True
+V5Q0001284,missing_form,Hoflo 200 mg,1234361000189105,True,Hoflo 200 mg oral tablet,Hoflo,0.9980921499013513,1,True,True,True,1.0,True,Hoflo 200 mg oral tablet,1.0,True,True
+V5Q0001285,missing_both,Hoflo,1234361000189105,True,Hoflo 200 mg oral tablet,Hoflo,0.9393065883915841,1,True,True,True,1.0,True,Hoflo 200 mg oral tablet,1.0,True,True
+V5Q0001286,strength_ocr,Hoflo 20O mg oral tablet,1234361000189105,True,Hoflo 200 mg oral tablet,Hoflo,0.9981913850837697,1,True,True,True,1.0,True,Hoflo 200 mg oral tablet,1.0,True,True
+V5Q0001326,form_abbreviation,Cortil 500 mcg oral tab,1866001000189101,True,Cortil 500 mcg oral tablet,Cortil,0.9989002517133686,1,True,True,True,1.0,True,Cortil 500 mcg oral tablet,1.0,True,True
+V5Q0001327,name_typo,Cortuil 500 mcg oral tablet,1866001000189101,True,Cortil 500 mcg oral tablet,Cortil,0.98809941392103,1,True,True,True,1.0,True,Cortil 500 mcg oral tablet,0.923076923076923,True,True
+V5Q0001328,missing_strength,Cortil oral tablet,1866001000189101,True,Cortil 500 mcg oral tablet,Cortil,0.9937730885749011,1,True,True,True,1.0,True,Cortil 500 mcg oral tablet,1.0,True,True
+V5Q0001335,strength_ocr,Neozid 6O0 mg oral tablet,2521591000189101,True,Neozid 600 mg oral tablet,Neozid,0.9982178279457086,1,True,True,True,1.0,True,Neozid 600 mg oral tablet,1.0,True,True
+V5Q0001336,mixed_ocr,Neoizd 6O0 mg oral tablet,2521591000189101,True,Neozid 600 mg oral tablet,Neozid,0.4945193162284675,1,True,True,True,1.0,True,Neozid 600 mg oral tablet,0.8333333333333335,True,True
+V5Q0001337,missing_both,Neozid,2521591000189101,True,Neozid 600 mg oral tablet,Neozid,0.9574467576697056,1,True,True,True,1.0,True,Neozid 600 mg oral tablet,1.0,True,True
+V5Q0001353,missing_both,Remvas,1845141000189101,True,Remvas 40 mg oral tablet,Remvas,0.9618651520578198,2,True,True,True,1.0,False,Remvas 40 mg oral tablet,1.0,True,True
+V5Q0001354,missing_form,Remvas 80 mg,1845141000189101,True,Remvas 80 mg oral tablet,Remvas,0.9980921499013513,1,True,True,True,1.0,True,Remvas 80 mg oral tablet,1.0,True,True
+V5Q0001355,name_typo,bRemvas 80 mg oral tablet,1845141000189101,True,Remvas 80 mg oral tablet,Remvas,0.9879380008411439,1,True,True,True,1.0,True,Remvas 80 mg oral tablet,0.923076923076923,True,True
+V5Q0001392,missing_both,Itrastar,1986391000189104,True,Itrastar 100 mg oral capsule,Itrastar,0.9739466581637097,2,True,True,True,1.0,False,Itrastar 100 mg oral capsule,1.0,True,True
+V5Q0001393,name_typo,tIrastar 200 mg oral capsule,1986391000189104,True,Itrastar 200 mg oral capsule,Itrastar,0.9269297404832773,1,True,True,True,1.0,True,Itrastar 200 mg oral capsule,0.875,True,True
+V5Q0001394,complete_clean,Itrastar 200 mg oral capsule,1986391000189104,True,Itrastar 200 mg oral capsule,Itrastar,0.9993601209798195,1,True,True,True,1.0,True,Itrastar 200 mg oral capsule,1.0,True,True
+V5Q0001404,strength_ocr,Epimate S0 mg oral tablet,852261000189103,True,Epimate 50 mg oral tablet,Epimate,0.9982178279457086,3,True,True,True,1.0,True,Epimate 50 mg oral tablet,1.0,True,True
+V5Q0001405,missing_both,Epimate,852261000189103,True,Epimate 50 mg oral tablet,Epimate,0.9723403607969173,3,True,True,True,1.0,True,Epimate 50 mg oral tablet,1.0,True,True
+V5Q0001406,missing_form,Epimate 50 mg,852261000189103,True,Epimate 50 mg oral tablet,Epimate,0.9983661544492982,1,True,True,True,1.0,True,Epimate 50 mg oral tablet,1.0,True,True
+V5Q0001434,missing_both,Sumitrex,651861000189101,True,Sumitrex 25 mg oral tablet,Sumitrex,0.9792178629896954,6,True,True,True,0.8333333333333334,False,Sumitrex 25 mg oral tablet,1.0,True,True
+V5Q0001435,name_typo,Sumitre 50 mg oral tablet,651861000189101,True,Sumitrex 50 mg oral tablet,Sumitrex,0.9916873247020114,2,True,True,True,1.0,True,Sumitrex 50 mg oral tablet,0.9333333333333332,True,True
+V5Q0001436,partial_name,Sumit 50 mg oral tablet,651861000189101,True,Suminat 50 mg oral tablet,Suminat,0.728845728924511,2,False,True,True,1.0,False,Suminat 50 mg oral tablet,0.8333333333333335,False,False
+V5Q0001440,name_typo,Terapsal 250 mg oral capsule,1141551000189100,True,Terapal 250 mg oral capsule,Terapal,0.9917907526308043,1,True,True,True,1.0,True,Terapal 250 mg oral capsule,0.9333333333333332,True,True
+V5Q0001441,missing_form,Terapal 250 mg,1141551000189100,True,Terapal 250 mg oral capsule,Terapal,0.9983475115384959,1,True,True,True,1.0,True,Terapal 250 mg oral capsule,1.0,True,True
+V5Q0001442,mixed_ocr,Terapl 2S0 mg oral capsule,1141551000189100,True,Terapal 250 mg oral capsule,Terapal,0.9681326577442452,2,True,True,True,1.0,True,Terapal 250 mg oral capsule,0.923076923076923,True,True
+V5Q0001443,mixed_ocr,Dicl0max 10O mg prolonged-release oral tablet,925141000189105,True,Diclomax 100 mg prolonged-release oral tablet,Diclomax,0.8571520041660278,2,True,True,True,1.0,True,Diclomax 100 mg prolonged-release oral tablet,0.875,True,True
+V5Q0001444,missing_strength,Diclomax prolonged-release oral tablet,925141000189105,True,Diclomax 100 mg prolonged-release oral tablet,Diclomax,0.9973633921833643,2,True,True,True,1.0,True,Diclomax 100 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001445,missing_both,Diclomax,925141000189105,True,Diclomax 50 mg oral tablet,Diclomax,0.9792178629896954,3,True,True,True,1.0,False,Diclomax 50 mg oral tablet,1.0,True,True
+V5Q0001512,missing_strength,GTN-Pro prolonged-release oral tablet,2460291000189108,True,GTN-Pro 2.6 mg prolonged-release oral tablet,GTN-Pro,0.9973144661214287,2,True,True,True,1.0,True,GTN-Pro 2.6 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001513,missing_both,GTN-Pro,2460291000189108,True,GTN-Pro 2.6 mg prolonged-release oral tablet,GTN-Pro,0.8925240647311893,2,True,True,True,1.0,True,GTN-Pro 2.6 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001514,name_typo,GTNvPro 2.6 mg prolonged-release oral tablet,2460291000189108,True,GTN-Pro 2.6 mg prolonged-release oral tablet,GTN-Pro,0.8821560028861859,1,True,True,True,1.0,True,GTN-Pro 2.6 mg prolonged-release oral tablet,0.8571428571428572,True,True
+V5Q0001518,form_abbreviation,PC Cot 6 mg oral tab,1163411000189108,True,PC Cot 6 mg oral tablet,PC Cot,0.9988139537345159,1,True,True,True,1.0,True,PC Cot 6 mg oral tablet,1.0,True,True
+V5Q0001519,missing_form,PC Cot 6 mg,1163411000189108,True,PC Cot 6 mg oral tablet,PC Cot,0.9977313095018824,1,True,True,True,1.0,True,PC Cot 6 mg oral tablet,1.0,True,True
+V5Q0001520,partial_name,PC C 6 mg oral tablet,1163411000189108,True,PC Cot 6 mg oral tablet,PC Cot,0.4393135207181936,1,True,True,True,1.0,True,PC Cot 6 mg oral tablet,0.8,True,True
+V5Q0001545,missing_form,Dispitor 20 mg,765211000189100,True,Dispitor 20 mg oral tablet,Dispitor,0.9985789925244402,1,True,True,True,1.0,True,Dispitor 20 mg oral tablet,1.0,True,True
+V5Q0001546,missing_both,Dispitor,765211000189100,True,Dispitor 20 mg oral tablet,Dispitor,0.9792178629896954,4,True,True,True,1.0,True,Dispitor 20 mg oral tablet,1.0,True,True
+V5Q0001547,form_abbreviation,Dispitor 20 mg oral tab,765211000189100,True,Dispitor 20 mg oral tablet,Dispitor,0.9989002517133686,1,True,True,True,1.0,True,Dispitor 20 mg oral tablet,1.0,True,True
+V5Q0001599,partial_name,Fenol 120 mg oral tablet,1221121000189103,False,Fenmol 400 mg + 325 mg oral tablet,Fenmol,0.7815669854745176,0,,,,,,FENCOL 250 mg oral capsule,0.9090909090909091,,
+V5Q0001600,missing_form,Fenolast 120 mg,1221121000189103,True,Fenolast 120 mg oral tablet,Fenolast,0.9987475969660535,1,True,True,True,1.0,True,Fenolast 120 mg oral tablet,1.0,True,True
+V5Q0001601,missing_both,Fenolast,1221121000189103,True,Fenolast 120 mg oral tablet,Fenolast,0.9766522261411266,1,True,True,True,1.0,True,Fenolast 120 mg oral tablet,1.0,True,True
+V5Q0001614,missing_strength,Depsol oral tablet,915901000189104,True,Depsol 75 mg oral tablet,Depsol,0.9955815972788861,2,True,True,True,1.0,False,Depsol 75 mg oral tablet,1.0,True,True
+V5Q0001615,name_typo,DepsoI 25 mg oral tablet,915901000189104,True,Depsonil 25 mg oral tablet,Depsonil,0.8653077316350951,1,False,True,True,1.0,False,Depsonil 25 mg oral tablet,0.8571428571428572,False,True
+V5Q0001616,missing_form,Depsol 25 mg,915901000189104,True,Depsol 25 mg oral tablet,Depsol,0.9980921499013513,1,True,True,True,1.0,True,Depsol 25 mg oral tablet,1.0,True,True
+V5Q0001623,missing_form,Idezovir L 800 mg,1329031000189107,True,Idezovir L 800 mg oral tablet,Idezovir L,0.9989946233886484,1,True,True,True,1.0,True,Idezovir L 800 mg oral tablet,1.0,True,True
+V5Q0001624,missing_strength,Idezovir L oral tablet,1329031000189107,True,Idezovir L 800 mg oral tablet,Idezovir L,0.9957944895603629,1,True,True,True,1.0,True,Idezovir L 800 mg oral tablet,1.0,True,True
+V5Q0001625,missing_both,Idezovir L,1329031000189107,True,Idezovir L 800 mg oral tablet,Idezovir L,0.9856073565086032,1,True,True,True,1.0,True,Idezovir L 800 mg oral tablet,1.0,True,True
+V5Q0001638,complete_clean,Pen-m 40 mg oral tablet,505341000189106,True,Pen-m 40 mg oral tablet,Pen-m,0.9993601209798195,1,True,True,True,1.0,True,Pen-m 40 mg oral tablet,1.0,True,True
+V5Q0001639,name_typo,en-m 40 mg oral tablet,505341000189106,True,Pen-m 40 mg oral tablet,Pen-m,0.9592838807277777,1,True,True,True,1.0,True,Pen-m 40 mg oral tablet,0.8888888888888888,True,True
+V5Q0001640,strength_ocr,Pen-m A0 mg oral tablet,505341000189106,True,Pen-m 40 mg oral tablet,Pen-m,0.9981621984685081,1,True,True,True,1.0,True,Pen-m 40 mg oral tablet,1.0,True,True
+V5Q0001644,mixed_ocr,Psbchotill l0 mg oral tablet,1443011000189108,True,Psychotill 10 mg oral tablet,Psychotill,0.9207321444686243,1,True,True,True,1.0,True,Psychotill 10 mg oral tablet,0.9,True,True
+V5Q0001645,name_typo,Psyhotill 10 mg oral tablet,1443011000189108,True,Psychotill 10 mg oral tablet,Psychotill,0.9950291070740973,1,True,True,True,1.0,True,Psychotill 10 mg oral tablet,0.9473684210526316,True,True
+V5Q0001646,missing_form,Psychotill 10 mg,1443011000189108,True,Psychotill 10 mg oral tablet,Psychotill,0.9988834688349869,1,True,True,True,1.0,True,Psychotill 10 mg oral tablet,1.0,True,True
+V5Q0001653,partial_name,Tel 40 mg oral tablet,1674771000189104,False,Telz 40 mg oral tablet,Telz,0.881668702732451,0,,,,,,Telz 40 mg oral tablet,0.8571428571428572,,
+V5Q0001654,missing_both,Telmiheal,1674771000189104,True,Telmiheal 40 mg oral tablet,Telmiheal,0.9839053281845599,1,True,True,True,1.0,True,Telmiheal 40 mg oral tablet,1.0,True,True
+V5Q0001655,strength_ocr,Telmiheal A0 mg oral tablet,1674771000189104,True,Telmiheal 40 mg oral tablet,Telmiheal,0.998263888165757,1,True,True,True,1.0,True,Telmiheal 40 mg oral tablet,1.0,True,True
+V5Q0001686,missing_strength,Ingaquin oral tablet,1307831000189103,True,Ingaquin 250 mg oral tablet,Ingaquin,0.9953384344422033,1,True,True,True,1.0,True,Ingaquin 250 mg oral tablet,1.0,True,True
+V5Q0001687,complete_clean,Ingaquin 250 mg oral tablet,1307831000189103,True,Ingaquin 250 mg oral tablet,Ingaquin,0.9993601209798195,1,True,True,True,1.0,True,Ingaquin 250 mg oral tablet,1.0,True,True
+V5Q0001688,strength_ocr,Ingaquin Z50 mg oral tablet,1307831000189103,True,Ingaquin 250 mg oral tablet,Ingaquin,0.998263888165757,1,True,True,True,1.0,True,Ingaquin 250 mg oral tablet,1.0,True,True
+V5Q0001698,strength_ocr,Nasformin SR 50O mg prolonged-release oral tablet,1272471000189103,True,Nasformin SR 500 mg prolonged-release oral tablet,Nasformin SR,0.9985011906507475,1,True,True,True,1.0,True,Nasformin SR 500 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001699,name_typo,Nasforin SR 500 mg prolonged-release oral tablet,1272471000189103,True,Nasformin SR 500 mg prolonged-release oral tablet,Nasformin SR,0.9966590863379496,1,True,True,True,1.0,True,Nasformin SR 500 mg prolonged-release oral tablet,0.9565217391304348,True,True
+V5Q0001700,missing_both,Nasformin SR,1272471000189103,True,Nasformin SR 500 mg prolonged-release oral tablet,Nasformin SR,0.9596777290671574,1,True,True,True,1.0,True,Nasformin SR 500 mg prolonged-release oral tablet,1.0,True,True
+V5Q0001728,partial_name,Ci 250 mg oral tablet,603401000189106,False,Cif 250 mg oral tablet,Cif,0.4881461824895422,0,,,,,,Cif 250 mg oral tablet,0.8,,
+V5Q0001729,name_typo,Ceiprind 250 mg oral tablet,603401000189106,True,Ciprind 250 mg oral tablet,Ciprind,0.9917411504149667,1,True,True,True,1.0,True,Ciprind 250 mg oral tablet,0.9333333333333332,True,True
+V5Q0001730,missing_both,Ciprind,603401000189106,True,Ciprind 500 mg oral tablet,Ciprind,0.9690025675608207,2,True,True,True,1.0,False,Ciprind 500 mg oral tablet,1.0,True,True
+V5Q0001758,mixed_ocr,Telsarta A0 mg oral tablet,572201000189100,True,Telsartan 20 mg oral tablet,Telsartan,0.9831254577443364,3,True,True,True,1.0,False,Telsartan 20 mg oral tablet,0.9411764705882352,True,True
+V5Q0001759,complete_clean,Telsartan 40 mg oral tablet,572201000189100,True,Telsartan 40 mg oral tablet,Telsartan,0.9993601209798195,1,True,True,True,1.0,True,Telsartan 40 mg oral tablet,1.0,True,True
+V5Q0001760,missing_form,Telsartan 40 mg,572201000189100,True,Telsartan 40 mg oral tablet,Telsartan,0.9987475969660535,1,True,True,True,1.0,True,Telsartan 40 mg oral tablet,1.0,True,True
+V5Q0001809,strength_ocr,Wadnaha 1O mg oral tablet,2711481000189105,True,Wadnaha 10 mg oral tablet,Wadnaha,0.9982178279457086,1,True,True,True,1.0,True,Wadnaha 10 mg oral tablet,1.0,True,True
+V5Q0001810,missing_form,Wadnaha 10 mg,2711481000189105,True,Wadnaha 10 mg oral tablet,Wadnaha,0.9983661544492982,1,True,True,True,1.0,True,Wadnaha 10 mg oral tablet,1.0,True,True
+V5Q0001811,name_typo,Wadnoha 10 mg oral tablet,2711481000189105,True,Wadnaha 10 mg oral tablet,Wadnaha,0.8653077316350951,1,True,True,True,1.0,True,Wadnaha 10 mg oral tablet,0.8571428571428572,True,True
+V5Q0001827,missing_both,Ondavom,833871000189103,True,Ondavom 8 mg oral tablet,Ondavom,0.9755094506251574,2,True,True,True,1.0,False,Ondavom 8 mg oral tablet,1.0,True,True
+V5Q0001828,missing_strength,Ondavom oral tablet,833871000189103,True,Ondavom 8 mg oral tablet,Ondavom,0.9965047303314546,2,True,True,True,1.0,False,Ondavom 8 mg oral tablet,1.0,True,True
+V5Q0001829,missing_form,Ondavom 4 mg,833871000189103,True,Ondavom 4 mg oral tablet,Ondavom,0.9980921499013513,1,True,True,True,1.0,True,Ondavom 4 mg oral tablet,1.0,True,True
+V5Q0001863,strength_ocr,Tecpan 4O mg gastro-resistant oral tablet,2212921000189101,True,Tecpan 40 mg gastro-resistant oral tablet,Tecpan,0.9984474939471136,1,True,True,True,1.0,True,Tecpan 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001864,missing_both,Tecpan,2212921000189101,True,Tecpan 40 mg gastro-resistant oral tablet,Tecpan,0.8751074026995606,1,True,True,True,1.0,True,Tecpan 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0001865,mixed_ocr,Tecjpan A0 mg gastro-resistant oral tablet,2212921000189101,True,Tecpan 40 mg gastro-resistant oral tablet,Tecpan,0.9732709560300603,1,True,True,True,1.0,True,Tecpan 40 mg gastro-resistant oral tablet,0.923076923076923,True,True
+V5Q0001878,missing_both,Maxithrol,1409491000189101,True,Maxithrol 250 mg oral tablet,Maxithrol,0.9818969665023771,1,True,True,True,1.0,True,Maxithrol 250 mg oral tablet,1.0,True,True
+V5Q0001879,complete_clean,Maxithrol 250 mg oral tablet,1409491000189101,True,Maxithrol 250 mg oral tablet,Maxithrol,0.9993601209798195,1,True,True,True,1.0,True,Maxithrol 250 mg oral tablet,1.0,True,True
+V5Q0001880,mixed_ocr,Maxlthrol 2S0 mg oral tablet,1409491000189101,True,Maxithrol 250 mg oral tablet,Maxithrol,0.8862107634577677,1,True,True,True,1.0,True,Maxithrol 250 mg oral tablet,0.8888888888888888,True,True
+V5Q0001896,complete_clean,Illah 10 mg oral tablet,1116281000189106,True,Illah 10 mg oral tablet,Illah,0.9993601209798195,1,True,True,True,1.0,True,Illah 10 mg oral tablet,1.0,True,True
+V5Q0001897,missing_strength,Illah oral tablet,1116281000189106,True,Illah 10 mg oral tablet,Illah,0.9952945318062153,1,True,True,True,1.0,True,Illah 10 mg oral tablet,1.0,True,True
+V5Q0001898,strength_ocr,Illah 1O mg oral tablet,1116281000189106,True,Illah 10 mg oral tablet,Illah,0.9981621984685081,1,True,True,True,1.0,True,Illah 10 mg oral tablet,1.0,True,True
+V5Q0001944,missing_form,Modipin 30 mg,568051000189102,True,Modipin 30 mg oral capsule,Modipin,0.9980921499013513,1,True,True,True,1.0,True,Modipin 30 mg oral capsule,1.0,True,True
+V5Q0001945,missing_both,Modipin,568051000189102,True,Modipin 30 mg oral capsule,Modipin,0.9690025675608207,1,True,True,True,1.0,True,Modipin 30 mg oral capsule,1.0,True,True
+V5Q0001946,complete_clean,Modipin 30 mg oral capsule,568051000189102,True,Modipin 30 mg oral capsule,Modipin,0.9993601209798195,1,True,True,True,1.0,True,Modipin 30 mg oral capsule,1.0,True,True
+V5Q0002001,name_typo,Klz 200 mg oral tablet,588201000189106,False,KLS 4 mg/mL eye solution,KLS,0.00021253032727646293,0,,,,,,Ekloz 100 mg oral tablet,0.75,,
+V5Q0002002,strength_ocr,Kzl 20O mg oral tablet,588201000189106,True,Kzl 200 mg oral tablet,Kzl,0.9981298220956659,1,True,True,True,1.0,True,Kzl 200 mg oral tablet,1.0,True,True
+V5Q0002003,missing_both,Kzl,588201000189106,True,Kzl 200 mg oral tablet,Kzl,0.8595156235727669,1,True,True,True,1.0,True,Kzl 200 mg oral tablet,1.0,True,True
+V5Q0002025,missing_both,Inditel,808211000189108,True,Inditel 40 mg oral tablet,Inditel,0.9723403607969173,3,True,True,True,1.0,True,Inditel 40 mg oral tablet,1.0,True,True
+V5Q0002026,name_typo,Indtel 40 mg oral tablet,808211000189108,True,Inditel 40 mg oral tablet,Inditel,0.9879380008411439,1,True,True,True,1.0,True,Inditel 40 mg oral tablet,0.923076923076923,True,True
+V5Q0002027,strength_ocr,Inditel A0 mg oral tablet,808211000189108,True,Inditel 40 mg oral tablet,Inditel,0.9982178279457086,3,True,True,True,1.0,True,Inditel 40 mg oral tablet,1.0,True,True
+V5Q0002127,partial_name,Axet 40 mg oral tablet,468701000189107,True,Xet 40 mg oral tablet,Xet,0.881668702732451,1,False,True,True,1.0,False,Xet 40 mg oral tablet,0.8571428571428572,False,False
+V5Q0002128,strength_ocr,Axeten 4O mg oral tablet,468701000189107,True,Axeten 40 mg oral tablet,Axeten,0.9981913850837697,2,True,True,True,1.0,True,Axeten 40 mg oral tablet,1.0,True,True
+V5Q0002129,missing_strength,Axeten oral tablet,468701000189107,True,Axeten 40 mg oral tablet,Axeten,0.9955815972788861,2,True,True,True,1.0,True,Axeten 40 mg oral tablet,1.0,True,True
+V5Q0002166,complete_clean,Zemi 320 mg oral tablet,2024751000189104,True,Zemi 320 mg oral tablet,Zemi,0.9993601209798195,1,True,True,True,1.0,True,Zemi 320 mg oral tablet,1.0,True,True
+V5Q0002167,missing_form,Zemi 320 mg,2024751000189104,True,Zemi 320 mg oral tablet,Zemi,0.9977313095018824,1,True,True,True,1.0,True,Zemi 320 mg oral tablet,1.0,True,True
+V5Q0002168,mixed_ocr,Zmei 3Z0 mg oral tablet,2024751000189104,True,Zemi 320 mg oral tablet,Zemi,0.04387762534566068,1,True,True,True,1.0,True,Zemi 320 mg oral tablet,0.75,True,True
+V5Q0002223,missing_strength,Odipine oral tablet,777381000189104,True,Odipine 5 mg oral tablet,Odipine,0.9965047303314546,2,True,True,True,1.0,True,Odipine 5 mg oral tablet,1.0,True,True
+V5Q0002224,strength_ocr,Odipine S mg oral tablet,777381000189104,True,Odipine 5 mg oral tablet,Odipine,0.9981913850837697,2,True,True,True,1.0,True,Odipine 5 mg oral tablet,1.0,True,True
+V5Q0002225,form_abbreviation,Odipine 5 mg oral tab,777381000189104,True,Odipine 5 mg oral tablet,Odipine,0.9988460320468048,1,True,True,True,1.0,True,Odipine 5 mg oral tablet,1.0,True,True
+V5Q0002259,missing_both,Zacet,1079961000189103,True,Zacet 10 mg oral tablet,Zacet,0.945232466883998,1,True,True,True,1.0,True,Zacet 10 mg oral tablet,1.0,True,True
+V5Q0002260,name_typo,Zacjet 10 mg oral tablet,1079961000189103,True,Zacet 10 mg oral tablet,Zacet,0.9800566703710852,1,True,True,True,1.0,True,Zacet 10 mg oral tablet,0.9090909090909091,True,True
+V5Q0002261,partial_name,Zac 10 mg oral tablet,1079961000189103,False,Zac 10 mg oral tablet,Zac,0.9993601209798195,0,,,,,,Zac 10 mg oral tablet,1.0,,
+V5Q0002280,missing_strength,Olminac SR prolonged-release oral tablet,2704701000189105,True,Olminac SR 200 mg prolonged-release oral tablet,Olminac SR,0.9974521391876633,1,True,True,True,1.0,True,Olminac SR 200 mg prolonged-release oral tablet,1.0,True,True
+V5Q0002281,name_typo,Olminac xSR 200 mg prolonged-release oral tablet,2704701000189105,True,Olminac SR 200 mg prolonged-release oral tablet,Olminac SR,0.9961170727372535,1,True,True,True,1.0,True,Olminac SR 200 mg prolonged-release oral tablet,0.9523809523809522,True,True
+V5Q0002282,missing_form,Olminac SR 200 mg,2704701000189105,True,Olminac SR 200 mg prolonged-release oral tablet,Olminac SR,0.9937009078444545,1,True,True,True,1.0,True,Olminac SR 200 mg prolonged-release oral tablet,1.0,True,True
+V5Q0002289,missing_form,Cepy O 200 mg,870031000189102,True,Cepy O 200 mg oral tablet,Cepy O,0.9983661544492982,1,True,True,True,1.0,True,Cepy O 200 mg oral tablet,1.0,True,True
+V5Q0002290,mixed_ocr,zepy O 2O0 mg oral tablet,870031000189102,True,Cepy O 200 mg oral tablet,Cepy O,0.4945193162284675,3,True,True,True,1.0,True,Cepy O 200 mg oral tablet,0.8333333333333335,True,True
+V5Q0002291,complete_clean,Cepy O 200 mg oral tablet,870031000189102,True,Cepy O 200 mg oral tablet,Cepy O,0.9993601209798195,1,True,True,True,1.0,True,Cepy O 200 mg oral tablet,1.0,True,True
+V5Q0002319,missing_both,Azisafe,763261000189102,True,Azisafe 500 mg oral tablet,Azisafe,0.9690025675608207,3,True,True,True,1.0,False,Azisafe 500 mg oral tablet,1.0,True,True
+V5Q0002320,missing_form,Azisafe 250 mg,763261000189102,True,Azisafe 250 mg oral tablet,Azisafe,0.9985789925244402,1,True,True,True,1.0,True,Azisafe 250 mg oral tablet,1.0,True,True
+V5Q0002321,partial_name,Azi 250 mg oral tablet,763261000189102,False,Nazi 250 mg oral tablet,Nazi,0.8826200198238074,0,,,,,,Nazi 250 mg oral tablet,0.8571428571428572,,
+V5Q0002352,mixed_ocr,CIonax l mg oral tablet,1304991000189103,True,Clonax 2 mg oral tablet,Clonax,0.47913477508650054,6,True,True,True,0.6666666666666666,False,Clonax 2 mg oral tablet,0.8333333333333335,True,True
+V5Q0002353,missing_both,Clonax,1304991000189103,True,Clonax 2 mg oral tablet,Clonax,0.9661001037734758,6,True,True,True,0.8333333333333334,False,Clonax 2 mg oral tablet,1.0,True,True
+V5Q0002354,partial_name,Clona 1 mg oral tablet,1304991000189103,True,Clonax 1 mg oral tablet,Clonax,0.979892383393804,2,True,True,True,1.0,True,Clonax 1 mg oral tablet,0.9090909090909091,True,True
+V5Q0002427,missing_form,Torlow 40 mg,1824681000189102,True,Torlow 40 mg oral tablet,Torlow,0.9980921499013513,1,True,True,True,1.0,True,Torlow 40 mg oral tablet,1.0,True,True
+V5Q0002428,complete_clean,Torlow 40 mg oral tablet,1824681000189102,True,Torlow 40 mg oral tablet,Torlow,0.9993601209798195,1,True,True,True,1.0,True,Torlow 40 mg oral tablet,1.0,True,True
+V5Q0002429,form_abbreviation,Torlow 40 mg oral tab,1824681000189102,True,Torlow 40 mg oral tablet,Torlow,0.9988460320468048,1,True,True,True,1.0,True,Torlow 40 mg oral tablet,1.0,True,True
+V5Q0002445,form_abbreviation,Clonapax 500 mcg oral tab,1467221000189105,True,Clonapax 500 mcg oral tablet,Clonapax,0.9989442848502386,2,True,True,True,1.0,True,Clonapax 500 mcg oral tablet,1.0,True,True
+V5Q0002446,missing_strength,Clonapax oral tablet,1467221000189105,True,Clonapax 1 mg oral tablet,Clonapax,0.9966605198815165,4,True,True,True,1.0,False,Clonapax 1 mg oral tablet,1.0,True,True
+V5Q0002447,missing_both,Clonapax,1467221000189105,True,Clonapax 1 mg oral tablet,Clonapax,0.9816373945270125,4,True,True,True,1.0,False,Clonapax 1 mg oral tablet,1.0,True,True
+V5Q0002457,name_typo,Tolpern 150 mg oral tablet,1502531000189100,True,Tolperin 150 mg oral tablet,Tolperin,0.9917411504149667,1,True,True,True,1.0,True,Tolperin 150 mg oral tablet,0.9333333333333332,True,True
+V5Q0002458,missing_strength,Tolperin oral tablet,1502531000189100,True,Tolperin 150 mg oral tablet,Tolperin,0.9953384344422033,1,True,True,True,1.0,True,Tolperin 150 mg oral tablet,1.0,True,True
+V5Q0002459,complete_clean,Tolperin 150 mg oral tablet,1502531000189100,True,Tolperin 150 mg oral tablet,Tolperin,0.9993601209798195,1,True,True,True,1.0,True,Tolperin 150 mg oral tablet,1.0,True,True
+V5Q0002484,name_typo,Cpox 500 mg oral tablet,422291000189100,True,Cypox 500 mg oral tablet,Cypox,0.9596096066476684,1,True,True,True,1.0,True,Cypox 500 mg oral tablet,0.8888888888888888,True,True
+V5Q0002485,strength_ocr,Cypox 5O0 mg oral tablet,422291000189100,True,Cypox 500 mg oral tablet,Cypox,0.9981913850837697,1,True,True,True,1.0,True,Cypox 500 mg oral tablet,1.0,True,True
+V5Q0002486,missing_both,Cypox,422291000189100,True,Cypox 500 mg oral tablet,Cypox,0.9393065883915841,1,True,True,True,1.0,True,Cypox 500 mg oral tablet,1.0,True,True
+V5Q0002490,strength_ocr,Aripicad 3O mg oral tablet,1940471000189102,True,Aripicad 30 mg oral tablet,Aripicad,0.9982418940736263,3,True,True,True,1.0,True,Aripicad 30 mg oral tablet,1.0,True,True
+V5Q0002491,missing_strength,Aripicad oral tablet,1940471000189102,True,Aripicad 30 mg oral tablet,Aripicad,0.9960399213236899,3,True,True,True,1.0,True,Aripicad 30 mg oral tablet,1.0,True,True
+V5Q0002492,missing_form,Aripicad 30 mg,1940471000189102,True,Aripicad 30 mg oral tablet,Aripicad,0.9985789925244402,1,True,True,True,1.0,True,Aripicad 30 mg oral tablet,1.0,True,True
+V5Q0002511,missing_form,Eurepa 1 mg,795091000189100,True,Eurepa 1 mg oral tablet,Eurepa,0.9977313095018824,1,True,True,True,1.0,True,Eurepa 1 mg oral tablet,1.0,True,True
+V5Q0002512,name_typo,Eburepa 1 mg oral tablet,795091000189100,True,Eurepa 1 mg oral tablet,Eurepa,0.987846039883647,1,True,True,True,1.0,True,Eurepa 1 mg oral tablet,0.923076923076923,True,True
+V5Q0002513,mixed_ocr,Eugepa l mg oral tablet,795091000189100,True,Eurepa 2 mg oral tablet,Eurepa,0.47913477508650054,3,True,True,True,1.0,False,Eurepa 2 mg oral tablet,0.8333333333333335,True,True
+V5Q0002514,partial_name,Pa 37.5 mg prolonged-release oral tablet,1720061000189105,False,Paa 100 mg + 325 mg oral tablet,Paa,0.012391797975050262,0,,,,,,Pan 40 mg gastro-resistant oral tablet,0.8,,
+V5Q0002515,name_typo,ParotCR 37.5 mg prolonged-release oral tablet,1720061000189105,True,Parot-CR 37.5 mg prolonged-release oral tablet,Parot-CR,0.9922932989598268,1,True,True,True,1.0,True,Parot-CR 37.5 mg prolonged-release oral tablet,0.9333333333333332,True,True
+V5Q0002516,missing_form,Parot-CR 37.5 mg,1720061000189105,True,Parot-CR 37.5 mg prolonged-release oral tablet,Parot-CR,0.9928051253182842,1,True,True,True,1.0,True,Parot-CR 37.5 mg prolonged-release oral tablet,1.0,True,True
+V5Q0002538,missing_strength,Zorbin oral tablet,561351000189108,True,Zorbin 40 mg oral tablet,Zorbin,0.9955815972788861,2,True,True,True,1.0,False,Zorbin 40 mg oral tablet,1.0,True,True
+V5Q0002539,mixed_ocr,Zorbik Z0 mg oral tablet,561351000189108,True,Zorbin 40 mg oral tablet,Zorbin,0.48714446684463536,2,True,True,True,1.0,False,Zorbin 40 mg oral tablet,0.8333333333333335,True,True
+V5Q0002540,missing_form,Zorbin 20 mg,561351000189108,True,Zorbin 20 mg oral tablet,Zorbin,0.9980921499013513,1,True,True,True,1.0,True,Zorbin 20 mg oral tablet,1.0,True,True
+V5Q0002544,missing_strength,Sharaz gastro-resistant oral tablet,1564651000189104,True,Sharaz 20 mg gastro-resistant oral tablet,Sharaz,0.9974859405167724,1,True,True,True,1.0,True,Sharaz 20 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0002545,strength_ocr,Sharaz Z0 mg gastro-resistant oral tablet,1564651000189104,True,Sharaz 20 mg gastro-resistant oral tablet,Sharaz,0.9984474939471136,1,True,True,True,1.0,True,Sharaz 20 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0002546,form_abbreviation,Sharaz 20 mg gastro-resistant oral tab,1564651000189104,True,Sharaz 20 mg gastro-resistant oral tablet,Sharaz,0.9991046527031492,1,True,True,True,1.0,True,Sharaz 20 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0002547,missing_both,Oxan,1359201000189108,True,Oxan 400 mg oral tablet,Oxan,0.9096740357970333,2,True,True,True,1.0,False,Oxan 400 mg oral tablet,1.0,True,True
+V5Q0002548,missing_strength,Oxan oral tablet,1359201000189108,True,Oxan 400 mg oral tablet,Oxan,0.9938994960611147,2,True,True,True,1.0,False,Oxan 400 mg oral tablet,1.0,True,True
+V5Q0002549,strength_ocr,Oxan Z00 mg oral tablet,1359201000189108,True,Oxan 400 mg oral tablet,Oxan,0.9981621984685081,2,True,True,True,1.0,False,Oxan 400 mg oral tablet,1.0,True,True
+V5Q0002571,strength_ocr,Sumitrex Z5 mg oral tablet,413761000189101,True,Sumitrex 25 mg oral tablet,Sumitrex,0.9982418940736263,4,True,True,True,1.0,True,Sumitrex 25 mg oral tablet,1.0,True,True
+V5Q0002572,complete_clean,Sumitrex 25 mg oral tablet,413761000189101,True,Sumitrex 25 mg oral tablet,Sumitrex,0.9993601209798195,1,True,True,True,1.0,True,Sumitrex 25 mg oral tablet,1.0,True,True
+V5Q0002573,form_abbreviation,Sumitrex 25 mg oral tab,413761000189101,True,Sumitrex 25 mg oral tablet,Sumitrex,0.9989002517133686,1,True,True,True,1.0,True,Sumitrex 25 mg oral tablet,1.0,True,True
+V5Q0002574,missing_form,Direkt 500 mg,761141000189109,True,Direkt 500 mg oral tablet,Direkt,0.9983661544492982,1,True,True,True,1.0,True,Direkt 500 mg oral tablet,1.0,True,True
+V5Q0002575,partial_name,Direk 500 mg oral tablet,761141000189109,True,Direkt 500 mg oral tablet,Direkt,0.980206387393931,1,True,True,True,1.0,True,Direkt 500 mg oral tablet,0.9090909090909091,True,True
+V5Q0002576,missing_strength,Direkt oral tablet,761141000189109,True,Direkt 250 mg oral tablet,Direkt,0.9947333380175497,3,True,True,True,1.0,False,Direkt 250 mg oral tablet,1.0,True,True
+V5Q0002586,partial_name,Sp 1 mg oral tablet,1842281000189107,False,DSP 50 mg + 325 mg + 10 mg oral tablet,DSP,0.030358160930387196,0,,,,,,Lsp 50 mg oral tablet,0.8,,
+V5Q0002587,missing_form,Spenzo 1 mg,1842281000189107,True,Spenzo 1 mg oral tablet,Spenzo,0.9977313095018824,1,True,True,True,1.0,True,Spenzo 1 mg oral tablet,1.0,True,True
+V5Q0002588,missing_both,Spenzo,1842281000189107,True,Spenzo 1 mg oral tablet,Spenzo,0.9661001037734758,3,True,True,True,1.0,True,Spenzo 1 mg oral tablet,1.0,True,True
+V5Q0002595,name_typo,nac 10 mg oral tablet,426951000189100,False,Onace 2 mg/5 ml oral solution,Onace,0.018064464550820086,0,,,,,,Nac 50 mg oral tablet,1.0,,
+V5Q0002596,missing_strength,Zac oral tablet,426951000189100,True,Zac 5 mg oral tablet,Zac,0.9955815972788861,4,True,True,True,1.0,False,Zac 5 mg oral tablet,1.0,True,True
+V5Q0002597,mixed_ocr,Zoc 1O mg oral tablet,426951000189100,False,Zolc 6 mg oral tablet,Zolc,0.6681295966920247,0,,,,,,Zolc 6 mg oral tablet,0.8571428571428572,,
+V5Q0002709,complete_clean,Valdone-bcd 100 mg oral tablet,603241000189105,True,Valdone-bcd 100 mg oral tablet,Valdone-bcd,0.9993601209798195,1,True,True,True,1.0,True,Valdone-bcd 100 mg oral tablet,1.0,True,True
+V5Q0002710,partial_name,Valdo 100 mg oral tablet,603241000189105,False,Aldo 400 mg/10 mL oral suspension,Aldo,0.0006706823860679982,0,,,,,,Aldo 10 mg oral tablet,0.8888888888888888,,
+V5Q0002711,strength_ocr,Valdone-bcd 10O mg oral tablet,603241000189105,True,Valdone-bcd 100 mg oral tablet,Valdone-bcd,0.998319795839061,1,True,True,True,1.0,True,Valdone-bcd 100 mg oral tablet,1.0,True,True
+V5Q0002808,missing_form,Tramot 50 mg,932381000189107,True,Tramot 50 mg oral tablet,Tramot,0.9980921499013513,4,True,True,True,1.0,False,Tramot 50 mg oral tablet,1.0,True,True
+V5Q0002809,strength_ocr,Tramot 5O mg oral capsule,932381000189107,True,Tramot 50 mg oral capsule,Tramot,0.9982178279457086,1,True,True,True,1.0,True,Tramot 50 mg oral capsule,1.0,True,True
+V5Q0002810,partial_name,Tram 50 mg oral capsule,932381000189107,False,Tram 50 mg/mL solution for injection,Tram,0.016488671902630654,0,,,,,,Tram 500 mg oral capsule,1.0,,
+V5Q0002823,missing_form,Floxwin 200 mg,1239941000189106,True,Floxwin 200 mg oral tablet,Floxwin,0.9985789925244402,1,True,True,True,1.0,True,Floxwin 200 mg oral tablet,1.0,True,True
+V5Q0002824,strength_ocr,Floxwin 20O mg oral tablet,1239941000189106,True,Floxwin 200 mg oral tablet,Floxwin,0.9982418940736263,2,True,True,True,1.0,True,Floxwin 200 mg oral tablet,1.0,True,True
+V5Q0002825,mixed_ocr,Fl0xwin 2O0 mg oral tablet,1239941000189106,True,Floxwin 200 mg oral tablet,Floxwin,0.7030532238736499,2,True,True,True,1.0,True,Floxwin 200 mg oral tablet,0.8571428571428572,True,True
+V5Q0002841,missing_form,Cetanil 20 mg,1109631000189104,True,Cetanil 20 mg oral tablet,Cetanil,0.9983661544492982,1,True,True,True,1.0,True,Cetanil 20 mg oral tablet,1.0,True,True
+V5Q0002842,name_typo,CetaniI 20 mg oral tablet,1109631000189104,True,Cetanil 20 mg oral tablet,Cetanil,0.8653077316350951,1,True,True,True,1.0,True,Cetanil 20 mg oral tablet,0.8571428571428572,True,True
+V5Q0002843,strength_ocr,Cetanil 2O mg oral tablet,1109631000189104,True,Cetanil 20 mg oral tablet,Cetanil,0.9982178279457086,3,True,True,True,1.0,True,Cetanil 20 mg oral tablet,1.0,True,True
+V5Q0002844,missing_both,Oraret,1497271000189107,True,Oraret 10 mg oral capsule,Oraret,0.9574467576697056,2,True,True,True,1.0,True,Oraret 10 mg oral capsule,1.0,True,True
+V5Q0002845,strength_ocr,Oraret 1O mg oral capsule,1497271000189107,True,Oraret 10 mg oral capsule,Oraret,0.9982178279457086,2,True,True,True,1.0,True,Oraret 10 mg oral capsule,1.0,True,True
+V5Q0002846,name_typo,0raret 10 mg oral capsule,1497271000189107,True,Oraret 10 mg oral capsule,Oraret,0.731751874198525,1,True,True,True,1.0,True,Oraret 10 mg oral capsule,0.8333333333333335,True,True
+V5Q0002868,missing_both,Thicolmax,1237331000189105,True,Thicolmax 4 mg oral capsule,Thicolmax,0.9839053281845599,1,True,True,True,1.0,True,Thicolmax 4 mg oral capsule,1.0,True,True
+V5Q0002869,missing_strength,Thicolmax oral capsule,1237331000189105,True,Thicolmax 4 mg oral capsule,Thicolmax,0.9969173983788437,1,True,True,True,1.0,True,Thicolmax 4 mg oral capsule,1.0,True,True
+V5Q0002870,partial_name,Th 4 mg oral capsule,1237331000189105,False,Thio 4 mg oral capsule,Thio,0.006306386959381183,0,,,,,,Tht 40 mg oral tablet,0.8,,
+V5Q0002892,missing_both,Ezentib,1971531000189108,True,Ezentib 10 mg oral tablet,Ezentib,0.9723403607969173,1,True,True,True,1.0,True,Ezentib 10 mg oral tablet,1.0,True,True
+V5Q0002893,missing_form,Ezentib 10 mg,1971531000189108,True,Ezentib 10 mg oral tablet,Ezentib,0.9983661544492982,1,True,True,True,1.0,True,Ezentib 10 mg oral tablet,1.0,True,True
+V5Q0002894,form_abbreviation,Ezentib 10 mg oral tab,1971531000189108,True,Ezentib 10 mg oral tablet,Ezentib,0.9988746205716246,1,True,True,True,1.0,True,Ezentib 10 mg oral tablet,1.0,True,True
+V5Q0002931,missing_form,Moxylite L 250 mg,1313491000189108,True,Moxylite L 250 mg oral capsule,Moxylite L,0.9988446131544999,1,True,True,True,1.0,True,Moxylite L 250 mg oral capsule,1.0,True,True
+V5Q0002932,strength_ocr,Moxylite L Z50 mg oral capsule,1313491000189108,True,Moxylite L 250 mg oral capsule,Moxylite L,0.998319795839061,1,True,True,True,1.0,True,Moxylite L 250 mg oral capsule,1.0,True,True
+V5Q0002933,missing_both,Moxylite L,1313491000189108,True,Moxylite L 250 mg oral capsule,Moxylite L,0.9839053281845599,1,True,True,True,1.0,True,Moxylite L 250 mg oral capsule,1.0,True,True
+V5Q0002937,missing_both,Ofkhush,1359891000189100,True,Ofkhush 200 mg oral tablet,Ofkhush,0.9690025675608207,1,True,True,True,1.0,True,Ofkhush 200 mg oral tablet,1.0,True,True
+V5Q0002938,name_typo,Ofkhuhs 200 mg oral tablet,1359891000189100,True,Ofkhush 200 mg oral tablet,Ofkhush,0.8668872551075565,1,True,True,True,1.0,True,Ofkhush 200 mg oral tablet,0.8571428571428572,True,True
+V5Q0002939,missing_form,Ofkhush 200 mg,1359891000189100,True,Ofkhush 200 mg oral tablet,Ofkhush,0.9985789925244402,1,True,True,True,1.0,True,Ofkhush 200 mg oral tablet,1.0,True,True
+V5Q0002979,form_abbreviation,Psydon 1 mg oral tab,628601000189106,True,Psydon 1 mg oral tablet,Psydon,0.9988139537345159,1,True,True,True,1.0,True,Psydon 1 mg oral tablet,1.0,True,True
+V5Q0002980,strength_ocr,Psydon l mg oral tablet,628601000189106,True,Psydon 4 mg oral tablet,Psydon,0.9981621984685081,4,True,True,True,1.0,False,Psydon 4 mg oral tablet,1.0,True,True
+V5Q0002981,complete_clean,Psydon 1 mg oral tablet,628601000189106,True,Psydon 1 mg oral tablet,Psydon,0.9993601209798195,1,True,True,True,1.0,True,Psydon 1 mg oral tablet,1.0,True,True
+V5Q0003066,complete_clean,Sitalembic 25 mg oral tablet,2016901000189103,True,Sitalembic 25 mg oral tablet,Sitalembic,0.9993601209798195,1,True,True,True,1.0,True,Sitalembic 25 mg oral tablet,1.0,True,True
+V5Q0003067,missing_strength,Sitalembic oral tablet,2016901000189103,True,Sitalembic 25 mg oral tablet,Sitalembic,0.9963880972339068,1,True,True,True,1.0,True,Sitalembic 25 mg oral tablet,1.0,True,True
+V5Q0003068,missing_form,Sitalembic 25 mg,2016901000189103,True,Sitalembic 25 mg oral tablet,Sitalembic,0.9988834688349869,1,True,True,True,1.0,True,Sitalembic 25 mg oral tablet,1.0,True,True
+V5Q0003105,form_abbreviation,Oloxy 200 mg oral tab,1081821000189105,True,Oloxy 200 mg oral tablet,Oloxy,0.9988460320468048,1,True,True,True,1.0,True,Oloxy 200 mg oral tablet,1.0,True,True
+V5Q0003106,missing_both,Oloxy,1081821000189105,True,Oloxy 200 mg oral tablet,Oloxy,0.9393065883915841,1,True,True,True,1.0,True,Oloxy 200 mg oral tablet,1.0,True,True
+V5Q0003107,complete_clean,Oloxy 200 mg oral tablet,1081821000189105,True,Oloxy 200 mg oral tablet,Oloxy,0.9993601209798195,1,True,True,True,1.0,True,Oloxy 200 mg oral tablet,1.0,True,True
+V5Q0003204,partial_name,Ols 40 mg oral tablet,621991000189100,False,Oltas 40 mg oral tablet,Oltas,0.11478885929402777,0,,,,,,Olas 50 mg oral tablet,0.8571428571428572,,
+V5Q0003205,mixed_ocr,0lsertain A0 mg oral tablet,621991000189100,True,Olsertain 20 mg oral tablet,Olsertain,0.883827561312683,2,True,True,True,1.0,False,Olsertain 20 mg oral tablet,0.8888888888888888,True,True
+V5Q0003206,missing_form,Olsertain 40 mg,621991000189100,True,Olsertain 40 mg oral tablet,Olsertain,0.9987475969660535,1,True,True,True,1.0,True,Olsertain 40 mg oral tablet,1.0,True,True
+V5Q0003225,missing_form,Cliss 250 mg,1523691000189103,True,Cliss 250 mg oral tablet,Cliss,0.9980921499013513,1,True,True,True,1.0,True,Cliss 250 mg oral tablet,1.0,True,True
+V5Q0003226,form_abbreviation,Cliss 250 mg oral tab,1523691000189103,True,Cliss 250 mg oral tablet,Cliss,0.9988460320468048,1,True,True,True,1.0,True,Cliss 250 mg oral tablet,1.0,True,True
+V5Q0003227,name_typo,uliss 250 mg oral tablet,1523691000189103,True,Cliss 250 mg oral tablet,Cliss,0.4475895685489839,1,True,True,True,1.0,True,Cliss 250 mg oral tablet,0.8,True,True
+V5Q0003231,partial_name,Etof 400 mg oral tablet,822701000189105,True,Entof 400 mg oral tablet,Entof,0.9596096066476684,1,False,True,True,1.0,False,Entof 400 mg oral tablet,0.8888888888888888,False,False
+V5Q0003232,strength_ocr,Etofit A00 mg oral tablet,822701000189105,True,Etofit 400 mg oral tablet,Etofit,0.9982178279457086,1,True,True,True,1.0,True,Etofit 400 mg oral tablet,1.0,True,True
+V5Q0003233,missing_form,Etofit 400 mg,822701000189105,True,Etofit 400 mg oral tablet,Etofit,0.9983661544492982,1,True,True,True,1.0,True,Etofit 400 mg oral tablet,1.0,True,True
+V5Q0003291,partial_name,Be 40 mg prolonged-release oral tablet,2839121000189105,False,Ben 400 mg oral tablet,Ben,5.735527691252331e-07,0,,,,,,Ben 400 mg oral tablet,0.8,,
+V5Q0003292,strength_ocr,Betalyte 4O mg prolonged-release oral tablet,2839121000189105,True,Betalyte 40 mg prolonged-release oral tablet,Betalyte,0.9984701481336901,1,True,True,True,1.0,True,Betalyte 40 mg prolonged-release oral tablet,1.0,True,True
+V5Q0003293,name_typo,BetaIyte 40 mg prolonged-release oral tablet,2839121000189105,True,Betalyte 40 mg prolonged-release oral tablet,Betalyte,0.934344865294758,1,True,True,True,1.0,True,Betalyte 40 mg prolonged-release oral tablet,0.875,True,True
+V5Q0003351,missing_form,Floxi 250 mg,559781000189106,True,Floxi 250 mg oral tablet,Floxi,0.9980921499013513,1,True,True,True,1.0,True,Floxi 250 mg oral tablet,1.0,True,True
+V5Q0003352,partial_name,Flox 250 mg oral tablet,559781000189106,False,OFLOX 200 mg/100 mL solution for infusion,OFLOX,0.45985920269774366,0,,,,,,Flox 200 mg oral tablet,1.0,,
+V5Q0003353,form_abbreviation,Floxi 250 mg oral tab,559781000189106,True,Floxi 250 mg oral tablet,Floxi,0.9988460320468048,1,True,True,True,1.0,True,Floxi 250 mg oral tablet,1.0,True,True
+V5Q0003387,missing_form,Clonax 500 mcg,999611000189109,True,Clonax 500 mcg oral tablet,Clonax,0.9985789925244402,1,True,True,True,1.0,True,Clonax 500 mcg oral tablet,1.0,True,True
+V5Q0003388,name_typo,Clonxa 500 mcg oral tablet,999611000189109,True,Clonza 500 mcg oral tablet,Clonza,0.7344168922365782,1,False,True,True,1.0,False,Clonza 500 mcg oral tablet,0.8333333333333335,False,True
+V5Q0003389,missing_strength,Clonax oral tablet,999611000189109,True,Clonax 2 mg oral tablet,Clonax,0.9963253942621101,6,True,True,True,0.8333333333333334,False,Clonax 2 mg oral tablet,1.0,True,True
+V5Q0003402,form_abbreviation,Sayfur 125 mg oral tab,1284201000189109,True,Sayfur 125 mg oral tablet,Sayfur,0.9988746205716246,1,True,True,True,1.0,True,Sayfur 125 mg oral tablet,1.0,True,True
+V5Q0003403,partial_name,Say 125 mg oral tablet,1284201000189109,True,Sayfur 125 mg oral tablet,Sayfur,0.005467893324750948,1,True,True,True,1.0,True,Sayof 200 mg oral tablet,0.75,False,True
+V5Q0003404,missing_form,Sayfur 125 mg,1284201000189109,True,Sayfur 125 mg oral tablet,Sayfur,0.9983661544492982,1,True,True,True,1.0,True,Sayfur 125 mg oral tablet,1.0,True,True
+V5Q0003414,mixed_ocr,Ozwepam Z mg oral tablet,798241000189109,True,Ozepam 2 mg oral tablet,Ozepam,0.9660988036185925,3,True,True,True,1.0,True,Ozepam 2 mg oral tablet,0.923076923076923,True,True
+V5Q0003415,name_typo,zepam 2 mg oral tablet,798241000189109,True,Zepam 2 mg oral tablet,Zepam,0.9993601209798195,1,False,True,True,1.0,False,Zepam 2 mg oral tablet,1.0,False,False
+V5Q0003416,missing_strength,Ozepam oral tablet,798241000189109,True,Ozepam 2 mg oral tablet,Ozepam,0.9963253942621101,3,True,True,True,1.0,True,Ozepam 2 mg oral tablet,1.0,True,True
+V5Q0003543,name_typo,Riespod 200 mg film-coated oral tablet,2460991000189104,True,Respod 200 mg film-coated oral tablet,Respod,0.9886620062987811,1,True,True,True,1.0,True,Respod 200 mg film-coated oral tablet,0.923076923076923,True,True
+V5Q0003544,strength_ocr,Respod Z00 mg film-coated oral tablet,2460991000189104,True,Respod 200 mg film-coated oral tablet,Respod,0.9984108852604288,1,True,True,True,1.0,True,Respod 200 mg film-coated oral tablet,1.0,True,True
+V5Q0003545,missing_both,Respod,2460991000189104,True,Respod 200 mg film-coated oral tablet,Respod,0.896335556568263,1,True,True,True,1.0,True,Respod 200 mg film-coated oral tablet,1.0,True,True
+V5Q0003546,partial_name,Elri 5 mg oral tablet,913981000189107,True,Elriz 5 mg oral tablet,Elriz,0.9589249779232133,1,True,True,True,1.0,True,Elriz 5 mg oral tablet,0.8888888888888888,True,True
+V5Q0003547,form_abbreviation,Elriz 5 mg oral tab,913981000189107,True,Elriz 5 mg oral tablet,Elriz,0.9987777197046319,1,True,True,True,1.0,True,Elriz 5 mg oral tablet,1.0,True,True
+V5Q0003548,missing_strength,Elriz oral tablet,913981000189107,True,Elriz 5 mg oral tablet,Elriz,0.9961170224695378,1,True,True,True,1.0,True,Elriz 5 mg oral tablet,1.0,True,True
+V5Q0003582,name_typo,Artzino 25 mg oral tablet,2336511000189104,True,Artino 25 mg oral tablet,Artino,0.9879380008411439,1,True,True,True,1.0,True,Artino 25 mg oral tablet,0.923076923076923,True,True
+V5Q0003583,partial_name,Arti 25 mg oral tablet,2336511000189104,True,Artino 25 mg oral tablet,Artino,0.44362754654923076,1,True,True,True,1.0,True,Artil 250 mg/mL solution for injection,0.8888888888888888,False,False
+V5Q0003584,missing_both,Artino,2336511000189104,True,Artino 25 mg oral tablet,Artino,0.9618651520578198,1,True,True,True,1.0,True,Artino 25 mg oral tablet,1.0,True,True
+V5Q0003624,complete_clean,Clariwin 500 mg oral tablet,877921000189104,True,Clariwin 500 mg oral tablet,Clariwin,0.9993601209798195,1,True,True,True,1.0,True,Clariwin 500 mg oral tablet,1.0,True,True
+V5Q0003625,missing_strength,Clariwin oral tablet,877921000189104,True,Clariwin 250 mg oral tablet,Clariwin,0.9953384344422033,2,True,True,True,1.0,False,Clariwin 250 mg oral tablet,1.0,True,True
+V5Q0003626,name_typo,Clariwmin 500 mg oral tablet,877921000189104,True,Clariwin 500 mg oral tablet,Clariwin,0.9937964640288386,1,True,True,True,1.0,True,Clariwin 500 mg oral tablet,0.9411764705882352,True,True
+V5Q0003630,missing_form,Cepy O 50 mg,844881000189103,True,Cepy O 50 mg dispersible oral tablet,Cepy O,0.9917099596833612,1,True,True,True,1.0,True,Cepy O 200 mg oral tablet,1.0,False,True
+V5Q0003631,missing_both,Cepy O,844881000189103,True,Cepy O 200 mg oral tablet,Cepy O,0.9574467576697056,3,True,True,True,1.0,False,Cepy O 200 mg oral tablet,1.0,True,True
+V5Q0003632,name_typo,CepyO 50 mg dispersible oral tablet,844881000189103,True,Cepy O 50 mg dispersible oral tablet,Cepy O,0.7743358432798567,1,True,True,True,1.0,True,Cepy O 50 mg dispersible oral tablet,0.8333333333333335,True,True
+V5Q0003633,partial_name,Leo 750 mg oral tablet,544321000189108,False,Leon 750 mg oral tablet,Leon,0.8826200198238074,0,,,,,,Leon 750 mg oral tablet,0.8571428571428572,,
+V5Q0003634,complete_clean,Leoflox 750 mg oral tablet,544321000189108,True,Leoflox 750 mg oral tablet,Leoflox,0.9993601209798195,1,True,True,True,1.0,True,Leoflox 750 mg oral tablet,1.0,True,True
+V5Q0003635,name_typo,Ljoflox 750 mg oral tablet,544321000189108,True,Leoflox 750 mg oral tablet,Leoflox,0.8668872551075565,1,True,True,True,1.0,True,Loflox 500 mg oral tablet,0.923076923076923,False,True
+V5Q0003669,missing_strength,Lormak oral tablet,1365291000189107,True,Lormak 10 mg oral tablet,Lormak,0.9955815972788861,1,True,True,True,1.0,True,Lormak 10 mg oral tablet,1.0,True,True
+V5Q0003670,form_abbreviation,Lormak 10 mg oral tab,1365291000189107,True,Lormak 10 mg oral tablet,Lormak,0.9988460320468048,1,True,True,True,1.0,True,Lormak 10 mg oral tablet,1.0,True,True
+V5Q0003671,name_typo,Lrmak 10 mg oral tablet,1365291000189107,True,Lormak 10 mg oral tablet,Lormak,0.9800566703710852,1,True,True,True,1.0,True,Lormak 10 mg oral tablet,0.9090909090909091,True,True
+V5Q0003702,mixed_ocr,Pwracad 50O mg oral tablet,980951000189107,True,Paracad 500 mg oral tablet,Paracad,0.7030532238736499,1,True,True,True,1.0,True,Paracad 500 mg oral tablet,0.8571428571428572,True,True
+V5Q0003703,missing_strength,Paracad oral tablet,980951000189107,True,Paracad 500 mg oral tablet,Paracad,0.9950584888633505,1,True,True,True,1.0,True,Paracad 500 mg oral tablet,1.0,True,True
+V5Q0003704,partial_name,Par 500 mg oral tablet,980951000189107,False,Opar 10 mg + 20 mg oral capsule,Opar,0.00044543642414413443,0,,,,,,Opar 20 mg oral tablet,0.8571428571428572,,
+V5Q0003744,strength_ocr,Serepax B0 mg oral tablet,978931000189106,True,Serepax 30 mg oral tablet,Serepax,0.9982178279457086,3,True,True,True,1.0,True,Serepax 30 mg oral tablet,1.0,True,True
+V5Q0003745,missing_strength,Serepax oral tablet,978931000189106,True,Serepax 15 mg oral tablet,Serepax,0.9958274039664997,3,True,True,True,1.0,False,Serepax 15 mg oral tablet,1.0,True,True
+V5Q0003746,missing_form,Serepax 30 mg,978931000189106,True,Serepax 30 mg oral tablet,Serepax,0.9983661544492982,1,True,True,True,1.0,True,Serepax 30 mg oral tablet,1.0,True,True
+V5Q0003750,missing_form,Mirabig 25 mg,1621191000189102,True,Mirabig 25 mg prolonged-release oral tablet,Mirabig,0.9886620699159961,1,True,True,True,1.0,True,Mirabig 25 mg prolonged-release oral tablet,1.0,True,True
+V5Q0003751,strength_ocr,Mirabig Z5 mg prolonged-release oral tablet,1621191000189102,True,Mirabig 50 mg prolonged-release oral tablet,Mirabig,0.9984629839781104,2,True,True,True,1.0,False,Mirabig 50 mg prolonged-release oral tablet,1.0,True,True
+V5Q0003752,name_typo,qMirabig 25 mg prolonged-release oral tablet,1621191000189102,True,Mirabig 25 mg prolonged-release oral tablet,Mirabig,0.9922590180073946,1,True,True,True,1.0,True,Mirabig 25 mg prolonged-release oral tablet,0.9333333333333332,True,True
+V5Q0003867,mixed_ocr,Cflox 40O mg oral tablet,1298431000189108,True,Cflox 250 mg oral tablet,Cflox,0.9973866628806819,1,False,True,True,1.0,False,Cflox 250 mg oral tablet,1.0,False,True
+V5Q0003868,missing_strength,Cgflox oral tablet,1298431000189108,True,Cgflox 400 mg oral tablet,Cgflox,0.9947333380175497,1,True,True,True,1.0,True,Cgflox 400 mg oral tablet,1.0,True,True
+V5Q0003869,name_typo,Cgflx 400 mg oral tablet,1298431000189108,True,Cgflox 400 mg oral tablet,Cgflox,0.980206387393931,1,True,True,True,1.0,True,Cgflox 400 mg oral tablet,0.9090909090909091,True,True
+V5Q0003918,name_typo,Glynaimc 3 mg oral tablet,2131331000189104,True,Glynamic 3 mg oral tablet,Glynamic,0.9243179492126288,1,True,True,True,1.0,True,Glynamic 3 mg oral tablet,0.875,True,True
+V5Q0003919,missing_both,Glynamic,2131331000189104,True,Glynamic 3 mg oral tablet,Glynamic,0.9816373945270125,1,True,True,True,1.0,True,Glynamic 3 mg oral tablet,1.0,True,True
+V5Q0003920,missing_strength,Glynamic oral tablet,2131331000189104,True,Glynamic 3 mg oral tablet,Glynamic,0.9966605198815165,1,True,True,True,1.0,True,Glynamic 3 mg oral tablet,1.0,True,True
+V5Q0003933,complete_clean,Glyciphage SR 500 mg prolonged-release oral tablet,1047191000189103,True,Glyciphage SR 500 mg prolonged-release oral tablet,Glyciphage SR,0.9993601209798195,1,True,True,True,1.0,True,Glyciphage SR 500 mg prolonged-release oral tablet,1.0,True,True
+V5Q0003934,name_typo,GlyciphagevSR 500 mg prolonged-release oral tablet,1047191000189103,True,Glyciphage SR 500 mg prolonged-release oral tablet,Glyciphage SR,0.9879809847305873,1,True,True,True,1.0,True,Glyciphage SR 500 mg prolonged-release oral tablet,0.923076923076923,True,True
+V5Q0003935,missing_strength,Glyciphage SR prolonged-release oral tablet,1047191000189103,True,Glyciphage SR 1 g prolonged-release oral tablet,Glyciphage SR,0.9981464405241725,2,True,True,True,1.0,False,Glyciphage SR 1 g prolonged-release oral tablet,1.0,True,True
+V5Q0003942,missing_both,Monacef,954701000189105,True,Monacef 250 mg oral capsule,Monacef,0.9655070413043376,2,True,True,True,1.0,False,Monacef 250 mg oral capsule,1.0,True,True
+V5Q0003943,name_typo,M0nacef 500 mg oral capsule,954701000189105,True,Monacef 500 mg oral capsule,Monacef,0.8683357700237343,1,True,True,True,1.0,True,Monacef 500 mg oral capsule,0.8571428571428572,True,True
+V5Q0003944,missing_strength,Monacef oral capsule,954701000189105,True,Monacef 250 mg oral capsule,Monacef,0.9953384344422033,2,True,True,True,1.0,False,Monacef 250 mg oral capsule,1.0,True,True
+V5Q0004029,missing_strength,Clocer oral tablet,1524851000189105,True,Clocer 50 mg oral tablet,Clocer,0.9955815972788861,3,True,True,True,1.0,False,Clocer 50 mg oral tablet,1.0,True,True
+V5Q0004030,missing_form,Clocer 25 mg,1524851000189105,True,Clocer 25 mg oral tablet,Clocer,0.9980921499013513,1,True,True,True,1.0,True,Clocer 25 mg oral tablet,1.0,True,True
+V5Q0004031,strength_ocr,Clocer 2S mg oral tablet,1524851000189105,True,Clocer 25 mg oral tablet,Clocer,0.9981913850837697,3,True,True,True,1.0,True,Clocer 25 mg oral tablet,1.0,True,True
+V5Q0004035,missing_strength,Oropraz oral tablet,791461000189104,True,Oropraz 40 mg oral tablet,Oropraz,0.9958274039664997,2,True,True,True,1.0,True,Oropraz 40 mg oral tablet,1.0,True,True
+V5Q0004036,name_typo,Oropeaz 40 mg oral tablet,791461000189104,True,Oropraz 40 mg oral tablet,Oropraz,0.8653077316350951,1,True,True,True,1.0,True,Oropraz 40 mg oral tablet,0.8571428571428572,True,True
+V5Q0004037,strength_ocr,Oropraz 4O mg oral tablet,791461000189104,True,Oropraz 40 mg oral tablet,Oropraz,0.9982178279457086,2,True,True,True,1.0,True,Oropraz 40 mg oral tablet,1.0,True,True
+V5Q0004104,missing_both,Cadicycline,969151000189100,True,Cadicycline 250 mg oral capsule,Cadicycline,0.9869241489092145,1,True,True,True,1.0,True,Cadicycline 250 mg oral capsule,1.0,True,True
+V5Q0004105,mixed_ocr,Cqdicycline 2S0 mg oral capsule,969151000189100,True,Cadicycline 250 mg oral capsule,Cadicycline,0.9448298864457657,1,True,True,True,1.0,True,Cadicycline 250 mg oral capsule,0.9090909090909091,True,True
+V5Q0004106,partial_name,Ca 250 mg oral capsule,969151000189100,False,Cla 250 mg oral tablet,Cla,0.0003817246693076512,0,,,,,,Ica 200 mg oral capsule,0.8,,
+V5Q0004131,partial_name,Urie 40 mg oral tablet,1516661000189109,False,Uriben 400 mg oral tablet,Uriben,6.2338378684004925e-06,0,,,,,,Uriben 400 mg oral tablet,0.8,,
+V5Q0004132,missing_form,Uriease 40 mg,1516661000189109,True,Uriease 40 mg oral tablet,Uriease,0.9983661544492982,1,True,True,True,1.0,True,Uriease 40 mg oral tablet,1.0,True,True
+V5Q0004133,missing_strength,Uriease oral tablet,1516661000189109,True,Uriease 40 mg oral tablet,Uriease,0.9958274039664997,1,True,True,True,1.0,True,Uriease 40 mg oral tablet,1.0,True,True
+V5Q0004134,missing_form,Des OD 5 mg,1171021000189104,True,Des OD 5 mg oral tablet,Des OD,0.9977313095018824,1,True,True,True,1.0,True,Des OD 5 mg oral tablet,1.0,True,True
+V5Q0004135,strength_ocr,Des OD S mg oral tablet,1171021000189104,True,Des OD 5 mg oral tablet,Des OD,0.9981621984685081,1,True,True,True,1.0,True,Des OD 5 mg oral tablet,1.0,True,True
+V5Q0004136,missing_both,Des OD,1171021000189104,True,Des OD 5 mg oral tablet,Des OD,0.9661001037734758,1,True,True,True,1.0,True,Des OD 5 mg oral tablet,1.0,True,True
+V5Q0004167,mixed_ocr,Mnaoxime l25 mg oral tablet,1276321000189108,True,Manoxime 125 mg oral tablet,Manoxime,0.8219367102747521,3,True,True,True,1.0,True,Manoxime 125 mg oral tablet,0.875,True,True
+V5Q0004168,missing_strength,Manoxime oral tablet,1276321000189108,True,Manoxime 125 mg oral tablet,Manoxime,0.9953384344422033,3,True,True,True,1.0,True,Manoxime 125 mg oral tablet,1.0,True,True
+V5Q0004169,missing_form,Manoxime 125 mg,1276321000189108,True,Manoxime 125 mg oral tablet,Manoxime,0.9987475969660535,1,True,True,True,1.0,True,Manoxime 125 mg oral tablet,1.0,True,True
+V5Q0004188,missing_strength,Cetrinem oral tablet,1235451000189102,True,Cetrinem 10 mg oral tablet,Cetrinem,0.9960399213236899,1,True,True,True,1.0,True,Cetrinem 10 mg oral tablet,1.0,True,True
+V5Q0004189,mixed_ocr,Cetrlnem l0 mg oral tablet,1235451000189102,True,Cetrinem 10 mg oral tablet,Cetrinem,0.8182152652780056,1,True,True,True,1.0,True,Cetrinem 10 mg oral tablet,0.875,True,True
+V5Q0004190,form_abbreviation,Cetrinem 10 mg oral tab,1235451000189102,True,Cetrinem 10 mg oral tablet,Cetrinem,0.9989002517133686,1,True,True,True,1.0,True,Cetrinem 10 mg oral tablet,1.0,True,True
+V5Q0004224,form_abbreviation,Nusaid 200 mg prolonged-release oral tab,2677841000189109,True,Nusaid 200 mg prolonged-release oral tablet,Nusaid,0.9991190294198378,1,True,True,True,1.0,True,Nusaid 200 mg prolonged-release oral tablet,1.0,True,True
+V5Q0004225,missing_strength,Nusaid prolonged-release oral tablet,2677841000189109,True,Nusaid 200 mg prolonged-release oral tablet,Nusaid,0.9972620871597999,1,True,True,True,1.0,True,Nusaid 200 mg prolonged-release oral tablet,1.0,True,True
+V5Q0004226,missing_form,Nusaid 200 mg,2677841000189109,True,Nusaid 200 mg prolonged-release oral tablet,Nusaid,0.9886620699159961,1,True,True,True,1.0,True,Nusaid 200 mg prolonged-release oral tablet,1.0,True,True
+V5Q0004233,missing_strength,Ranizac oral tablet,1331391000189107,True,Ranizac 150 mg oral tablet,Ranizac,0.9950584888633505,1,True,True,True,1.0,True,Ranizac 150 mg oral tablet,1.0,True,True
+V5Q0004234,form_abbreviation,Ranizac 150 mg oral tab,1331391000189107,True,Ranizac 150 mg oral tablet,Ranizac,0.9989002517133686,1,True,True,True,1.0,True,Ranizac 150 mg oral tablet,1.0,True,True
+V5Q0004235,complete_clean,Ranizac 150 mg oral tablet,1331391000189107,True,Ranizac 150 mg oral tablet,Ranizac,0.9993601209798195,1,True,True,True,1.0,True,Ranizac 150 mg oral tablet,1.0,True,True
+V5Q0004269,complete_clean,Monotorva 40 mg oral tablet,1823891000189101,True,Monotorva 40 mg oral tablet,Monotorva,0.9993601209798195,1,True,True,True,1.0,True,Monotorva 40 mg oral tablet,1.0,True,True
+V5Q0004270,strength_ocr,Monotorva A0 mg oral tablet,1823891000189101,True,Monotorva 40 mg oral tablet,Monotorva,0.998263888165757,1,True,True,True,1.0,True,Monotorva 40 mg oral tablet,1.0,True,True
+V5Q0004271,missing_form,Monotorva 40 mg,1823891000189101,True,Monotorva 40 mg oral tablet,Monotorva,0.9987475969660535,1,True,True,True,1.0,True,Monotorva 40 mg oral tablet,1.0,True,True
+V5Q0004275,missing_strength,Jenas oral tablet,1261371000189107,True,Jenas 20 mg oral tablet,Jenas,0.9952945318062153,1,True,True,True,1.0,True,Jenas 20 mg oral tablet,1.0,True,True
+V5Q0004276,missing_both,Jenas,1261371000189107,True,Jenas 20 mg oral tablet,Jenas,0.945232466883998,1,True,True,True,1.0,True,Jenas 20 mg oral tablet,1.0,True,True
+V5Q0004277,missing_form,Jenas 20 mg,1261371000189107,True,Jenas 20 mg oral tablet,Jenas,0.9977313095018824,1,True,True,True,1.0,True,Jenas 20 mg oral tablet,1.0,True,True
+V5Q0004278,complete_clean,Gloristat 40 mg oral tablet,2637471000189102,True,Gloristat 40 mg oral tablet,Gloristat,0.9993601209798195,1,True,True,True,1.0,True,Gloristat 40 mg oral tablet,1.0,True,True
+V5Q0004279,missing_strength,Gloristat oral tablet,2637471000189102,True,Gloristat 10 mg oral tablet,Gloristat,0.9962252428862194,3,True,True,True,1.0,False,Gloristat 10 mg oral tablet,1.0,True,True
+V5Q0004280,mixed_ocr,Gloristot 4O mg oral tablet,2637471000189102,True,Gloristat 40 mg oral tablet,Gloristat,0.883827561312683,3,True,True,True,1.0,True,Gloristat 40 mg oral tablet,0.8888888888888888,True,True
+V5Q0004329,strength_ocr,Alzokam 5O0 mcg oral tablet,625921000189100,True,Alzokam 250 mcg oral tablet,Alzokam,0.998263888165757,3,True,True,True,1.0,False,Alzokam 250 mcg oral tablet,1.0,True,True
+V5Q0004330,complete_clean,Alzokam 500 mcg oral tablet,625921000189100,True,Alzokam 500 mcg oral tablet,Alzokam,0.9993601209798195,1,True,True,True,1.0,True,Alzokam 500 mcg oral tablet,1.0,True,True
+V5Q0004331,name_typo,Alzokom 500 mcg oral tablet,625921000189100,True,Alzokam 500 mcg oral tablet,Alzokam,0.8683357700237343,1,True,True,True,1.0,True,Alzokam 500 mcg oral tablet,0.8571428571428572,True,True
+V5Q0004380,missing_strength,Tuf N Tight oral tablet,908561000189101,True,Tuf N Tight 100 mg oral tablet,Tuf N Tight,0.9959822144046998,1,True,True,True,1.0,True,Tuf N Tight 100 mg oral tablet,1.0,True,True
+V5Q0004381,strength_ocr,Tuf N Tight l00 mg oral tablet,908561000189101,True,Tuf N Tight 100 mg oral tablet,Tuf N Tight,0.998319795839061,1,True,True,True,1.0,True,Tuf N Tight 100 mg oral tablet,1.0,True,True
+V5Q0004382,complete_clean,Tuf N Tight 100 mg oral tablet,908561000189101,True,Tuf N Tight 100 mg oral tablet,Tuf N Tight,0.9993601209798195,1,True,True,True,1.0,True,Tuf N Tight 100 mg oral tablet,1.0,True,True
+V5Q0004395,strength_ocr,Tranecid 5O0 mg oral tablet,568921000189105,True,Tranecid 500 mg oral tablet,Tranecid,0.998263888165757,2,True,True,True,1.0,False,Tranecid 500 mg oral tablet,1.0,True,True
+V5Q0004396,missing_strength,Tranecid oral tablet,568921000189105,True,Tranecid 500 mg oral tablet,Tranecid,0.9953384344422033,2,True,True,True,1.0,False,Tranecid 500 mg oral tablet,1.0,True,True
+V5Q0004397,partial_name,Tra 500 mg oral tablet,568921000189105,False,TRAG 500 mg oral tablet,TRAG,0.8826200198238074,0,,,,,,TRAG 500 mg oral tablet,0.8571428571428572,,
+V5Q0004422,complete_clean,Floxaquin-c 500 mg oral tablet,523991000189105,True,Floxaquin-c 500 mg oral tablet,Floxaquin-c,0.9993601209798195,1,True,True,True,1.0,True,Floxaquin-c 500 mg oral tablet,1.0,True,True
+V5Q0004423,strength_ocr,Floxaquin-c 50O mg oral tablet,523991000189105,True,Floxaquin-c 250 mg oral tablet,Floxaquin-c,0.998319795839061,2,True,True,True,1.0,False,Floxaquin-c 250 mg oral tablet,1.0,True,True
+V5Q0004424,name_typo,Fbloxaquin-c 500 mg oral tablet,523991000189105,True,Floxaquin-c 500 mg oral tablet,Floxaquin-c,0.9964748524479251,1,True,True,True,1.0,True,Floxaquin-c 500 mg oral tablet,0.9565217391304348,True,True
+V5Q0004434,missing_form,Monitek 10 mg,770801000189101,True,Monitek 10 mg oral tablet,Monitek,0.9983661544492982,1,True,True,True,1.0,True,Monitek 10 mg oral tablet,1.0,True,True
+V5Q0004435,missing_strength,Monitek oral tablet,770801000189101,True,Monitek 10 mg oral tablet,Monitek,0.9958274039664997,1,True,True,True,1.0,True,Monitek 10 mg oral tablet,1.0,True,True
+V5Q0004436,complete_clean,Monitek 10 mg oral tablet,770801000189101,True,Monitek 10 mg oral tablet,Monitek,0.9993601209798195,1,True,True,True,1.0,True,Monitek 10 mg oral tablet,1.0,True,True
+V5Q0004470,name_typo,LexfIox 250 mg oral tablet,397671000189100,True,Lexflox 250 mg oral tablet,Lexflox,0.8668872551075565,1,True,True,True,1.0,True,Lexflox 250 mg oral tablet,0.8571428571428572,True,True
+V5Q0004471,partial_name,Lex 250 mg oral tablet,397671000189100,False,Leox 250 mg oral tablet,Leox,0.8826200198238074,0,,,,,,Leox 250 mg oral tablet,0.8571428571428572,,
+V5Q0004472,missing_strength,Lexflox oral tablet,397671000189100,True,Lexflox 250 mg oral tablet,Lexflox,0.9950584888633505,2,True,True,True,1.0,True,Lexflox 250 mg oral tablet,1.0,True,True
+V5Q0004503,complete_clean,Emprogest 100 mg oral capsule,923571000189107,True,Emprogest 100 mg oral capsule,Emprogest,0.9993601209798195,2,True,True,True,1.0,True,Emprogest 100 mg oral capsule,1.0,True,True
+V5Q0004504,mixed_ocr,Empyrogest 10O mg oral capsule,923571000189107,True,Emprogest 100 mg oral capsule,Emprogest,0.9871140825394045,3,True,True,True,1.0,True,Emprogest 100 mg oral capsule,0.9473684210526316,True,True
+V5Q0004505,name_typo,Emprogset 100 mg oral capsule,923571000189107,True,Emprogest 100 mg oral capsule,Emprogest,0.9548265850323496,2,True,True,True,1.0,True,Emprogest 100 mg oral capsule,0.8888888888888888,True,True
+V5Q0004548,missing_form,Ramax 50 mg,422631000189103,True,Ramax 50 mg oral capsule,Ramax,0.9973289609596254,2,True,True,True,1.0,True,Ramax 50 mg oral capsule,1.0,True,True
+V5Q0004549,missing_both,Ramax,422631000189103,True,Ramax 50 mg oral capsule,Ramax,0.9393065883915841,2,True,True,True,1.0,True,Ramax 50 mg oral capsule,1.0,True,True
+V5Q0004550,form_abbreviation,Ramax 50 mg oral cap,422631000189103,True,Ramax 50 mg oral capsule,Ramax,0.9985701817797702,1,True,True,True,1.0,True,Ramax 50 mg oral capsule,1.0,True,True
+V5Q0004665,mixed_ocr,Cfiit-DT 20O mg dispersible oral tablet,2511601000189104,True,Cfixit-DT 200 mg dispersible oral tablet,Cfixit-DT,0.9856542676668854,1,True,True,True,1.0,True,Cfixit-DT 200 mg dispersible oral tablet,0.9411764705882352,True,True
+V5Q0004666,complete_clean,Cfixit-DT 200 mg dispersible oral tablet,2511601000189104,True,Cfixit-DT 200 mg dispersible oral tablet,Cfixit-DT,0.9993601209798195,1,True,True,True,1.0,True,Cfixit-DT 200 mg dispersible oral tablet,1.0,True,True
+V5Q0004667,missing_both,Cfixit-DT,2511601000189104,True,Cfixit-DT 200 mg dispersible oral tablet,Cfixit-DT,0.9497252432407799,1,True,True,True,1.0,True,Cfixit-DT 200 mg dispersible oral tablet,1.0,True,True
+V5Q0004668,mixed_ocr,Klovoo 50O mg oral tablet,2644591000189108,True,Klovox 500 mg oral tablet,Klovox,0.4945193162284675,1,True,True,True,1.0,True,Klovox 500 mg oral tablet,0.8333333333333335,True,True
+V5Q0004669,name_typo,Klmovox 500 mg oral tablet,2644591000189108,True,Klovox 500 mg oral tablet,Klovox,0.9880221404360773,1,True,True,True,1.0,True,Klovox 500 mg oral tablet,0.923076923076923,True,True
+V5Q0004670,missing_form,Klovox 500 mg,2644591000189108,True,Klovox 500 mg oral tablet,Klovox,0.9983661544492982,1,True,True,True,1.0,True,Klovox 500 mg oral tablet,1.0,True,True
+V5Q0004677,complete_clean,Q-Dil 90 mg oral tablet,895651000189104,True,Q-Dil 90 mg oral tablet,Q-Dil,0.9993601209798195,1,True,True,True,1.0,True,Q-Dil 90 mg oral tablet,1.0,True,True
+V5Q0004678,mixed_ocr,Q-uDil g0 mg oral tablet,895651000189104,True,Q-Dil 90 mg oral tablet,Q-Dil,0.9451457595832207,2,True,True,True,1.0,True,Q-Dil 90 mg oral tablet,0.9090909090909091,True,True
+V5Q0004679,name_typo,Q-Dipl 90 mg oral tablet,895651000189104,True,Q-Dil 90 mg oral tablet,Q-Dil,0.9800566703710852,1,True,True,True,1.0,True,Q-Dil 90 mg oral tablet,0.9090909090909091,True,True
+V5Q0004683,form_abbreviation,Livacin 300 mg oral cap,1802911000189103,True,Livacin 300 mg oral capsule,Livacin,0.9987016408837068,1,True,True,True,1.0,True,Livacin 300 mg oral capsule,1.0,True,True
+V5Q0004684,missing_form,Livacin 300 mg,1802911000189103,True,Livacin 300 mg oral capsule,Livacin,0.9983475115384959,2,True,True,True,1.0,True,Livacin 300 mg oral capsule,1.0,True,True
+V5Q0004685,mixed_ocr,Livacln B00 mg oral capsule,1802911000189103,True,Livacin 300 mg oral capsule,Livacin,0.7082917196143251,1,True,True,True,1.0,True,Livacin 300 mg oral capsule,0.8571428571428572,True,True
+V5Q0004695,missing_strength,Cefrox oral tablet,1240931000189106,True,Cefrox 500 mg oral tablet,Cefrox,0.9947333380175497,5,True,True,True,1.0,False,Cefrox 500 mg oral tablet,1.0,True,True
+V5Q0004696,missing_form,Cefrox 500 mg,1240931000189106,True,Cefrox 500 mg oral tablet,Cefrox,0.9983661544492982,3,True,True,True,0.6666666666666666,False,Cefrox 500 mg oral tablet,1.0,True,True
+V5Q0004697,name_typo,Cefrox 500 mg oral tablet,1240931000189106,True,Cefrox 500 mg oral tablet,Cefrox,0.9993601209798195,2,True,True,True,1.0,False,Cefrox 500 mg oral tablet,1.0,True,True
+V5Q0004758,missing_form,Ciliz 20 mg,2134471000189108,True,Ciliz 20 mg oral tablet,Ciliz,0.9977313095018824,1,True,True,True,1.0,True,Ciliz 20 mg oral tablet,1.0,True,True
+V5Q0004759,complete_clean,Ciliz 20 mg oral tablet,2134471000189108,True,Ciliz 20 mg oral tablet,Ciliz,0.9993601209798195,1,True,True,True,1.0,True,Ciliz 20 mg oral tablet,1.0,True,True
+V5Q0004760,missing_strength,Ciliz oral tablet,2134471000189108,True,Ciliz 20 mg oral tablet,Ciliz,0.9952945318062153,1,True,True,True,1.0,True,Ciliz 20 mg oral tablet,1.0,True,True
+V5Q0004809,mixed_ocr,vafodox S0 mg dispersible oral tablet,2815581000189106,True,Safodox 50 mg dispersible oral tablet,Safodox,0.7435186972984349,1,True,True,True,1.0,True,Safodox 50 mg dispersible oral tablet,0.8571428571428572,True,True
+V5Q0004810,name_typo,Safdoox 50 mg dispersible oral tablet,2815581000189106,True,Safodox 50 mg dispersible oral tablet,Safodox,0.8781409091363103,1,True,True,True,1.0,True,Safodox 50 mg dispersible oral tablet,0.8571428571428572,True,True
+V5Q0004811,strength_ocr,Safodox S0 mg dispersible oral tablet,2815581000189106,True,Safodox 50 mg dispersible oral tablet,Safodox,0.9984108852604288,1,True,True,True,1.0,True,Safodox 50 mg dispersible oral tablet,1.0,True,True
+V5Q0004878,form_abbreviation,Hytrol 10 mg oral tab,890641000189106,True,Hytrol 10 mg oral tablet,Hytrol,0.9988460320468048,1,True,True,True,1.0,True,Hytrol 10 mg oral tablet,1.0,True,True
+V5Q0004879,missing_strength,Hytrol oral tablet,890641000189106,True,Hytrol 5 mg oral tablet,Hytrol,0.9963253942621101,5,True,True,True,1.0,False,Hytrol 5 mg oral tablet,1.0,True,True
+V5Q0004880,strength_ocr,Hytrol 1O mg oral tablet,890641000189106,True,Hytrol 10 mg oral tablet,Hytrol,0.9981913850837697,5,True,True,True,1.0,True,Hytrol 10 mg oral tablet,1.0,True,True
+V5Q0004893,partial_name,Nor 1 mg oral tablet,530241000189100,False,Noir 500 mg + 125 mg oral tablet,Noir,0.37751396673846765,0,,,,,,Inor 400 mg oral tablet,0.8571428571428572,,
+V5Q0004894,strength_ocr,Norep l mg oral tablet,530241000189100,True,Norep 1 mg oral tablet,Norep,0.9981298220956659,5,True,True,True,1.0,True,Norep 1 mg oral tablet,1.0,True,True
+V5Q0004895,mixed_ocr,oorep l mg oral tablet,530241000189100,True,Norep 1 mg oral tablet,Norep,0.21120285413516537,5,True,True,True,0.8,True,Norep 1 mg oral tablet,0.8,True,True
+V5Q0004896,missing_form,Rinstead 125 mg,1264911000189101,True,Rinstead 125 mg oral tablet,Rinstead,0.9987475969660535,1,True,True,True,1.0,True,Rinstead 125 mg oral tablet,1.0,True,True
+V5Q0004897,name_typo,Rinsetad 125 mg oral tablet,1264911000189101,True,Rinstead 125 mg oral tablet,Rinstead,0.9261326168308355,1,True,True,True,1.0,True,Rinstead 125 mg oral tablet,0.875,True,True
+V5Q0004898,missing_strength,Rinstead oral tablet,1264911000189101,True,Rinstead 250 mg oral tablet,Rinstead,0.9953384344422033,3,True,True,True,1.0,False,Rinstead 250 mg oral tablet,1.0,True,True
+V5Q0004947,complete_clean,Sigmol 650 mg oral tablet,1582301000189101,True,Sigmol 650 mg oral tablet,Sigmol,0.9993601209798195,1,True,True,True,1.0,True,Sigmol 650 mg oral tablet,1.0,True,True
+V5Q0004948,name_typo,Slgmol 650 mg oral tablet,1582301000189101,True,Sigmol 650 mg oral tablet,Sigmol,0.731751874198525,1,True,True,True,1.0,True,Sigmol 650 mg oral tablet,0.8333333333333335,True,True
+V5Q0004949,partial_name,Sig 650 mg oral tablet,1582301000189101,False,Ostig 500 mcg/mL solution for injection,Ostig,1.7959729982737603e-06,0,,,,,,L Sig 500 mg oral tablet,0.75,,
+V5Q0004980,partial_name,Flud 20 mg oral capsule,971211000189101,True,Fludep 20 mg oral capsule,Fludep,0.4475895685489839,1,False,True,True,1.0,False,Flu 150 mg oral tablet,0.8571428571428572,False,True
+V5Q0004981,missing_both,Fludac,971211000189101,True,Fludac 60 mg oral capsule,Fludac,0.9574467576697056,3,True,True,True,1.0,False,Fludac 60 mg oral capsule,1.0,True,True
+V5Q0004982,complete_clean,Fludac 20 mg oral capsule,971211000189101,True,Fludac 20 mg oral capsule,Fludac,0.9993601209798195,1,True,True,True,1.0,True,Fludac 20 mg oral capsule,1.0,True,True
+V5Q0005010,complete_clean,Setlan 250 mcg oral tablet,1218261000189101,True,Setlan 250 mcg oral tablet,Setlan,0.9993601209798195,1,True,True,True,1.0,True,Setlan 250 mcg oral tablet,1.0,True,True
+V5Q0005011,strength_ocr,Setlan Z50 mcg oral tablet,1218261000189101,True,Setlan 500 mcg oral tablet,Setlan,0.9982418940736263,3,True,True,True,1.0,False,Setlan 500 mcg oral tablet,1.0,True,True
+V5Q0005012,name_typo,eStlan 250 mcg oral tablet,1218261000189101,True,Setlan 250 mcg oral tablet,Setlan,0.7344168922365782,1,True,True,True,1.0,True,Setlan 250 mcg oral tablet,0.8333333333333335,True,True
+V5Q0005073,missing_form,Diclor 50 mg,1272371000189106,True,Diclor 50 mg oral tablet,Diclor,0.9980921499013513,1,True,True,True,1.0,True,Diclor 50 mg oral tablet,1.0,True,True
+V5Q0005074,missing_strength,Diclor oral tablet,1272371000189106,True,Diclor 50 mg oral tablet,Diclor,0.9955815972788861,1,True,True,True,1.0,True,Diclor 50 mg oral tablet,1.0,True,True
+V5Q0005075,partial_name,Di 50 mg oral tablet,1272371000189106,False,Odi 2 mg/5 ml oral solution,Odi,0.0966976790605463,0,,,,,,Din 150 mg oral tablet,0.8,,
+V5Q0005109,complete_clean,Ranticon 150 mg oral tablet,1335201000189109,True,Ranticon 150 mg oral tablet,Ranticon,0.9993601209798195,1,True,True,True,1.0,True,Ranticon 150 mg oral tablet,1.0,True,True
+V5Q0005110,missing_both,Ranticon,1335201000189109,True,Ranticon 150 mg oral tablet,Ranticon,0.9766522261411266,1,True,True,True,1.0,True,Ranticon 150 mg oral tablet,1.0,True,True
+V5Q0005111,mixed_ocr,Rantion l50 mg oral tablet,1335201000189109,True,Ranticon 150 mg oral tablet,Ranticon,0.9777468791109049,1,True,True,True,1.0,True,Ranticon 150 mg oral tablet,0.9333333333333332,True,True
+V5Q0005130,mixed_ocr,Brae l00 mg oral capsule,2916471000189109,True,Brace 100 mg oral capsule,Brace,0.8950074982116415,1,True,True,True,1.0,True,Brace 100 mg oral capsule,0.8888888888888888,True,True
+V5Q0005131,name_typo,vBrace 100 mg oral capsule,2916471000189109,True,Brace 100 mg oral capsule,Brace,0.9803433865007855,1,True,True,True,1.0,True,Brace 100 mg oral capsule,0.9090909090909091,True,True
+V5Q0005132,missing_form,Brace 100 mg,2916471000189109,True,Brace 100 mg oral capsule,Brace,0.9977629459428698,1,True,True,True,1.0,True,Brace 100 mg oral capsule,1.0,True,True
+V5Q0005169,strength_ocr,Atorsave 4O mg oral tablet,871111000189103,True,Atorsave 40 mg oral tablet,Atorsave,0.9982418940736263,4,True,True,True,1.0,True,Atorsave 40 mg oral tablet,1.0,True,True
+V5Q0005170,missing_form,Atorsave 40 mg,871111000189103,True,Atorsave 40 mg oral tablet,Atorsave,0.9985789925244402,1,True,True,True,1.0,True,Atorsave 40 mg oral tablet,1.0,True,True
+V5Q0005171,name_typo,Atrosave 40 mg oral tablet,871111000189103,True,Atorsave 40 mg oral tablet,Atorsave,0.925265232629268,1,True,True,True,1.0,True,Atorsave 40 mg oral tablet,0.875,True,True
+V5Q0005196,partial_name,L. P 1 mg oral tablet,957411000189106,True,L. Pam 1 mg oral tablet,L. Pam,0.4393135207181936,1,True,True,True,1.0,True,L. Pam 1 mg oral tablet,0.8,True,True
+V5Q0005197,missing_form,L. Pam 1 mg,957411000189106,True,L. Pam 1 mg oral tablet,L. Pam,0.9977313095018824,1,True,True,True,1.0,True,L. Pam 1 mg oral tablet,1.0,True,True
+V5Q0005198,form_abbreviation,L. Pam 1 mg oral tab,957411000189106,True,L. Pam 1 mg oral tablet,L. Pam,0.9988139537345159,1,True,True,True,1.0,True,L. Pam 1 mg oral tablet,1.0,True,True
+V5Q0005208,missing_form,Meripose 2 mg,921361000189106,True,Meripose 2 mg oral tablet,Meripose,0.9983661544492982,1,True,True,True,1.0,True,Meripose 2 mg oral tablet,1.0,True,True
+V5Q0005209,strength_ocr,Meripose Z mg oral tablet,921361000189106,True,Meripose 2 mg oral tablet,Meripose,0.9982178279457086,2,True,True,True,1.0,True,Meripose 2 mg oral tablet,1.0,True,True
+V5Q0005210,mixed_ocr,Meripse Z mg oral tablet,921361000189106,True,Meripose 2 mg oral tablet,Meripose,0.9768392158389334,2,True,True,True,1.0,True,Meripose 2 mg oral tablet,0.9333333333333332,True,True
+V5Q0005241,form_abbreviation,Adecon 150 mg oral tab,1449751000189107,True,Adecon 150 mg oral tablet,Adecon,0.9988746205716246,1,True,True,True,1.0,True,Adecon 150 mg oral tablet,1.0,True,True
+V5Q0005242,partial_name,Ade 150 mg oral tablet,1449751000189107,False,Andep 10 mg + 1 mg oral tablet,Andep,0.017737967244289832,0,,,,,,Adle 14 mg/mL + 6 mg/mL eye drops,0.8571428571428572,,
+V5Q0005243,missing_strength,Adecon oral tablet,1449751000189107,True,Adecon 150 mg oral tablet,Adecon,0.9947333380175497,1,True,True,True,1.0,True,Adecon 150 mg oral tablet,1.0,True,True
+V5Q0005271,strength_ocr,Loxacon 1O mg oral capsule,1391511000189103,True,Loxacon 10 mg oral capsule,Loxacon,0.9982418940736263,1,True,True,True,1.0,True,Loxacon 10 mg oral capsule,1.0,True,True
+V5Q0005272,missing_strength,Loxacon oral capsule,1391511000189103,True,Loxacon 10 mg oral capsule,Loxacon,0.9960399213236899,1,True,True,True,1.0,True,Loxacon 10 mg oral capsule,1.0,True,True
+V5Q0005273,mixed_ocr,Loxcon 1O mg oral capsule,1391511000189103,True,Loxacon 10 mg oral capsule,Loxacon,0.9675207669624531,1,True,True,True,1.0,True,Loxacon 10 mg oral capsule,0.923076923076923,True,True
+V5Q0005274,partial_name,Capi 500 mg oral tablet,964521000189100,False,Capri 500 mg oral tablet,Capri,0.9596096066476684,0,,,,,,Capri 500 mg oral tablet,0.8888888888888888,,
+V5Q0005275,missing_strength,Capitrax oral tablet,964521000189100,True,Capitrax 500 mg oral tablet,Capitrax,0.9953384344422033,1,True,True,True,1.0,True,Capitrax 500 mg oral tablet,1.0,True,True
+V5Q0005276,form_abbreviation,Capitrax 500 mg oral tab,964521000189100,True,Capitrax 500 mg oral tablet,Capitrax,0.9989233559363228,1,True,True,True,1.0,True,Capitrax 500 mg oral tablet,1.0,True,True
+V5Q0005280,form_abbreviation,CHLORAXIN 250 mg oral cap,829901000189102,True,CHLORAXIN 250 mg oral capsule,CHLORAXIN,0.9987679177239731,1,True,True,True,1.0,True,CHLORAXIN 250 mg oral capsule,1.0,True,True
+V5Q0005281,partial_name,CH 250 mg oral capsule,829901000189102,False,CZHH 10 mg/g cutaneous powder,CZHH,0.00029177737064388555,0,,,,,,Clh 500 mcg oral tablet,0.8,,
+V5Q0005282,missing_both,CHLORAXIN,829901000189102,True,CHLORAXIN 250 mg oral capsule,CHLORAXIN,0.9797683680704932,3,True,True,True,1.0,True,CHLORAXIN 250 mg oral capsule,1.0,True,True
+V5Q0005283,form_abbreviation,Gestozil SG 200 mg oral cap,1175981000189104,True,Gestozil SG 200 mg oral capsule,Gestozil SG,0.9988223342560766,1,True,True,True,1.0,True,Gestozil SG 200 mg oral capsule,1.0,True,True
+V5Q0005284,missing_both,Gestozil SG,1175981000189104,True,Gestozil SG 100 mg oral capsule,Gestozil SG,0.9869241489092145,2,True,True,True,1.0,False,Gestozil SG 100 mg oral capsule,1.0,True,True
+V5Q0005285,name_typo,Gsetozil SG 200 mg oral capsule,1175981000189104,True,Gestozil SG 200 mg oral capsule,Gestozil SG,0.9780650987581918,1,True,True,True,1.0,True,Gestozil SG 200 mg oral capsule,0.9090909090909091,True,True
+V5Q0005292,missing_both,Fexovib,1003561000189100,True,Fexovib 120 mg oral tablet,Fexovib,0.9690025675608207,1,True,True,True,1.0,True,Fexovib 120 mg oral tablet,1.0,True,True
+V5Q0005293,complete_clean,Fexovib 120 mg oral tablet,1003561000189100,True,Fexovib 120 mg oral tablet,Fexovib,0.9993601209798195,1,True,True,True,1.0,True,Fexovib 120 mg oral tablet,1.0,True,True
+V5Q0005294,missing_strength,Fexovib oral tablet,1003561000189100,True,Fexovib 120 mg oral tablet,Fexovib,0.9950584888633505,1,True,True,True,1.0,True,Fexovib 120 mg oral tablet,1.0,True,True
+V5Q0005301,mixed_ocr,Ocrhep S mg oral tablet,2041811000189105,True,Ocahep 5 mg oral tablet,Ocahep,0.47913477508650054,2,True,True,True,1.0,True,Ocahep 5 mg oral tablet,0.8333333333333335,True,True
+V5Q0005302,missing_strength,Ocahep oral tablet,2041811000189105,True,Ocahep 5 mg oral tablet,Ocahep,0.9963253942621101,2,True,True,True,1.0,True,Ocahep 5 mg oral tablet,1.0,True,True
+V5Q0005303,partial_name,Oc 5 mg oral tablet,2041811000189105,False,Ocv 500 mg + 125 mg oral tablet,Ocv,0.06675830867363745,0,,,,,,Ofc 400 mg oral tablet,0.8,,
+V5Q0005313,complete_clean,Zypine 5 mg oral tablet,1580871000189104,True,Zypine 5 mg oral tablet,Zypine,0.9993601209798195,1,True,True,True,1.0,True,Zypine 5 mg oral tablet,1.0,True,True
+V5Q0005314,missing_form,Zypine 5 mg,1580871000189104,True,Zypine 5 mg oral tablet,Zypine,0.9977313095018824,1,True,True,True,1.0,True,Zypine 5 mg oral tablet,1.0,True,True
+V5Q0005315,missing_strength,Zypine oral tablet,1580871000189104,True,Zypine 5 mg oral tablet,Zypine,0.9963253942621101,5,True,True,True,1.0,True,Zypine 5 mg oral tablet,1.0,True,True
+V5Q0005337,name_typo,Valets 1 mg oral tablet,1908631000189109,True,Valest 1 mg oral tablet,Valest,0.7256645444066833,1,True,True,True,1.0,True,Valet 100 mg prolonged-release oral tablet,0.9090909090909091,False,True
+V5Q0005338,strength_ocr,Valest l mg oral tablet,1908631000189109,True,Valest 2 mg oral tablet,Valest,0.9981621984685081,2,True,True,True,1.0,False,Valest 2 mg oral tablet,1.0,True,True
+V5Q0005339,missing_form,Valest 1 mg,1908631000189109,True,Valest 1 mg oral tablet,Valest,0.9977313095018824,1,True,True,True,1.0,True,Valest 1 mg oral tablet,1.0,True,True
+V5Q0005364,complete_clean,Glocef 200 mg oral tablet,821101000189104,True,Glocef 200 mg oral tablet,Glocef,0.9993601209798195,1,True,True,True,1.0,True,Glocef 200 mg oral tablet,1.0,True,True
+V5Q0005365,strength_ocr,Glocef Z00 mg oral tablet,821101000189104,True,Glocef 100 mg oral tablet,Glocef,0.9982178279457086,2,True,True,True,1.0,False,Glocef 100 mg oral tablet,1.0,True,True
+V5Q0005366,missing_strength,Glocef oral tablet,821101000189104,True,Glocef 100 mg oral tablet,Glocef,0.9947333380175497,2,True,True,True,1.0,False,Glocef 100 mg oral tablet,1.0,True,True
+V5Q0005526,missing_form,Fbx 80 mg,965531000189104,True,Fbx 80 mg oral tablet,Fbx,0.9965628566215704,1,True,True,True,1.0,True,Fbx 80 mg oral tablet,1.0,True,True
+V5Q0005527,name_typo,Fxb 80 mg oral tablet,965531000189104,False,Fbn 300 mcg/ml eye solution,Fbn,0.0002617864166200221,0,,,,,,Foxib 90 mg oral tablet,0.75,,
+V5Q0005528,complete_clean,Fbx 80 mg oral tablet,965531000189104,True,Fbx 80 mg oral tablet,Fbx,0.9993601209798195,1,True,True,True,1.0,True,Fbx 80 mg oral tablet,1.0,True,True
+V5Q0005538,missing_strength,Lamikon orodispersible tablet,1891091000189101,True,Lamikon 25 mg orodispersible tablet,Lamikon,0.9971349269026016,3,True,True,True,1.0,True,Lamikon 25 mg orodispersible tablet,1.0,True,True
+V5Q0005539,complete_clean,Lamikon 25 mg orodispersible tablet,1891091000189101,True,Lamikon 25 mg orodispersible tablet,Lamikon,0.9993601209798195,2,True,True,True,1.0,True,Lamikon 25 mg orodispersible tablet,1.0,True,True
+V5Q0005540,name_typo,Lamiko 25 mg orodispersible tablet,1891091000189101,True,Lamikon 25 mg orodispersible tablet,Lamikon,0.9885463702473465,2,True,True,True,1.0,True,Lamikon 25 mg orodispersible tablet,0.923076923076923,True,True
+V5Q0005541,name_typo,Glorismat 20 mg oral tablet,1573351000189102,True,Gloristat 20 mg oral tablet,Gloristat,0.9538411338406275,1,True,True,True,1.0,True,Gloristat 20 mg oral tablet,0.8888888888888888,True,True
+V5Q0005542,form_abbreviation,Gloristat 20 mg oral tab,1573351000189102,True,Gloristat 20 mg oral tablet,Gloristat,0.9989233559363228,1,True,True,True,1.0,True,Gloristat 20 mg oral tablet,1.0,True,True
+V5Q0005543,missing_strength,Gloristat oral tablet,1573351000189102,True,Gloristat 10 mg oral tablet,Gloristat,0.9962252428862194,3,True,True,True,1.0,False,Gloristat 10 mg oral tablet,1.0,True,True
+V5Q0005568,missing_strength,Itraz oral capsule,1983821000189102,True,Itraz 200 mg oral capsule,Itraz,0.9947333380175497,2,True,True,True,1.0,True,Itraz 200 mg oral capsule,1.0,True,True
+V5Q0005569,name_typo,Itnraz 200 mg oral capsule,1983821000189102,True,Itraz 200 mg oral capsule,Itraz,0.9803433865007855,1,True,True,True,1.0,True,Itraz 200 mg oral capsule,0.9090909090909091,True,True
+V5Q0005570,strength_ocr,Itraz Z00 mg oral capsule,1983821000189102,True,Itraz 200 mg oral capsule,Itraz,0.9982178279457086,2,True,True,True,1.0,True,Itraz 200 mg oral capsule,1.0,True,True
+V5Q0005574,complete_clean,Telmivas 20 mg oral tablet,1583431000189107,True,Telmivas 20 mg oral tablet,Telmivas,0.9993601209798195,1,True,True,True,1.0,True,Telmivas 20 mg oral tablet,1.0,True,True
+V5Q0005575,name_typo,TeImivas 20 mg oral tablet,1583431000189107,True,Telmivas 20 mg oral tablet,Telmivas,0.925265232629268,1,True,True,True,1.0,True,Telmivas 20 mg oral tablet,0.875,True,True
+V5Q0005576,missing_form,Telmivas 20 mg,1583431000189107,True,Telmivas 20 mg oral tablet,Telmivas,0.9985789925244402,1,True,True,True,1.0,True,Telmivas 20 mg oral tablet,1.0,True,True
+V5Q0005577,form_abbreviation,BIOPRIM 40 mg prolonged-release oral tab,2857341000189106,True,BIOPRIM 40 mg prolonged-release oral tablet,BIOPRIM,0.9991190294198378,1,True,True,True,1.0,True,BIOPRIM 40 mg prolonged-release oral tablet,1.0,True,True
+V5Q0005578,partial_name,BIOP 40 mg prolonged-release oral tablet,2857341000189106,False,Sbisop 40 mg prolonged-release oral tablet,Sbisop,0.4856371487105891,0,,,,,,Sbisop 40 mg prolonged-release oral tablet,0.8,,
+V5Q0005579,missing_strength,BIOPRIM prolonged-release oral tablet,2857341000189106,True,BIOPRIM 40 mg prolonged-release oral tablet,BIOPRIM,0.9975720695394281,1,True,True,True,1.0,True,BIOPRIM 40 mg prolonged-release oral tablet,1.0,True,True
+V5Q0005634,mixed_ocr,Fuobx 4O mg oral tablet,1524161000189103,True,Fubox 40 mg oral tablet,Fubox,0.21709128089158714,1,True,True,True,1.0,True,Fubox 40 mg oral tablet,0.8,True,True
+V5Q0005635,missing_form,Fubox 40 mg,1524161000189103,True,Fubox 40 mg oral tablet,Fubox,0.9977313095018824,1,True,True,True,1.0,True,Fubox 40 mg oral tablet,1.0,True,True
+V5Q0005636,partial_name,Fu 40 mg oral tablet,1524161000189103,False,Zofu 40 mg prolonged-release oral tablet,Zofu,0.0005055882999116439,0,,,,,,Flu 150 mg oral tablet,0.8,,
+V5Q0005640,form_abbreviation,Moxgard 500 mg oral cap,775741000189101,True,Moxgard 500 mg oral capsule,Moxgard,0.9987016408837068,1,True,True,True,1.0,True,Moxgard 500 mg oral capsule,1.0,True,True
+V5Q0005641,partial_name,Moxg 500 mg oral capsule,775741000189101,False,Mox 500 mg oral capsule,Mox,0.8834845583460587,0,,,,,,Mox 500 mg oral capsule,0.8571428571428572,,
+V5Q0005642,missing_both,Moxgard,775741000189101,True,Moxgard 500 mg oral capsule,Moxgard,0.9655070413043376,2,True,True,True,1.0,True,Moxgard 500 mg oral capsule,1.0,True,True
+V5Q0005652,partial_name,Bida 10 mg oral tablet,2647311000189104,False,Bid 125 mg/5 ml oral suspension,Bid,0.00016354938820947293,0,,,,,,Bid 125 mg/5 ml oral suspension,0.8571428571428572,,
+V5Q0005653,complete_clean,Bidaflam Forte 10 mg oral tablet,2647311000189104,True,Bidaflam Forte 10 mg oral tablet,Bidaflam Forte,0.9993601209798195,1,True,True,True,1.0,True,Bidaflam Forte 10 mg oral tablet,1.0,True,True
+V5Q0005654,missing_strength,Bidaflam Forte oral tablet,2647311000189104,True,Bidaflam Forte 10 mg oral tablet,Bidaflam Forte,0.9968788689524904,1,True,True,True,1.0,True,Bidaflam Forte 10 mg oral tablet,1.0,True,True
+V5Q0005655,missing_form,Erazol 500 mcg,1147171000189108,True,Erazol 500 mcg oral tablet,Erazol,0.9985789925244402,1,True,True,True,1.0,True,Erazol 500 mcg oral tablet,1.0,True,True
+V5Q0005656,mixed_ocr,Erxzol 50O mcg oral tablet,1147171000189108,True,Erazol 500 mcg oral tablet,Erazol,0.5013290601100087,2,True,True,True,1.0,True,Erazol 500 mcg oral tablet,0.8333333333333335,True,True
+V5Q0005657,name_typo,Erazl 500 mcg oral tablet,1147171000189108,True,Erazol 500 mcg oral tablet,Erazol,0.9803433865007855,1,True,True,True,1.0,True,Erazol 500 mcg oral tablet,0.9090909090909091,True,True
+V5Q0005667,missing_form,Atom 500 mg,1084071000189103,True,Atom 500 mg oral tablet,Atom,0.9977313095018824,1,True,True,True,1.0,True,Atom 500 mg oral tablet,1.0,True,True
+V5Q0005668,missing_both,Atom,1084071000189103,True,Atom 250 mg oral tablet,Atom,0.9096740357970333,2,True,True,True,1.0,False,Atom 250 mg oral tablet,1.0,True,True
+V5Q0005669,missing_strength,Atom oral tablet,1084071000189103,True,Atom 250 mg oral tablet,Atom,0.9938994960611147,2,True,True,True,1.0,False,Atom 250 mg oral tablet,1.0,True,True
+V5Q0005682,missing_form,Toradic TM 5 mg,1640521000189101,True,Toradic TM 5 mg oral tablet,Toradic TM,0.9987475969660535,1,True,True,True,1.0,True,Toradic TM 5 mg oral tablet,1.0,True,True
+V5Q0005683,complete_clean,Toradic TM 5 mg oral tablet,1640521000189101,True,Toradic TM 5 mg oral tablet,Toradic TM,0.9993601209798195,1,True,True,True,1.0,True,Toradic TM 5 mg oral tablet,1.0,True,True
+V5Q0005684,missing_strength,Toradic TM oral tablet,1640521000189101,True,Toradic TM 5 mg oral tablet,Toradic TM,0.9969173983788437,2,True,True,True,1.0,True,Toradic TM 5 mg oral tablet,1.0,True,True
+V5Q0005700,form_abbreviation,Estralet 2 mg oral tab,1860841000189108,True,Estralet 2 mg oral tablet,Estralet,0.9988746205716246,1,True,True,True,1.0,True,Estralet 2 mg oral tablet,1.0,True,True
+V5Q0005701,complete_clean,Estralet 2 mg oral tablet,1860841000189108,True,Estralet 2 mg oral tablet,Estralet,0.9993601209798195,1,True,True,True,1.0,True,Estralet 2 mg oral tablet,1.0,True,True
+V5Q0005702,partial_name,Es 2 mg oral tablet,1860841000189108,False,Yes 250 mg oral tablet,Yes,5.739072966124482e-06,0,,,,,,Yes 250 mg oral tablet,0.8,,
+V5Q0005715,name_typo,Ezlthyx 75 mcg oral tablet,1935471000189109,True,Ezithyx 75 mcg oral tablet,Ezithyx,0.8668872551075565,1,True,True,True,1.0,True,Ezithyx 75 mcg oral tablet,0.8571428571428572,True,True
+V5Q0005716,missing_strength,Ezithyx oral tablet,1935471000189109,True,Ezithyx 75 mcg oral tablet,Ezithyx,0.9950584888633505,1,True,True,True,1.0,True,Ezithyx 75 mcg oral tablet,1.0,True,True
+V5Q0005717,missing_both,Ezithyx,1935471000189109,True,Ezithyx 75 mcg oral tablet,Ezithyx,0.9690025675608207,1,True,True,True,1.0,True,Ezithyx 75 mcg oral tablet,1.0,True,True
+V5Q0005721,form_abbreviation,Atocare 20 mg oral tab,602141000189105,True,Atocare 20 mg oral tablet,Atocare,0.9988746205716246,1,True,True,True,1.0,True,Atocare 20 mg oral tablet,1.0,True,True
+V5Q0005722,missing_form,Atocare 20 mg,602141000189105,True,Atocare 20 mg oral tablet,Atocare,0.9983661544492982,1,True,True,True,1.0,True,Atocare 20 mg oral tablet,1.0,True,True
+V5Q0005723,missing_strength,Atocare oral tablet,602141000189105,True,Atocare 80 mg oral tablet,Atocare,0.9958274039664997,4,True,True,True,1.0,False,Atocare 80 mg oral tablet,1.0,True,True
+V5Q0005778,complete_clean,Dispitor 40 mg oral tablet,871081000189108,True,Dispitor 40 mg oral tablet,Dispitor,0.9993601209798195,1,True,True,True,1.0,True,Dispitor 40 mg oral tablet,1.0,True,True
+V5Q0005779,name_typo,Dispito 40 mg oral tablet,871081000189108,True,Dispitor 40 mg oral tablet,Dispitor,0.9916873247020114,1,True,True,True,1.0,True,Dispitor 40 mg oral tablet,0.9333333333333332,True,True
+V5Q0005780,partial_name,Dis 40 mg oral tablet,871081000189108,False,Doris 3 mg + 30 mcg oral tablet,Doris,0.01268399677884147,0,,,,,,Dise 10 mg oral tablet,0.8571428571428572,,
+V5Q0005784,missing_form,Olapil 10 mg,893441000189104,True,Olapil 10 mg oral tablet,Olapil,0.9980921499013513,1,True,True,True,1.0,True,Olapil 10 mg oral tablet,1.0,True,True
+V5Q0005785,strength_ocr,Olapil 1O mg oral tablet,893441000189104,True,Olapil 10 mg oral tablet,Olapil,0.9981913850837697,2,True,True,True,1.0,True,Olapil 10 mg oral tablet,1.0,True,True
+V5Q0005786,complete_clean,Olapil 10 mg oral tablet,893441000189104,True,Olapil 10 mg oral tablet,Olapil,0.9993601209798195,1,True,True,True,1.0,True,Olapil 10 mg oral tablet,1.0,True,True
+V5Q0005811,missing_both,Omag,1281441000189109,True,Omag 20 mg oral tablet,Omag,0.9176282470022166,4,True,True,True,1.0,False,Omag 20 mg oral tablet,1.0,True,True
+V5Q0005812,missing_form,Omag 20 mg,1281441000189109,True,Omag 20 mg oral tablet,Omag,0.9972433960906477,2,True,True,True,1.0,False,Omag 20 mg oral tablet,1.0,True,True
+V5Q0005813,partial_name,Oma 20 mg oral capsule,1281441000189109,True,Omat 20 mg oral capsule,Omat,0.8826200198238074,1,False,True,True,1.0,False,Omat 20 mg oral capsule,0.8571428571428572,False,True
+V5Q0005826,missing_both,Apigy,2638171000189106,True,Apigy 2.5 mg oral tablet,Apigy,0.9393065883915841,1,True,True,True,1.0,True,Apigy 2.5 mg oral tablet,1.0,True,True
+V5Q0005827,missing_strength,Apigy oral tablet,2638171000189106,True,Apigy 2.5 mg oral tablet,Apigy,0.9943519256193215,1,True,True,True,1.0,True,Apigy 2.5 mg oral tablet,1.0,True,True
+V5Q0005828,complete_clean,Apigy 2.5 mg oral tablet,2638171000189106,True,Apigy 2.5 mg oral tablet,Apigy,0.9993601209798195,1,True,True,True,1.0,True,Apigy 2.5 mg oral tablet,1.0,True,True
+V5Q0005856,name_typo,Uzse 250 mg oral capsule,1923421000189107,True,Uzee 250 mg oral capsule,Uzee,0.11824058595065666,1,True,True,True,1.0,True,Uzee 250 mg oral capsule,0.75,True,True
+V5Q0005857,missing_both,Uzee,1923421000189107,True,Uzee 250 mg oral capsule,Uzee,0.9016753081236539,1,True,True,True,1.0,True,Uzee 250 mg oral capsule,1.0,True,True
+V5Q0005858,missing_strength,Uzee oral capsule,1923421000189107,True,Uzee 250 mg oral capsule,Uzee,0.9943519256193215,1,True,True,True,1.0,True,Uzee 250 mg oral capsule,1.0,True,True
+V5Q0005859,partial_name,Milna 25 mg oral tablet,2021781000189105,True,Milnace 25 mg oral tablet,Milnace,0.728845728924511,1,True,True,True,1.0,True,Milnace 25 mg oral tablet,0.8333333333333335,True,True
+V5Q0005860,complete_clean,Milnace 25 mg oral tablet,2021781000189105,True,Milnace 25 mg oral tablet,Milnace,0.9993601209798195,1,True,True,True,1.0,True,Milnace 25 mg oral tablet,1.0,True,True
+V5Q0005861,missing_both,Milnace,2021781000189105,True,Milnace 25 mg oral tablet,Milnace,0.9723403607969173,2,True,True,True,1.0,True,Milnace 25 mg oral tablet,1.0,True,True
+V5Q0005868,partial_name,Zoma 20 mg oral capsule,1287681000189107,True,Zomac 20 mg oral capsule,Zomac,0.9596096066476684,1,True,True,True,1.0,True,Zomac 20 mg oral capsule,0.8888888888888888,True,True
+V5Q0005869,name_typo,omac 20 mg oral capsule,1287681000189107,True,Omac 20 mg oral capsule,Omac,0.9993601209798195,1,False,True,True,1.0,False,Omac 20 mg oral capsule,1.0,False,False
+V5Q0005870,missing_form,Zomac 20 mg,1287681000189107,True,Zomac 20 mg oral capsule,Zomac,0.9973289609596254,1,True,True,True,1.0,True,Zomac 20 mg oral capsule,1.0,True,True
+V5Q0005883,complete_clean,Macrozide 750 mg oral tablet,474261000189100,True,Macrozide 750 mg oral tablet,Macrozide,0.9993601209798195,1,True,True,True,1.0,True,Macrozide 750 mg oral tablet,1.0,True,True
+V5Q0005884,form_abbreviation,Macrozide 750 mg oral tab,474261000189100,True,Macrozide 750 mg oral tablet,Macrozide,0.9989442848502386,1,True,True,True,1.0,True,Macrozide 750 mg oral tablet,1.0,True,True
+V5Q0005885,missing_form,Macrozide 750 mg,474261000189100,True,Macrozide 750 mg oral tablet,Macrozide,0.9988834688349869,1,True,True,True,1.0,True,Macrozide 750 mg oral tablet,1.0,True,True
+V5Q0005970,name_typo,Ragris 20 mg gastro-resistant oral tablet,1552011000189105,True,Rabris 20 mg gastro-resistant oral tablet,Rabris,0.7579955836014878,1,True,True,True,1.0,True,Rabris 20 mg gastro-resistant oral tablet,0.8333333333333335,True,True
+V5Q0005971,missing_form,Rabris 20 mg,1552011000189105,True,Rabris 20 mg gastro-resistant oral tablet,Rabris,0.987467069955516,1,True,True,True,1.0,True,Rabris 20 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0005972,missing_strength,Rabris gastro-resistant oral tablet,1552011000189105,True,Rabris 20 mg gastro-resistant oral tablet,Rabris,0.9974859405167724,1,True,True,True,1.0,True,Rabris 20 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0005985,strength_ocr,Lopipen Z mg oral tablet,956251000189109,True,Lopipen 2 mg oral tablet,Lopipen,0.9981913850837697,1,True,True,True,1.0,True,Lopipen 2 mg oral tablet,1.0,True,True
+V5Q0005986,partial_name,Lopi 2 mg oral tablet,956251000189109,False,Clopiz 2 mg oral tablet,Clopiz,0.4393135207181936,0,,,,,,Lopin 5 mg oral tablet,0.8888888888888888,,
+V5Q0005987,missing_strength,Lopipen oral tablet,956251000189109,True,Lopipen 2 mg oral tablet,Lopipen,0.9965047303314546,1,True,True,True,1.0,True,Lopipen 2 mg oral tablet,1.0,True,True
+V5Q0005997,complete_clean,Ceme 200 mg oral tablet,475001000189108,True,Ceme 200 mg oral tablet,Ceme,0.9993601209798195,2,True,True,True,1.0,True,Ceme 200 mg oral tablet,1.0,True,True
+V5Q0005998,name_typo,Cemr 200 mg oral tablet,475001000189108,True,Cemeri 200 mg oral tablet,Cemeri,0.4475895685489839,2,False,True,True,1.0,False,Cemeri 200 mg oral tablet,0.8,False,False
+V5Q0005999,missing_strength,Ceme oral tablet,475001000189108,True,Ceme 100 mg oral tablet,Ceme,0.9938994960611147,4,True,True,True,1.0,False,Ceme 100 mg oral tablet,1.0,True,True
+V5Q0006000,complete_clean,Cipact 500 mg oral tablet,499221000189102,True,Cipact 500 mg oral tablet,Cipact,0.9993601209798195,1,True,True,True,1.0,True,Cipact 500 mg oral tablet,1.0,True,True
+V5Q0006001,missing_strength,Cipact oral tablet,499221000189102,True,Cipact 500 mg oral tablet,Cipact,0.9947333380175497,2,True,True,True,1.0,True,Cipact 500 mg oral tablet,1.0,True,True
+V5Q0006002,partial_name,Cip 500 mg oral tablet,499221000189102,False,Cip 500 mg oral tablet,Cip,0.9993601209798195,0,,,,,,Cip 500 mg oral tablet,1.0,,
+V5Q0006012,name_typo,At0ver 10 mg oral tablet,465981000189105,True,Atover 10 mg oral tablet,Atover,0.728845728924511,1,True,True,True,1.0,True,Atover 10 mg oral tablet,0.8333333333333335,True,True
+V5Q0006013,missing_strength,Atover oral tablet,465981000189105,True,Atover 10 mg oral tablet,Atover,0.9955815972788861,1,True,True,True,1.0,True,Atover 10 mg oral tablet,1.0,True,True
+V5Q0006014,missing_form,Atover 10 mg,465981000189105,True,Atover 10 mg oral tablet,Atover,0.9980921499013513,1,True,True,True,1.0,True,Atover 10 mg oral tablet,1.0,True,True
+V5Q0006036,missing_form,Estofol 2 mg,1865001000189105,True,Estofol 2 mg oral tablet,Estofol,0.9980921499013513,1,True,True,True,1.0,True,Estofol 2 mg oral tablet,1.0,True,True
+V5Q0006037,name_typo,Estofof 2 mg oral tablet,1865001000189105,True,Estofol 2 mg oral tablet,Estofol,0.8635787530012445,1,True,True,True,1.0,True,Estofol 2 mg oral tablet,0.8571428571428572,True,True
+V5Q0006038,form_abbreviation,Estofol 2 mg oral tab,1865001000189105,True,Estofol 2 mg oral tablet,Estofol,0.9988460320468048,1,True,True,True,1.0,True,Estofol 2 mg oral tablet,1.0,True,True
+V5Q0006069,strength_ocr,Metromax -XL 5O mg oral tablet,865011000189107,True,Metromax -XL 25 mg oral tablet,Metromax -XL,0.998319795839061,2,True,True,True,1.0,False,Metromax -XL 25 mg oral tablet,1.0,True,True
+V5Q0006070,mixed_ocr,Meromax -XL S0 mg oral tablet,865011000189107,True,Metromax -XL 50 mg oral tablet,Metromax -XL,0.9906958521209742,2,True,True,True,1.0,True,Metromax -XL 50 mg oral tablet,0.9565217391304348,True,True
+V5Q0006071,missing_form,Metromax -XL 50 mg,865011000189107,True,Metromax -XL 50 mg oral tablet,Metromax -XL,0.999086775319732,1,True,True,True,1.0,True,Metromax -XL 50 mg oral tablet,1.0,True,True
+V5Q0006090,missing_both,Certiwon,1132451000189105,True,Certiwon 10 mg oral tablet,Certiwon,0.9792178629896954,1,True,True,True,1.0,True,Certiwon 10 mg oral tablet,1.0,True,True
+V5Q0006091,missing_strength,Certiwon oral tablet,1132451000189105,True,Certiwon 10 mg oral tablet,Certiwon,0.9960399213236899,1,True,True,True,1.0,True,Certiwon 10 mg oral tablet,1.0,True,True
+V5Q0006092,mixed_ocr,Certibwon 1O mg oral tablet,1132451000189105,True,Certiwon 10 mg oral tablet,Certiwon,0.9831254577443364,1,True,True,True,1.0,True,Certiwon 10 mg oral tablet,0.9411764705882352,True,True
+V5Q0006129,strength_ocr,Zuzox 20O mg oral tablet,1198911000189108,True,Zuzox 200 mg oral tablet,Zuzox,0.9981913850837697,1,True,True,True,1.0,True,Zuzox 200 mg oral tablet,1.0,True,True
+V5Q0006130,missing_both,Zuzox,1198911000189108,True,Zuzox 200 mg oral tablet,Zuzox,0.9393065883915841,1,True,True,True,1.0,True,Zuzox 200 mg oral tablet,1.0,True,True
+V5Q0006131,name_typo,Zuz0x 200 mg oral tablet,1198911000189108,True,Zuzox 200 mg oral tablet,Zuzox,0.4475895685489839,1,True,True,True,1.0,True,Zuzox 200 mg oral tablet,0.8,True,True
+V5Q0006132,missing_strength,IFYcarol oral capsule,1987061000189107,True,IFYcarol 200 mg oral capsule,IFYcarol,0.9955815972788861,1,True,True,True,1.0,True,IFYcarol 200 mg oral capsule,1.0,True,True
+V5Q0006133,missing_both,IFYcarol,1987061000189107,True,IFYcarol 200 mg oral capsule,IFYcarol,0.9739466581637097,1,True,True,True,1.0,True,IFYcarol 200 mg oral capsule,1.0,True,True
+V5Q0006134,strength_ocr,IFYcarol Z00 mg oral capsule,1987061000189107,True,IFYcarol 200 mg oral capsule,IFYcarol,0.99828406523115,1,True,True,True,1.0,True,IFYcarol 200 mg oral capsule,1.0,True,True
+V5Q0006192,complete_clean,Nucoxia 120 mg oral tablet,569981000189100,True,Nucoxia 120 mg oral tablet,Nucoxia,0.9993601209798195,1,True,True,True,1.0,True,Nucoxia 120 mg oral tablet,1.0,True,True
+V5Q0006193,missing_form,Nucoxia 120 mg,569981000189100,True,Nucoxia 120 mg oral tablet,Nucoxia,0.9985789925244402,2,True,True,True,1.0,True,Nucoxia 120 mg oral tablet,1.0,True,True
+V5Q0006194,name_typo,Nucxia 120 mg oral tablet,569981000189100,True,Nucoxia 120 mg oral tablet,Nucoxia,0.9880221404360773,1,True,True,True,1.0,True,Nucoxia 120 mg oral tablet,0.923076923076923,True,True
+V5Q0006237,complete_clean,Nextor 40 mg oral tablet,1794431000189109,True,Nextor 40 mg oral tablet,Nextor,0.9993601209798195,1,True,True,True,1.0,True,Nextor 40 mg oral tablet,1.0,True,True
+V5Q0006238,name_typo,Neotor 40 mg oral tablet,1794431000189109,True,Nextor 40 mg oral tablet,Nextor,0.728845728924511,1,True,True,True,1.0,True,Nextor 40 mg oral tablet,0.8333333333333335,True,True
+V5Q0006239,missing_strength,Nextor oral tablet,1794431000189109,True,Nextor 40 mg oral tablet,Nextor,0.9955815972788861,1,True,True,True,1.0,True,Nextor 40 mg oral tablet,1.0,True,True
+V5Q0006246,complete_clean,Divalcad 500 mg gastro-resistant oral tablet,826851000189100,True,Divalcad 500 mg gastro-resistant oral tablet,Divalcad,0.9993601209798195,1,True,True,True,1.0,True,Divalcad 500 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0006247,missing_form,Divalcad 500 mg,826851000189100,True,Divalcad 500 mg gastro-resistant oral tablet,Divalcad,0.9923045506618295,1,True,True,True,1.0,True,Divalcad 500 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0006248,name_typo,Divalad 500 mg gastro-resistant oral tablet,826851000189100,True,Divalcad 500 mg gastro-resistant oral tablet,Divalcad,0.9922590180073946,1,True,True,True,1.0,True,Divalcad 500 mg gastro-resistant oral tablet,0.9333333333333332,True,True
+V5Q0006264,form_abbreviation,Pyridoxine Hcl 25 mg oral tab,1740431000189107,True,Pyridoxine Hcl 25 mg oral tablet,Pyridoxine Hcl,0.9990113687665887,2,True,True,True,1.0,True,Pyridoxine Hcl 25 mg oral tablet,1.0,True,True
+V5Q0006265,missing_both,Pyridoxine Hcl,1740431000189107,True,Pyridoxine Hcl 10 mg oral tablet,Pyridoxine Hcl,0.9937897177483639,3,True,True,True,1.0,False,Pyridoxine Hcl 10 mg oral tablet,1.0,True,True
+V5Q0006266,strength_ocr,Pyridoxine Hcl Z5 mg oral tablet,1740431000189107,True,Pyridoxine Hcl 25 mg oral tablet,Pyridoxine Hcl,0.9983504502752156,3,True,True,True,1.0,True,Pyridoxine Hcl 25 mg oral tablet,1.0,True,True
+V5Q0006297,strength_ocr,Panolic 4O mg gastro-resistant oral tablet,2186851000189101,True,Panolic 40 mg gastro-resistant oral tablet,Panolic,0.9984554427417792,1,True,True,True,1.0,True,Panolic 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0006298,complete_clean,Panolic 40 mg gastro-resistant oral tablet,2186851000189101,True,Panolic 40 mg gastro-resistant oral tablet,Panolic,0.9993601209798195,1,True,True,True,1.0,True,Panolic 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0006299,missing_strength,Panolic gastro-resistant oral tablet,2186851000189101,True,Panolic 40 mg gastro-resistant oral tablet,Panolic,0.9975304833081422,1,True,True,True,1.0,True,Panolic 40 mg gastro-resistant oral tablet,1.0,True,True
+V5Q0006333,missing_both,Macflo,1109311000189100,True,Macflo 200 mg oral tablet,Macflo,0.9574467576697056,1,True,True,True,1.0,True,Macflo 200 mg oral tablet,1.0,True,True
+V5Q0006334,partial_name,Macf 200 mg oral tablet,1109311000189100,True,Macflo 200 mg oral tablet,Macflo,0.4475895685489839,1,True,True,True,1.0,True,Macfe 20 mg/ml solution for injection,0.8888888888888888,False,False
+V5Q0006335,complete_clean,Macflo 200 mg oral tablet,1109311000189100,True,Macflo 200 mg oral tablet,Macflo,0.9993601209798195,1,True,True,True,1.0,True,Macflo 200 mg oral tablet,1.0,True,True
+V5Q0006336,name_typo,Zeprtil 500 mcg oral tablet,1206071000189103,True,Zeptril 500 mcg oral tablet,Zeptril,0.8683357700237343,1,True,True,True,1.0,True,Zeptril 500 mcg oral tablet,0.8571428571428572,True,True
+V5Q0006337,missing_form,Zeptril 500 mcg,1206071000189103,True,Zeptril 500 mcg oral tablet,Zeptril,0.9987475969660535,1,True,True,True,1.0,True,Zeptril 500 mcg oral tablet,1.0,True,True
+V5Q0006338,missing_strength,Zeptril oral tablet,1206071000189103,True,Zeptril 2 mg oral tablet,Zeptril,0.9965047303314546,2,True,True,True,1.0,False,Zeptril 2 mg oral tablet,1.0,True,True
+V5Q0006381,raw_unparsed,Tigerad 50 mg/vial powder for solution for injection,1106481000189109,True,Tigerad 50 mg/vial powder for solution for injection,Tigerad,0.9987486209098776,1,True,True,True,1.0,True,Tigerad 50 mg/vial powder for solution for injection,1.0,True,True
+V5Q0006382,missing_both,Tigerad,1106481000189109,True,Tigerad 50 mg/vial powder for solution for injection,Tigerad,0.856591593454464,1,True,True,True,1.0,True,Tigerad 50 mg/vial powder for solution for injection,1.0,True,True
+V5Q0006383,partial_name,Ti 50 mg/vial powder for solution for injection,1106481000189109,False,Pti 4 g/vial + 500 mg/vial powder for solution for injection,Pti,0.1695994439071626,0,,,,,,Pti 4 g/vial + 500 mg/vial powder for solution for injection,0.8,,
+V5Q0006441,partial_name,Lon 500 mg + 125 mg oral tablet,958131000189106,False,Lion 500 mg oral tablet,Lion,0.4758787256760161,0,,,,,,Lon 1 mg/mL eye suspension,1.0,,
+V5Q0006442,raw_name_typo,Lojngcare 500 mg + 125 mg oral tablet,958131000189106,True,Longcare 500 mg + 125 mg oral tablet,Longcare,0.9883963949507985,1,True,True,True,1.0,True,Longcare 500 mg + 125 mg oral tablet,0.9411764705882352,True,True
+V5Q0006443,partial_name,Longc 500 mg + 125 mg oral tablet,958131000189106,True,Longcare 500 mg + 125 mg oral tablet,Longcare,0.1187071384919515,1,True,True,True,1.0,True,Longcare 500 mg + 125 mg oral tablet,0.7692307692307692,True,True
+V5Q0006465,partial_name,Cexil 125 mg/5 mL oral suspension,541481000189100,True,Cefoxil 125 mg/5 mL oral suspension,Cefoxil,0.6049018104347531,1,False,True,True,1.0,False,Cexil 500 mg film-coated oral tablet,1.0,False,True
+V5Q0006466,raw_name_typo,Cexvil D 125 mg/5 mL oral suspension,541481000189100,True,Cexil D 125 mg/5 mL oral suspension,Cexil D,0.9846200296683932,1,True,True,True,1.0,True,Cexil D 125 mg/5 mL oral suspension,0.9333333333333332,True,True
+V5Q0006467,missing_both,Cexil D,541481000189100,True,Cexil D 125 mg/5 mL oral suspension,Cexil D,0.9332393990768095,1,True,True,True,1.0,True,Cexil D 125 mg/5 mL oral suspension,1.0,True,True
+V5Q0006477,raw_unparsed,Nexret T 400 mcg/g cutaneous gel,2028511000189101,True,Nexret T 400 mcg/g cutaneous gel,Nexret T,0.9998044540598019,1,True,True,True,1.0,True,Nexret T 400 mcg/g cutaneous gel,1.0,True,True
+V5Q0006478,raw_unparsed,Nexret T 400 mcg/g cutaneous gel,2028511000189101,True,Nexret T 400 mcg/g cutaneous gel,Nexret T,0.9998044540598019,1,True,True,True,1.0,True,Nexret T 400 mcg/g cutaneous gel,1.0,True,True
+V5Q0006479,missing_both,Nexret T,2028511000189101,True,Nexret T 400 mcg/g cutaneous gel,Nexret T,0.9618651520578198,1,True,True,True,1.0,True,Nexret T 400 mcg/g cutaneous gel,1.0,True,True
+V5Q0006540,raw_name_typo,Ricaef 1 g/vial powder for solution for injection,2344141000189104,True,Riacef 1 g/vial powder for solution for injection,Riacef,0.6237839100298037,1,True,True,True,1.0,True,Ricadef 6 mg oral tablet,0.923076923076923,False,True
+V5Q0006541,partial_name,Ri 1 g/vial powder for solution for injection,2344141000189104,False,Rid 400 mg/10 mL oral suspension,Rid,6.955339357071057e-06,0,,,,,,Rid 400 mg/10 mL oral suspension,0.8,,
+V5Q0006542,raw_name_typo,Riacfe 1 g/vial powder for solution for injection,2344141000189104,True,Riacef 1 g/vial powder for solution for injection,Riacef,0.6237839100298037,1,True,True,True,1.0,True,Riacef 1 g/vial powder for solution for injection,0.8333333333333335,True,True
+V5Q0006582,missing_both,Coldip DS,2207901000189106,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,Coldip DS,0.8768613240869177,1,True,True,True,1.0,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,1.0,True,True
+V5Q0006583,raw_unparsed,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,2207901000189106,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,Coldip DS,0.9987486209098776,1,True,True,True,1.0,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,1.0,True,True
+V5Q0006584,missing_both,Coldip DS,2207901000189106,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,Coldip DS,0.8768613240869177,1,True,True,True,1.0,True,Coldip DS 2 mg/5 ml + 250 mg/5 ml + 5 mg/5 ml oral suspension,1.0,True,True
+V5Q0006600,raw_name_typo,Stocef S 1 g/vial + 500 mg/vial powder for solution for injection,1379481000189102,True,Stacef S 1 g/vial + 500 mg/vial powder for solution for injection,Stacef S,0.8858566040829423,1,True,True,True,1.0,True,Stacef S 1 g/vial + 500 mg/vial powder for solution for injection,0.875,True,True
+V5Q0006601,partial_name,Sta 1 g/vial + 500 mg/vial powder for solution for injection,1379481000189102,False,Stax 500 mg/vial powder for solution for injection,Stax,0.6403996738360261,0,,,,,,Stax 500 mg/vial powder for solution for injection,0.8571428571428572,,
+V5Q0006602,missing_both,Stacef S,1379481000189102,True,Stacef S 1 g/vial + 500 mg/vial powder for solution for injection,Stacef S,0.8357496319773499,1,True,True,True,1.0,True,Stacef S 1 g/vial + 500 mg/vial powder for solution for injection,1.0,True,True
+V5Q0006603,missing_both,Princiclav,2542351000189106,True,Princiclav 500 mg + 125 mg oral tablet,Princiclav,0.9669234587951678,1,True,True,True,1.0,True,Princiclav 500 mg + 125 mg oral tablet,1.0,True,True
+V5Q0006604,partial_name,Pri 500 mg + 125 mg oral tablet,2542351000189106,False,Prid 5 mg oral tablet,Prid,0.37751396673846765,0,,,,,,Prid 5 mg oral tablet,0.8571428571428572,,
+V5Q0006605,missing_both,Princiclav,2542351000189106,True,Princiclav 500 mg + 125 mg oral tablet,Princiclav,0.9669234587951678,1,True,True,True,1.0,True,Princiclav 500 mg + 125 mg oral tablet,1.0,True,True
+V5Q0006606,missing_both,Trimox CV Kid,1821071000189105,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,Trimox CV Kid,0.9577927258906457,1,True,True,True,1.0,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,1.0,True,True
+V5Q0006607,raw_unparsed,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,1821071000189105,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,Trimox CV Kid,0.9987486209098776,1,True,True,True,1.0,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,1.0,True,True
+V5Q0006608,missing_both,Trimox CV Kid,1821071000189105,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,Trimox CV Kid,0.9577927258906457,1,True,True,True,1.0,True,Trimox CV Kid 200 mg + 28.5 mg dispersible oral tablet,1.0,True,True
+V5Q0006609,raw_name_typo,Liliapce P 100 mg + 325 mg oral tablet,2083671000189105,True,Liliace P 100 mg + 325 mg oral tablet,Liliace P,0.9907217565840016,1,True,True,True,1.0,True,Liliace P 100 mg + 325 mg oral tablet,0.9473684210526316,True,True
+V5Q0006610,raw_unparsed,Liliace P 100 mg + 325 mg oral tablet,2083671000189105,True,Liliace P 100 mg + 325 mg oral tablet,Liliace P,0.9987486209098776,1,True,True,True,1.0,True,Liliace P 100 mg + 325 mg oral tablet,1.0,True,True
+V5Q0006611,partial_name,Lilia 100 mg + 325 mg oral tablet,2083671000189105,False,Xilia 1 mg oral tablet,Xilia,0.06879214907929734,0,,,,,,Xilia 1 mg oral tablet,0.8,,
+V5Q0006651,raw_name_typo,Cinzoli 200 mg + 500 mg oral tablet,1049521000189104,True,Cinzole 200 mg + 500 mg oral tablet,Cinzole,0.7841361396456811,2,True,True,True,1.0,True,Cinzole 200 mg + 500 mg oral tablet,0.8571428571428572,True,True
+V5Q0006652,missing_both,Cinzole,1049521000189104,True,Cinzole 200 mg + 500 mg oral tablet,Cinzole,0.9332393990768095,2,True,True,True,1.0,True,Cinzole 200 mg + 500 mg oral tablet,1.0,True,True
+V5Q0006653,raw_name_typo,Cinzol 200 mg + 500 mg oral tablet,1049521000189104,True,Cinzole 200 mg + 500 mg oral tablet,Cinzole,0.977829969860714,2,True,True,True,1.0,True,Cinzole 200 mg + 500 mg oral tablet,0.923076923076923,True,True
+V5Q0006660,raw_name_typo,acocef 1 g/vial powder for solution for injection,2355911000189100,True,Acocef 1 g/vial powder for solution for injection,Acocef,0.9987486209098776,1,False,True,True,1.0,False,Acocef 1 g/vial powder for solution for injection,1.0,False,True
+V5Q0006661,raw_name_typo,Bacoecf 1 g/vial powder for solution for injection,2355911000189100,True,Bacocef 1 g/vial powder for solution for injection,Bacocef,0.7967035193074837,1,True,True,True,1.0,True,Bacocef 1 g/vial powder for solution for injection,0.8571428571428572,True,True
+V5Q0006662,raw_name_typo,Bac0cef 1 g/vial powder for solution for injection,2355911000189100,True,Baccef 1 g/vial + 500 mg/vial powder for solution for injection,Baccef,0.9393305359956468,1,False,True,True,1.0,False,Baccef 1 g/vial + 500 mg/vial powder for solution for injection,0.923076923076923,False,True
+V5Q0006663,missing_both,Rheonex MF,2121021000189101,True,Rheonex MF 250 mg + 500 mg oral tablet,Rheonex MF,0.9669234587951678,1,True,True,True,1.0,True,Rheonex MF 250 mg + 500 mg oral tablet,1.0,True,True
+V5Q0006664,partial_name,Rh 250 mg + 500 mg oral tablet,2121021000189101,False,Arh 50 mg oral tablet,Arh,0.08148516349294281,0,,,,,,Arh 50 mg oral tablet,0.8,,
+V5Q0006665,raw_unparsed,Rheonex MF 250 mg + 500 mg oral tablet,2121021000189101,True,Rheonex MF 250 mg + 500 mg oral tablet,Rheonex MF,0.9987486209098776,1,True,True,True,1.0,True,Rheonex MF 250 mg + 500 mg oral tablet,1.0,True,True
+V5Q0006753,raw_unparsed,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,2333011000189104,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,Beridil,0.9998044540598019,1,True,True,True,1.0,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,1.0,True,True
+V5Q0006754,missing_both,Beridil,2333011000189104,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,Beridil,0.8229458328739929,1,True,True,True,1.0,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,1.0,True,True
+V5Q0006755,missing_both,Beridil,2333011000189104,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,Beridil,0.8229458328739929,1,True,True,True,1.0,True,Beridil 15 mg/5 ml + 50 mg/5 ml + 1.25 mg/5 ml oral solution,1.0,True,True
+V5Q0006759,raw_name_typo,gaxim 250 mg/vial powder for solution for injection,2447051000189100,True,Taxim 250 mg/vial powder for solution for injection,Taxim,0.33482029659546625,3,True,True,True,1.0,False,Taxim 250 mg/vial powder for solution for injection,0.8,True,True
+V5Q0006760,raw_name_typo,qTaxim 250 mg/vial powder for solution for injection,2447051000189100,True,Taxim 250 mg/vial powder for solution for injection,Taxim,0.9653030719101523,3,True,True,True,1.0,False,Taxim 250 mg/vial powder for solution for injection,0.9090909090909091,True,True
+V5Q0006761,partial_name,Taxi 250 mg/vial powder for solution for injection,2447051000189100,True,Taxim 250 mg/vial powder for solution for injection,Taxim,0.9306881176400448,3,True,True,True,1.0,False,Taxi 100 mg/mL solution for injection,1.0,False,True
+V5Q0006792,raw_unparsed,Alticef 1 g/vial powder for solution for injection,553021000189105,True,Alticef 1 g/vial powder for solution for injection,Alticef,0.9987486209098776,3,True,True,True,1.0,True,Alticef 1 g/vial powder for solution for injection,1.0,True,True
+V5Q0006793,raw_name_typo,Altgicef 1 g/vial powder for solution for injection,553021000189105,True,Alticef 1 g/vial powder for solution for injection,Alticef,0.9851709380766077,3,True,True,True,1.0,True,Alticef 1 g/vial powder for solution for injection,0.9333333333333332,True,True
+V5Q0006794,raw_unparsed,Alticef 1 g/vial powder for solution for injection,553021000189105,True,Alticef 1 g/vial powder for solution for injection,Alticef,0.9987486209098776,3,True,True,True,1.0,True,Alticef 1 g/vial powder for solution for injection,1.0,True,True
+V5Q0006882,raw_name_typo,lFlogel 10 mg/mL eye drops,649801000189101,True,Flogel 10 mg/mL eye drops,Flogel,0.9768267509144648,1,True,True,True,1.0,True,Flogel 10 mg/mL eye drops,0.923076923076923,True,True
+V5Q0006883,missing_both,Flogel,649801000189101,True,Flogel 10 mg/mL eye drops,Flogel,0.9574467576697056,1,True,True,True,1.0,True,Flogel 10 mg/mL eye drops,1.0,True,True
+V5Q0006884,raw_name_typo,Fulogel 10 mg/mL eye drops,649801000189101,True,Flogel 10 mg/mL eye drops,Flogel,0.9768267509144648,1,True,True,True,1.0,True,Flogel 10 mg/mL eye drops,0.923076923076923,True,True
+V5Q0006972,partial_name,Zol 250 mcg + 10 mg oral tablet,1817301000189101,False,Zola 250 mcg oral tablet,Zola,0.523535276554594,0,,,,,,Zola 250 mcg oral tablet,0.8571428571428572,,
+V5Q0006973,missing_both,Zoltweet Plus,1817301000189101,True,Zoltweet Plus 250 mcg + 10 mg oral tablet,Zoltweet Plus,0.9810923087579759,1,True,True,True,1.0,True,Zoltweet Plus 250 mcg + 10 mg oral tablet,1.0,True,True
+V5Q0006974,missing_both,Zoltweet Plus,1817301000189101,True,Zoltweet Plus 250 mcg + 10 mg oral tablet,Zoltweet Plus,0.9810923087579759,1,True,True,True,1.0,True,Zoltweet Plus 250 mcg + 10 mg oral tablet,1.0,True,True
+V5Q0006993,partial_name,Nifox 750 mg/vial powder for solution for injection,2341951000189101,False,Antifox 200 mg/100 mL solution for infusion,Antifox,0.3845696731213427,0,,,,,,Antifox 200 mg/100 mL solution for infusion,0.8333333333333335,,
+V5Q0006994,partial_name,Nif 750 mg/vial powder for solution for injection,2341951000189101,False,Qnif 500 mg oral tablet,Qnif,5.5743605958496133e-05,0,,,,,,Qnif 500 mg oral tablet,0.8571428571428572,,
+V5Q0006995,missing_both,Nifoxime,2341951000189101,True,Nifoxime 250 mg oral tablet,Nifoxime,0.9766522261411266,4,True,True,True,1.0,False,Nifoxime 250 mg oral tablet,1.0,True,True
+V5Q0007029,partial_name,Pr 1500 mcg + 10 mg + 75 mg oral tablet,2682421000189105,False,Prd 100 mg oral tablet,Prd,0.036602338175408665,0,,,,,,Prd 100 mg oral tablet,0.8,,
+V5Q0007030,raw_name_typo,Pwegalen-NTM 1500 mcg + 10 mg + 75 mg oral tablet,2682421000189105,True,Pregalen-NTM 1500 mcg + 10 mg + 75 mg oral tablet,Pregalen-NTM,0.9707903761645521,1,True,True,True,1.0,True,Pregalen-NTM 1500 mcg + 10 mg + 75 mg oral tablet,0.9166666666666665,True,True
+V5Q0007031,partial_name,Pre 1500 mcg + 10 mg + 75 mg oral tablet,2682421000189105,False,Pred 10 mg oral tablet,Pred,0.21199928710378949,0,,,,,,Pred 10 mg oral tablet,0.8571428571428572,,
+V5Q0007146,partial_name,Vik 333 mg + 145 mg prolonged-release oral tablet,1734951000189102,False,Muvik 15 mg oral tablet,Muvik,0.002471659031038502,0,,,,,,Muvik 15 mg oral tablet,0.75,,
+V5Q0007147,partial_name,Vikor 333 mg + 145 mg prolonged-release oral tablet,1734951000189102,False,Viklot 15 mg oral tablet,Viklot,0.0011253785100564422,0,,,,,,Vir 250 mg/vial powder for solution for injection,0.75,,
+V5Q0007148,raw_unparsed,Vikorate Chrono 333 mg + 145 mg prolonged-release oral tablet,1734951000189102,True,Vikorate Chrono 333 mg + 145 mg prolonged-release oral tablet,Vikorate Chrono,0.9987486209098776,1,True,True,True,1.0,True,Vikorate Chrono 333 mg + 145 mg prolonged-release oral tablet,1.0,True,True
+V5Q0007182,partial_name,Dec 25 mg/mL solution for injection,415841000189105,False,Godec 25 mg/mL solution for injection,Godec,0.07191926554212304,0,,,,,,Udec 100 mg prolonged-release oral tablet,0.8571428571428572,,
+V5Q0007183,raw_name_typo,Desalone 25 mg/mL solution for injection,415841000189105,True,Decalone 25 mg/mL solution for injection,Decalone,0.8769624943332375,2,True,True,True,1.0,True,Decalone 25 mg/mL solution for injection,0.875,True,True
+V5Q0007184,raw_unparsed,Decalone 25 mg/mL solution for injection,415841000189105,True,Decalone 25 mg/mL solution for injection,Decalone,0.9987486209098776,2,True,True,True,1.0,True,Decalone 25 mg/mL solution for injection,1.0,True,True
+V5Q0007203,raw_unparsed,Lobeeto-OZ 250 mg + 500 mg oral tablet,2638001000189102,True,Lobeeto-OZ 250 mg + 500 mg oral tablet,Lobeeto-OZ,0.9987486209098776,1,True,True,True,1.0,True,Lobeeto-OZ 250 mg + 500 mg oral tablet,1.0,True,True
+V5Q0007204,raw_name_typo,Lobeetso-OZ 250 mg + 500 mg oral tablet,2638001000189102,True,Lobeeto-OZ 250 mg + 500 mg oral tablet,Lobeeto-OZ,0.9922644002370486,1,True,True,True,1.0,True,Lobeeto-OZ 250 mg + 500 mg oral tablet,0.9523809523809522,True,True
+V5Q0007205,partial_name,Lob 250 mg + 500 mg oral tablet,2638001000189102,False,Lobak 250 mg + 50 mg + 325 mg oral tablet,Lobak,0.022157949252415078,0,,,,,,Lobak 250 mg + 50 mg + 325 mg oral tablet,0.75,,
+V5Q0007221,raw_unparsed,Adamon 50 mg/mL solution for injection,894131000189101,True,Adamon 50 mg/mL solution for injection,Adamon,0.9987486209098776,1,True,True,True,1.0,True,Adamon 50 mg/mL solution for injection,1.0,True,True
+V5Q0007222,raw_name_typo,Adamou 50 mg/mL solution for injection,894131000189101,True,Adamon 50 mg/mL solution for injection,Adamon,0.6114331419614863,1,True,True,True,1.0,True,Adamon 50 mg/mL solution for injection,0.8333333333333335,True,True
+V5Q0007223,raw_unparsed,Adamon 50 mg/mL solution for injection,894131000189101,True,Adamon 50 mg/mL solution for injection,Adamon,0.9987486209098776,1,True,True,True,1.0,True,Adamon 50 mg/mL solution for injection,1.0,True,True
+V5Q0007317,raw_unparsed,Oxyson 5 IU solution for injection,1327401000189104,True,Oxyson 5 IU solution for injection,Oxyson,0.9987486209098776,1,True,True,True,1.0,True,Oxyson 5 IU solution for injection,1.0,True,True
+V5Q0007318,raw_unparsed,Oxyson 5 IU solution for injection,1327401000189104,True,Oxyson 5 IU solution for injection,Oxyson,0.9987486209098776,1,True,True,True,1.0,True,Oxyson 5 IU solution for injection,1.0,True,True
+V5Q0007319,raw_name_typo,0xyson 5 IU solution for injection,1327401000189104,True,Oxyson 5 IU solution for injection,Oxyson,0.6049018104347531,1,True,True,True,1.0,True,Oxyson 5 IU solution for injection,0.8333333333333335,True,True
+V5Q0007323,partial_name,Sm 200 mg/100 mL solution for infusion,1825731000189109,False,QSM 300 mg oral tablet,QSM,0.024788162738108778,0,,,,,,QSM 300 mg oral tablet,0.8,,
+V5Q0007324,raw_name_typo,moflox IV 200 mg/100 mL solution for infusion,1825731000189109,True,Smoflox IV 200 mg/100 mL solution for infusion,Smoflox IV,0.9985701836332833,1,True,True,True,1.0,True,Smoflox IV 200 mg/100 mL solution for infusion,0.9473684210526316,True,True
+V5Q0007325,missing_both,Smoflox IV,1825731000189109,True,Smoflox IV 200 mg/100 mL solution for infusion,Smoflox IV,0.945232466883998,1,True,True,True,1.0,True,Smoflox IV 200 mg/100 mL solution for infusion,1.0,True,True
+V5Q0007335,raw_unparsed,Serranit D 50 mg + 10 mg oral tablet,2599871000189105,True,Serranit D 50 mg + 10 mg oral tablet,Serranit D,0.9987486209098776,1,True,True,True,1.0,True,Serranit D 50 mg + 10 mg oral tablet,1.0,True,True
+V5Q0007336,raw_name_typo,Serranlt D 50 mg + 10 mg oral tablet,2599871000189105,True,Serranit D 50 mg + 10 mg oral tablet,Serranit D,0.9447355418342905,1,True,True,True,1.0,True,Serranit D 50 mg + 10 mg oral tablet,0.9,True,True
+V5Q0007337,missing_both,Serranit D,2599871000189105,True,Serranit D 50 mg + 10 mg oral tablet,Serranit D,0.9716859547263003,1,True,True,True,1.0,True,Serranit D 50 mg + 10 mg oral tablet,1.0,True,True
+V5Q0007383,partial_name,Fi 1 g/vial powder for solution for injection,1863261000189100,False,Fli 1 mg/mL eye suspension,Fli,9.677979758528506e-06,0,,,,,,Fli 1 mg/mL eye suspension,0.8,,
+V5Q0007384,missing_both,Fillmero,1863261000189100,True,Fillmero 1 g/vial powder for solution for injection,Fillmero,0.8896690369900305,1,True,True,True,1.0,True,Fillmero 1 g/vial powder for solution for injection,1.0,True,True
+V5Q0007385,raw_unparsed,Fillmero 1 g/vial powder for solution for injection,1863261000189100,True,Fillmero 1 g/vial powder for solution for injection,Fillmero,0.9987486209098776,1,True,True,True,1.0,True,Fillmero 1 g/vial powder for solution for injection,1.0,True,True
+V5Q0007401,raw_unparsed,Liniq-A 100 mg + 325 mg oral tablet,2340371000189103,True,Liniq-A 100 mg + 325 mg oral tablet,Liniq-A,0.9987486209098776,1,True,True,True,1.0,True,Liniq-A 100 mg + 325 mg oral tablet,1.0,True,True
+V5Q0007402,partial_name,Lin 100 mg + 325 mg oral tablet,2340371000189103,False,Lin 600 mg oral tablet,Lin,0.9921926433566104,0,,,,,,Lin 600 mg oral tablet,1.0,,
+V5Q0007403,partial_name,Liniq 100 mg + 325 mg oral tablet,2340371000189103,True,Liniq-A 100 mg + 325 mg oral tablet,Liniq-A,0.6049018104347531,1,True,True,True,1.0,True,Liniq-A 100 mg + 325 mg oral tablet,0.8333333333333335,True,True
+V5Q0007443,missing_both,Naxef XP,2199121000189108,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,Naxef XP,0.8357496319773499,1,True,True,True,1.0,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,1.0,True,True
+V5Q0007444,raw_unparsed,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,2199121000189108,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,Naxef XP,0.9987486209098776,1,True,True,True,1.0,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,1.0,True,True
+V5Q0007445,missing_both,Naxef XP,2199121000189108,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,Naxef XP,0.8357496319773499,1,True,True,True,1.0,True,Naxef XP 1 g/vial + 500 mg/vial powder for solution for injection,1.0,True,True
+V5Q0007476,partial_name,Az 200 mg/5 mL oral suspension,1895431000189106,False,Arz 200 mg/5 mL oral suspension,Arz,0.3411876046033582,0,,,,,,Arz 200 mg/5 mL oral suspension,0.8,,
+V5Q0007477,partial_name,Azip 200 mg/5 mL oral suspension,1895431000189106,False,Azipro 200 mg/5 mL oral suspension,Azipro,0.3140726689789303,0,,,,,,Azipro 200 mg/5 mL oral suspension,0.8,,
+V5Q0007478,missing_both,Aziphar,1895431000189106,True,Aziphar 500 mg oral tablet,Aziphar,0.9690025675608207,6,True,True,True,0.8333333333333334,False,Aziphar 500 mg oral tablet,1.0,True,True
+V5Q0007494,partial_name,Oxy 200 mg + 28.5 mg dispersible oral tablet,1825361000189101,False,Yoxy 500 mg + 125 mg oral tablet,Yoxy,0.36496549543737766,0,,,,,,Oxy 500 mg/vial powder for solution for injection,1.0,,
+V5Q0007495,raw_name_typo,Oxycsol CV Kid 200 mg + 28.5 mg dispersible oral tablet,1825361000189101,True,Oxycol CV Kid 200 mg + 28.5 mg dispersible oral tablet,Oxycol CV Kid,0.994875604377307,1,True,True,True,1.0,True,Oxycol CV Kid 200 mg + 28.5 mg dispersible oral tablet,0.962962962962963,True,True
+V5Q0007496,partial_name,Oxyc 200 mg + 28.5 mg dispersible oral tablet,1825361000189101,False,Oxynac 100 mg + 325 mg oral tablet,Oxynac,0.06647958274242122,0,,,,,,Oxy 500 mg/vial powder for solution for injection,0.8571428571428572,,
+V5Q0007497,raw_name_typo,Miokz 500 mg/2 mL solution for injection,1792251000189105,True,Mikoz 500 mg/2 mL solution for injection,Mikoz,0.3242737865551927,2,True,True,True,1.0,True,Mikoz 500 mg/2 mL solution for injection,0.8,True,True
+V5Q0007498,raw_name_typo,Mik0z 500 mg/2 mL solution for injection,1792251000189105,True,Mikoz 500 mg/2 mL solution for injection,Mikoz,0.3242737865551927,2,True,True,True,1.0,True,Mikoz 500 mg/2 mL solution for injection,0.8,True,True
+V5Q0007499,partial_name,Miko 500 mg/2 mL solution for injection,1792251000189105,True,Mikos 500 mg/2 mL solution for injection,Mikos,0.9290968526413873,2,False,True,True,1.0,False,Mikos 500 mg/2 mL solution for injection,0.8888888888888888,False,True
+V5Q0007504,synthetic_out_of_catalog,qwjxvxjxxw4,,False,Vexx 20 mg oral tablet,Vexx,1.543510037984023e-09,0,,,,,,Vexx 20 mg oral tablet,0.4,,
+V5Q0007510,synthetic_out_of_catalog,wzzxxwjvw10,,False,Zuzox 200 mg oral tablet,Zuzox,9.498719708771721e-10,0,,,,,,Zuzox 200 mg oral tablet,0.375,,
+V5Q0007532,synthetic_out_of_catalog,zxjwqx32 250 mg tablet,,False,Zenwax 27 mg/ml + 50 mg/ml + 150 mg/ml + 20 mg/ml ear drops,Zenwax,1.4790668179442476e-08,0,,,,,,Zenwax 27 mg/ml + 50 mg/ml + 150 mg/ml + 20 mg/ml ear drops,0.4285714285714286,,
+V5Q0007563,synthetic_out_of_catalog,wqxqxjjx63 500 mg,,False,Nexximox 500 mg oral capsule,Nexximox,2.8067712216496482e-09,0,,,,,,Nexximox 500 mg oral capsule,0.33333333333333337,,
+V5Q0007580,synthetic_out_of_catalog,jxjqjv80 250 mg tablet,,False,Ajox-CV 500 mg + 125 mg + 60 million unit oral tablet,Ajox-CV,2.6658104987228423e-09,0,,,,,,XL  80 2 mg/5 ml + 50 mg/5 ml + 500 mcg/5 ml + 1.25 mg/5 ml oral syrup,0.4285714285714286,,
+V5Q0007594,synthetic_out_of_catalog,jjqxjv94 250 mg tablet,,False,Q4G 3 mg/mL eye solution,Q4G,2.665588924247019e-09,0,,,,,,Ajox-CV 500 mg + 125 mg + 60 million unit oral tablet,0.4,,
+V5Q0007633,synthetic_out_of_catalog,wjqvjjwv133,,False,Juvclav 500 mg + 125 mg oral tablet,Juvclav,1.307716804156964e-10,0,,,,,,Juvclav 500 mg + 125 mg oral tablet,0.33333333333333337,,
+V5Q0007647,synthetic_out_of_catalog,vwqvxjxz147,,False,Vexx 20 mg oral tablet,Vexx,1.543510037984023e-09,0,,,,,,Vexx 20 mg oral tablet,0.4,,
+V5Q0007657,synthetic_out_of_catalog,xwvvvxv157,,False,Xuvox 100 mg oral tablet,Xuvox,2.4780679412952414e-09,0,,,,,,Xuvox 100 mg oral tablet,0.4,,
+V5Q0007666,synthetic_out_of_catalog,xxqjxx166,,False,Nexximox 250 mg oral capsule,Nexximox,2.386094320600123e-10,0,,,,,,Nexximox 250 mg oral capsule,0.3529411764705882,,
+V5Q0007675,synthetic_out_of_catalog,jjqqqwwxv175 500 mg,,False,Waxolve 27 mg/ml + 50 mg/ml + 150 mg/ml + 20 mg/ml ear drops,Waxolve,2.1967783083997377e-10,0,,,,,,Waxolve 27 mg/ml + 50 mg/ml + 150 mg/ml + 20 mg/ml ear drops,0.3157894736842105,,
+V5Q0007677,synthetic_out_of_catalog,xjzwjzqwjq177 500 mg,,False,Jazz 3 mg + 20 mcg oral tablet,Jazz,9.650303485114033e-10,0,,,,,,Jazz 3 mg + 20 mcg oral tablet,0.3529411764705882,,
+V5Q0007678,synthetic_out_of_catalog,xvxvvxj178,,False,Vexx 20 mg oral tablet,Vexx,4.53686419698914e-09,0,,,,,,Vexx 20 mg oral tablet,0.4285714285714286,,
+V5Q0007694,synthetic_out_of_catalog,zxqwqzz194,,False,Zoxaquin OZ 200 mg + 500 mg oral tablet,Zoxaquin OZ,6.600501418275554e-10,0,,,,,,Zoxaquin OZ 200 mg + 500 mg oral tablet,0.38095238095238093,,
+V5Q0007699,synthetic_out_of_catalog,xjjqvxzvz199,,False,Apexvir 19 400 mg oral tablet,Apexvir 19,4.693675158912874e-10,0,,,,,,Jazz 3 mg + 20 mcg oral tablet,0.375,,
+V5Q0007714,synthetic_out_of_catalog,qjjwqjqj214 250 mg tablet,,False,Q4G 3 mg/mL eye solution,Q4G,1.3068474659555124e-10,0,,,,,,Q4G 3 mg/mL eye solution,0.2857142857142857,,

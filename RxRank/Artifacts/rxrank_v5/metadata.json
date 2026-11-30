@@ -1,0 +1,26 @@
+{
+  "version": "rxrank_v5_synthetic_dataset_v1",
+  "created_utc": "2026-11-22T20:03:06.916618+00:00",
+  "source_catalog": "Artifacts/datasets/catalog.parquet",
+  "catalog_rows": 93722,
+  "query_rows": 7725,
+  "candidate_pair_rows": 119303,
+  "configuration": {
+    "seed": 42,
+    "max_sources": 2500,
+    "queries_per_source": 3,
+    "retrieval_top_product_families": 10,
+    "synthetic_ood_fraction": 0.03,
+    "split": "Grouped by normalized product_name BEFORE augmentation (80/10/10 families)"
+  },
+  "limitations": [
+    "Synthetic text corruptions do not reproduce real handwriting or Gemini OCR distributions.",
+    "The query_name_text field is generator-provided synthetic segmentation, not a deployed name extractor.",
+    "Source brand ID is synthetic provenance, not necessarily identifiable from incomplete queries.",
+    "plausible_same_product_label is a heuristic; not a clinical or therapeutic equivalence judgment.",
+    "Unsupported dosage/strength representations remain UNKNOWN, not conflicts.",
+    "Synthetic out-of-catalog strings are deliberately artificial and not representative of real OOD drug names.",
+    "Validation/test are newly split synthetic product families, not an independently collected real-world test set.",
+    "Do not expose CDCI derived data publicly without reviewing the upstream license and territorial restrictions."
+  ]
+}

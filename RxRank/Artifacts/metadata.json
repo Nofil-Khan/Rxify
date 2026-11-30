@@ -1,0 +1,18 @@
+{
+    "version": "v1",
+    "random_state": 42,
+    "training_queries": 3000,
+    "evaluation_queries": 600,
+    "candidate_product_limit": 10,
+    "features": [
+        "name_similarity",
+        "strength_status",
+        "form_status"
+    ],
+    "model": "LogisticRegression",
+    "scikit_learn_version": "1.8.0",
+    "pandas_version": "3.0.1",
+    "rapidfuzz_version": "3.14.3",
+    "evaluation_status": "development_synthetic",
+    "notes": "CDCI-derived dataset; check license before redistribution"
+}
