@@ -17,7 +17,7 @@ from __future__ import annotations
 # Domain service instances
 from services.auth import default_auth_service, default_user_repo
 from services.appointments import default_appointment_service, default_slot_matcher
-from services.clinical import default_matcher_service, default_ai_fallback_service
+from services.medicine_recognition import default_matcher_service, default_ai_fallback_service
 from services.clinical_ops import default_doctor_service, default_hospital_service
 from services.dispensary import (
     default_discovery_service,

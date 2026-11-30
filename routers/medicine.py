@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 import psycopg2.extras
 from database.db import get_conn
 from core.security import get_current_user
-from services.clinical import default_matcher_service
+from services.medicine_recognition import default_matcher_service
 
 router = APIRouter(prefix="/api/medicine", tags=["medicine"])
 

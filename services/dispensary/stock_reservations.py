@@ -10,8 +10,8 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 import psycopg2.extras
 
-from services.clinical.normalizer import ClinicalNormalizer
-from services.clinical.synonyms import SynonymBridge
+from services.medicine_recognition.normalizer import ClinicalNormalizer
+from services.medicine_recognition.synonyms import SynonymBridge
 
 
 def _canonical_salt(name: Optional[str]) -> str:

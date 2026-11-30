@@ -1,12 +1,12 @@
 """AI Medicine Fallback Facade Layer (Backwards-Compatible Interface).
 
-Delegates clinical AI drug resolution to AIMedicineFallbackService under services.clinical.
+Delegates clinical AI drug resolution to AIMedicineFallbackService under services.medicine_recognition.
 """
 
 from __future__ import annotations
 from typing import Any, Dict, Optional
 
-from services.clinical.ai_fallback_service import (
+from services.medicine_recognition.ai_fallback_service import (
     AIMedicineFallbackService,
     default_ai_fallback_service,
 )

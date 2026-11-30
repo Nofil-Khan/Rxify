@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Optional
 import psycopg2.extras
 from database.db import get_conn
 from services.patient_care.repository import PatientRepository, default_patient_repo
-from services.clinical.matcher_service import default_matcher_service
-from services.clinical.normalizer import ClinicalNormalizer
+from services.medicine_recognition.matcher_service import default_matcher_service
+from services.medicine_recognition.normalizer import ClinicalNormalizer
 
 logger = logging.getLogger(__name__)
 

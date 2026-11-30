@@ -1,7 +1,7 @@
 import pytest
 import psycopg2.extras
 from database.db import get_conn
-from services.ai_medicine_fallback import (
+from services.medicine_recognition import (
     predict_medicine_fallback,
     resolve_unresolved_prescription_medicines,
 )

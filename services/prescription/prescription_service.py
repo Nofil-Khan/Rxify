@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 from services.prescription.domain import PrescriptionData, PrescriptionItem
 from services.prescription.parsers import PrescriptionDateParser, DosageScheduleParser
 from services.prescription.repository import PrescriptionRepository
-from services.clinical.matcher_service import MedicineMatcherService, default_matcher_service
+from services.medicine_recognition.matcher_service import MedicineMatcherService, default_matcher_service
 from database.db import get_conn
 
 logger = logging.getLogger(__name__)

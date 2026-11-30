@@ -540,7 +540,7 @@ class DispensaryDiscoveryService:
                 cur.execute("DELETE FROM dispensary_request_item WHERE request_id = %s", (request_id,))
 
                 try:
-                    from services.ai_medicine_fallback import resolve_unresolved_prescription_medicines
+                    from services.medicine_recognition import resolve_unresolved_prescription_medicines
                     resolve_unresolved_prescription_medicines(prescription_id, dispensary_id=dispensary_id)
                 except Exception as ai_err:
                     logger.warning("Auto AI fallback during routing failed (continuing): %s", ai_err)

@@ -284,7 +284,7 @@ def ai_resolve_prescription_route(
                     detail="Prescription not found or access denied."
                 )
 
-    from services.ai_medicine_fallback import resolve_unresolved_prescription_medicines
+    from services.medicine_recognition import resolve_unresolved_prescription_medicines
     report = resolve_unresolved_prescription_medicines(prescription_id)
     return {
         "message": f"AI fallback resolved {report['resolved_count']} medicine(s).",

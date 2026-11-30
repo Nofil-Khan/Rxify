@@ -705,7 +705,7 @@ def ai_resolve_request_items_route(
             detail=f"Dispensary request #{request_id} not found."
         )
 
-    from services.ai_medicine_fallback import resolve_unresolved_prescription_medicines
+    from services.medicine_recognition import resolve_unresolved_prescription_medicines
     report = resolve_unresolved_prescription_medicines(req["prescription_id"], dispensary_id=disp_id)
     updated_req = dispensary_service.get_request_detail(disp_id, request_id)
 

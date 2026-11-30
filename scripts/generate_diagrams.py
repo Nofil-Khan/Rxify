@@ -465,3 +465,4 @@ def generate_database_schema():
 if __name__ == "__main__":
     generate_architecture()
     generate_database_schema()
+
